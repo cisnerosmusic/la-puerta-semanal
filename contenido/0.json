@@ -1,0 +1,144 @@
+{
+  "numero": 0,
+  "fecha": "2026-12-27",
+  "semana": "semana del 27 de diciembre de 2026",
+  "version": "0.7",
+  "estado": "borrador",
+  "registro": [
+    "Huitzo: la tumba está en la cima del cerro de la Cantera, parte del sitio arqueológico Cerro de la Campana (recuento del INAH de diciembre de 2026). El anuncio original fue el 23 de enero de 2026.",
+    "Sulawesi: la fuente pasa de «BBC, balance de 2026» a la nota de Griffith University sobre el estudio de Nature (21 de enero de 2026). La cueva, Liang Metanduno, está en la isla de Muna, al sureste de Sulawesi.",
+    "La cita del Atlas en «Ciencia y vida» se cambia por una frase literal del capítulo «Historia de las ciencias» (entrada «El universo se expande»)."
+  ],
+  "portada": {
+    "principal": {
+      "seccion": "Arqueología · Oaxaca",
+      "titulo": "Un búho guarda la tumba de un señor zapoteca",
+      "entradilla": "El INAH cierra el año con la Tumba 10 de Huitzo: una cámara funeraria pintada en ocre, blanco, verde, rojo y azul, en lo alto del cerro de la Cantera.",
+      "texto": [
+        "En la entrada de la antecámara, un búho modelado cubre con el pico el rostro estucado y pintado de un señor zapoteca, quizá el antepasado al que se dedicó el lugar. En los muros de la cámara sobrevive parte de una pintura que representa una procesión de personajes. La tumba forma parte del sitio arqueológico Cerro de la Campana, en el valle de Etla.",
+        "<b>Lo que dice el Atlas.</b> Los zapotecas levantaron Monte Albán hacia el 500 antes de nuestra era, una de las primeras ciudades de Mesoamérica. En «El mundo en el tiempo» puede seguirse, etapa por etapa, cómo creció su territorio."
+      ],
+      "fuentes": [
+        {"texto": "INAH, recuento de hallazgos de 2026, vía Prensa Latina (22 de diciembre de 2026)", "url": "https://www.prensa-latina.cu/2026/12/22/mexico-huellas-de-dinosaurios-y-ciudad-maya-entre-hallazgos-de-2026/"},
+        {"texto": "INAH, boletín 30, anuncio de la Tumba 10 (23 de enero de 2026)", "url": "https://inah.gob.mx/images/boletines/2026/30/Boletin_30.pdf"}
+      ],
+      "atlas": [{"texto": "El mundo en el tiempo", "url": "https://lapuertadelatlas.com/mapa/"}]
+    },
+    "lateral": {
+      "seccion": "Letras y cine · 1 de enero",
+      "titulo": "Drácula, Frankenstein y Chaplin salen de la cárcel del copyright",
+      "texto": [
+        "Con el año nuevo pasan al dominio público de Estados Unidos las obras publicadas en 1931: las películas <i>Drácula</i>, <i>Frankenstein</i> y <i>Luces de la ciudad</i>, la novela <i>La buena tierra</i> de Pearl S. Buck y la canción «As Time Goes By». En Europa quedan libres los autores muertos en 1956, como Bertolt Brecht y A. A. Milne, el padre de Winnie the Pooh."
+      ],
+      "fuentes": [{"texto": "Duke Law, Public Domain Day 2027", "url": "https://cspd.law.duke.edu/publicdomainday/2027"}],
+      "atlas": [{"texto": "Historia de la literatura", "url": "https://lapuertadelatlas.com/literatura/"}]
+    },
+    "breves": [
+      {
+        "seccion": "Ciencia · el cielo",
+        "titulo": "El telescopio Roman abre los ojos",
+        "texto": ["La NASA presentó el 7 de diciembre las primeras imágenes del telescopio espacial Nancy Grace Roman: el universo lejano visto como nunca antes."],
+        "fuentes": [{"texto": "NASA en la reunión anual de la AGU, vía Eos", "url": "https://eos.org/research-and-developments/dawn-of-the-roman-era"}],
+        "atlas": [{"texto": "Las estrellas", "url": "https://lapuertadelatlas.com/estrellas/"}],
+        "puente": {"texto": "Sigue en Ciencia y vida", "url": "ciencia-y-vida/"}
+      },
+      {
+        "seccion": "Artes · el año",
+        "titulo": "Una mano de 67.800 años",
+        "texto": ["El contorno de una mano en una cueva de la isla de Muna, junto a Sulawesi (Indonesia), fechado en al menos 67.800 años, es la pintura rupestre más antigua que se conoce. Fue uno de los hallazgos del año."],
+        "fuentes": [{"texto": "Griffith University, estudio publicado en Nature (21 de enero de 2026)", "url": "https://news.griffith.edu.au/?p=85777"}],
+        "atlas": [{"texto": "Historia del arte", "url": "https://lapuertadelatlas.com/arte/"}]
+      },
+      {
+        "seccion": "Música · 1877-2027",
+        "titulo": "Ciento cincuenta años del fonógrafo",
+        "texto": ["En 1877 Edison grabó el sonido en una hoja de estaño y lo hizo volver a sonar. Este 1 de enero, además, las grabaciones de 1926 pasan al dominio público en Estados Unidos."],
+        "fuentes": [{"texto": "Duke Law, Public Domain Day 2027", "url": "https://cspd.law.duke.edu/publicdomainday/2027"}],
+        "atlas": [{"texto": "Historia de la música › el fonógrafo de Edison", "url": "https://lapuertadelatlas.com/musica/#edis"}]
+      },
+      {
+        "seccion": "Vida · el año",
+        "titulo": "Huellas de dinosaurio en Michoacán",
+        "texto": ["Más de 50 huellas del Cretácico, de carnívoros, raptores y picos de pato, aparecieron en el cauce de un río de Apatzingán."],
+        "fuentes": [{"texto": "INAH, recuento de hallazgos de 2026, vía Prensa Latina", "url": "https://www.prensa-latina.cu/2026/12/22/mexico-huellas-de-dinosaurios-y-ciudad-maya-entre-hallazgos-de-2026/"}],
+        "puente": {"texto": "Sigue en Ciencia y vida", "url": "ciencia-y-vida/"}
+      }
+    ],
+    "efemerides": {
+      "titulo": "Efemérides · lo que cumple años en 2027",
+      "items": [
+        {"anio": "1877", "texto": "Edison presenta el fonógrafo.", "atlas": {"texto": "La música", "url": "https://lapuertadelatlas.com/musica/#edis"}},
+        {"anio": "1927", "texto": "Lemaître deduce que el universo se expande.", "atlas": {"texto": "Las ciencias", "url": "https://lapuertadelatlas.com/ciencia/#hubl"}},
+        {"anio": "1927", "texto": "Kermack y McKendrick ponen ecuaciones a las epidemias.", "atlas": {"texto": "La pandemia", "url": "https://lapuertadelatlas.com/covid/#sir27"}},
+        {"anio": "1952", "texto": "Cuatro minutos y treinta y tres segundos de silencio de John Cage.", "atlas": {"texto": "La música", "url": "https://lapuertadelatlas.com/musica/#cage"}},
+        {"anio": "1977", "texto": "Wangari Maathai funda el Movimiento Cinturón Verde.", "atlas": {"texto": "Las ciencias", "url": "https://lapuertadelatlas.com/ciencia/#maat"}},
+        {"anio": "2002", "texto": "Perelman empieza a demostrar la conjetura de Poincaré.", "atlas": {"texto": "Las matemáticas", "url": "https://lapuertadelatlas.com/matematicas/#pere"}}
+      ]
+    },
+    "opinion": {
+      "titulo": "[Título de tu columna]",
+      "texto": ["[Tu columna, unas 600 palabras. Idea para el número cero: por qué un atlas de las culturas necesita un periódico.]"],
+      "firma": "Ernesto Cisneros Cino",
+      "pendiente": true
+    },
+    "humor": {
+      "seccion": "La razón tropieza",
+      "titulo": "La paradoja de la semana",
+      "texto": ["<b>Olbers.</b> Si el universo fuera eterno, inmóvil, infinito y lleno de estrellas, mirásemos donde mirásemos daríamos con una. Entonces, ¿por qué es oscura la noche? La respuesta tiene que ver con la edad del universo y con su expansión: la misma expansión que Lemaître dedujo hace cien años."],
+      "atlas": [{"texto": "Cuando la razón tropieza consigo misma › paradojas famosas", "url": "https://lapuertadelatlas.com/curiosidad/humor/#lista-paradojas"}]
+    }
+  },
+  "paginas": [
+    {
+      "slug": "ciencia-y-vida",
+      "nombre": "Ciencia y vida",
+      "principal": {
+        "seccion": "El cielo · cien años después",
+        "titulo": "Cien años mirando cómo se aleja el universo",
+        "entradilla": "El telescopio Roman estrena sus ojos el mismo año en que se cumple un siglo de la idea que cambió el tamaño del cosmos.",
+        "texto": [
+          "La NASA presentó el 7 de diciembre las primeras imágenes del telescopio espacial Nancy Grace Roman, que muestran el universo lejano como nunca antes. Llegan a pocas semanas de un aniversario: en 1927 el sacerdote y físico belga Georges Lemaître dedujo de la relatividad general y de las observaciones que el universo se expande.",
+          "Dos años después, Edwin Hubble mostró desde el monte Wilson que las galaxias se alejan más rápido cuanto más lejos están. Durante décadas la ley llevó solo su nombre. En 2018 la Unión Astronómica Internacional recomendó llamarla ley de Hubble-Lemaître, para devolver al belga lo que era suyo."
+        ],
+        "cita": {"texto": "De ahí salió la idea de un origen del universo, que Lemaître llamó «átomo primitivo».", "de": "Del Atlas · Historia de las ciencias"},
+        "explica": {
+          "texto": "«Historia de las ciencias» cuenta el camino de Lemaître a Hubble. «Las estrellas» sigue la mirada al cielo desde las piedras de Nabta Playa, en Egipto.",
+          "atlas": [
+            {"texto": "Entrar en Historia de las ciencias", "url": "https://lapuertadelatlas.com/ciencia/#hubl"},
+            {"texto": "Entrar en Las estrellas", "url": "https://lapuertadelatlas.com/estrellas/#nabt"}
+          ]
+        },
+        "fuentes": [{"texto": "NASA en la reunión anual de la AGU, vía Eos (7 de diciembre de 2026)", "url": "https://eos.org/research-and-developments/dawn-of-the-roman-era"}]
+      },
+      "cumple": {
+        "titulo": "Cumplen años en 2027",
+        "items": [
+          {"n": "100", "texto": "Lemaître: el universo se expande (1927)"},
+          {"n": "100", "texto": "Las ecuaciones de las epidemias (1927)"},
+          {"n": "50", "texto": "Wangari Maathai funda el Cinturón Verde (1977)"},
+          {"n": "25", "texto": "Perelman y la conjetura de Poincaré (2002)"}
+        ],
+        "sabias": "Wangari Maathai organizó a mujeres del campo para plantar árboles contra la erosión y la falta de leña. Plantaron decenas de millones. En 2004 fue la primera mujer africana en recibir el Nobel de la Paz.",
+        "atlas": [{"texto": "El Movimiento Cinturón Verde", "url": "https://lapuertadelatlas.com/ciencia/#maat"}]
+      },
+      "segundas": [
+        {
+          "seccion": "Paleontología · Michoacán",
+          "titulo": "Tres familias de dinosaurios cruzaron el mismo río",
+          "texto": ["En apenas cuarenta metros cuadrados de roca, en el cauce de un río de Apatzingán, el INAH registró más de cincuenta huellas del Cretácico. Las dejaron tres familias: grandes carnívoros de hasta cuatro metros de altura, quizá tiranosáuridos; dinosaurios menores parecidos a los raptores; herbívoros de pico de pato."],
+          "fuentes": [{"texto": "INAH, recuento de hallazgos de 2026, vía Prensa Latina (22 de diciembre de 2026)", "url": "https://www.prensa-latina.cu/2026/12/22/mexico-huellas-de-dinosaurios-y-ciudad-maya-entre-hallazgos-de-2026/"}]
+        },
+        {
+          "seccion": "La vida · un siglo de epidemias en ecuaciones",
+          "titulo": "El modelo de 1927 que guió las decisiones de 2020",
+          "texto": ["En 1927 William Kermack y Anderson McKendrick repartieron una población en susceptibles, infectados y recuperados. De sus ecuaciones salió la idea de un umbral: una epidemia crece solo mientras cada infectado contagia a más de una persona. Sus descendientes guiaron en 2020 muchas decisiones sobre confinamientos y vacunas."],
+          "atlas": [
+            {"texto": "La pandemia y el ARN mensajero", "url": "https://lapuertadelatlas.com/covid/#sir27"},
+            {"texto": "Historia de las matemáticas", "url": "https://lapuertadelatlas.com/matematicas/"}
+          ]
+        }
+      ],
+      "sigue": "Sigue en la página 4: Artes y música"
+    }
+  ]
+}

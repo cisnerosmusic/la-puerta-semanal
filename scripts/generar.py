@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Genera La Puerta a partir de contenido/N.json.
+
+Salida: /N/ (portada de cada número), /N/<pagina>/, / (último número),
+/archivo/, sitemap.xml, robots.txt. Las páginas generadas no se editan a mano.
+"""
+import glob
+import html
+import json
+import os
+import shutil
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = 'https://cronica.lapuertadelatlas.com'
+ATLAS = 'https://lapuertadelatlas.com'
+GENERADOR = '1.0'
+
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+         'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+
+# Las tres señales: puerta (entrar en el Atlas), puente (cruzar a otra página), ventana (asomarse a la fuente)
+ICONO = {
+    'puerta': '<path d="M3 21h18"/><path d="M6 21V10a6 6 0 0 1 12 0v11"/><path d="M9 21v-9a3 3 0 0 1 6 0v9"/><circle cx="13.6" cy="16" r="0.6"/>',
+    'puente': '<path d="M2 17h20"/><path d="M2 21h20"/><path d="M4 17a4 4 0 0 1 8 0"/><path d="M12 17a4 4 0 0 1 8 0"/><path d="M4 17v4M12 17v4M20 17v4"/><path d="M2 12h20"/>',
+    'ventana': '<path d="M3 20h18"/><rect x="5" y="4" width="14" height="14" rx="0.5"/><path d="M12 4v14"/><path d="M5 11h14"/>',
+}
+NOMBRE_SENAL = {'puerta': 'Entrar en el Atlas', 'puente': 'Cruzar a otra página', 'ventana': 'Fuente original'}
+
+
+def esc(t):
+    return html.escape(t, quote=True)
+
+
+def icono(tipo):
+    return ('<svg class="senal" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + ICONO[tipo] + '</svg>')
+
+
+def enlace(tipo, e, prefijo=''):
+    url = e['url']
+    if tipo == 'puente' and not url.startswith('http'):
+        url = prefijo + url
+    ext = ' rel="noopener"' if tipo == 'ventana' else ''
+    return (f'<a class="enl {tipo}" href="{esc(url)}"{ext} title="{NOMBRE_SENAL[tipo]}">'
+            f'{icono(tipo)}<span>{e["texto"]}</span></a>')
+
+
+def pie_pieza(p, prefijo=''):
+    partes = [enlace('ventana', f) for f in p.get('fuentes', [])]
+    partes += [enlace('puerta', a) for a in p.get('atlas', [])]
+    if p.get('puente'):
+        partes.append(enlace('puente', p['puente'], prefijo))
+    return f'<div class="enlaces">{"".join(partes)}</div>' if partes else ''
+
+
+def parrafos(p):
+    return ''.join(f'<p>{t}</p>' for t in p.get('texto', []))
+
+
+def fecha_larga(f):
+    a, m, d = f.split('-')
+    return f'{int(d)} de {MESES[int(m) - 1]} de {a}'
+
+
+def cabeza(titulo, descripcion, url, css):
+    return f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titulo)}</title>
+<meta name="description" content="{esc(descripcion)}">
+<link rel="canonical" href="{esc(url)}">
+<meta property="og:type" content="article"><meta property="og:title" content="{esc(titulo)}">
+<meta property="og:description" content="{esc(descripcion)}"><meta property="og:url" content="{esc(url)}">
+<meta property="og:image" content="{BASE}/icon-512.png"><meta property="og:locale" content="es_ES">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B0F0D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css?v={GENERADOR}">
+</head>
+<body class="{css}">
+'''
+
+
+def cabecera(n, d, raiz='/'):
+    return f'''<header>
+<div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span>Libre · cada domingo</span><span class="ver">v{esc(d["version"])}</span></div>
+<a class="mancheta" href="{raiz}">
+<img src="/img/jano-dorado.svg" alt="Jano, el dios de dos caras: emblema de La Puerta" width="108" height="120">
+<span><span class="nombre">La Puerta</span><span class="lema">La crónica semanal del Atlas</span></span>
+</a>
+</header>
+'''
+
+
+def nav(n, d, actual):
+    items = [('', 'Portada')] + [(p['slug'] + '/', p['nombre']) for p in d.get('paginas', [])]
+    li = ''.join(
+        f'<a href="/{n}/{u}"{" aria-current=page" if u == actual else ""}>{esc(t)}</a>' for u, t in items)
+    li += f'<a href="{ATLAS}/">El Atlas</a><a href="/archivo/">Archivo</a>'
+    return f'<nav class="secciones" aria-label="Secciones">{li}</nav>\n'
+
+
+def pie(n, d):
+    return (f'<footer><p>La Puerta · La crónica semanal del Atlas · '
+            f'<a href="{ATLAS}/">lapuertadelatlas.com</a> · Número {n} · {fecha_larga(d["fecha"])} · '
+            f'v{esc(d["version"])}</p>'
+            f'<p class="leyenda">{icono("puerta")} entrar en el Atlas · {icono("puente")} cruzar a otra página · '
+            f'{icono("ventana")} asomarse a la fuente</p></footer>\n</body>\n</html>\n')
+
+
+def portada(n, d):
+    p = d['portada']
+    pr, la = p['principal'], p['lateral']
+    pref = f'/{n}/'
+    out = []
+    out.append('<main class="hoja">')
+    out.append('<section class="fila primera">')
+    out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
+               f'<p class="entradilla">{esc(pr["entradilla"])}</p><div class="dos">{parrafos(pr)}</div>{pie_pieza(pr, pref)}</article>')
+    out.append(f'<article class="lateral"><p class="volanta">{esc(la["seccion"])}</p><h3>{esc(la["titulo"])}</h3>'
+               f'{parrafos(la)}{pie_pieza(la, pref)}</article>')
+    out.append('</section>')
+    out.append('<section class="fila breves">')
+    for b in p['breves']:
+        out.append(f'<article><p class="volanta">{esc(b["seccion"])}</p><h3>{esc(b["titulo"])}</h3>{parrafos(b)}{pie_pieza(b, pref)}</article>')
+    out.append('</section>')
+    ef, op = p['efemerides'], p['opinion']
+    items = ''.join(
+        f'<p><b>{esc(i["anio"])}</b>{esc(i["texto"])} {enlace("puerta", i["atlas"])}</p>' for i in ef['items'])
+    out.append(f'<section class="fila efop"><div class="efemerides"><p class="volanta">{esc(ef["titulo"])}</p>'
+               f'<div class="tres">{items}</div></div>')
+    pend = ' pendiente' if op.get('pendiente') else ''
+    out.append(f'<article class="opinion{pend}"><p class="volanta">Opinión</p><h3>{esc(op["titulo"])}</h3>{parrafos(op)}'
+               f'<p class="firma">{esc(op["firma"])}</p></article></section>')
+    h = p['humor']
+    out.append(f'<section class="humor"><div><p class="volanta">{esc(h["seccion"])}</p><h3>{esc(h["titulo"])}</h3></div>'
+               f'<div>{parrafos(h)}{pie_pieza(h, pref)}</div></section>')
+    out.append('</main>')
+    return '\n'.join(out) + '\n'
+
+
+def interior(n, d, pg):
+    pr, cu = pg['principal'], pg['cumple']
+    pref = f'/{n}/'
+    out = ['<main class="hoja interior">',
+           f'<p class="cinta"><span class="pastilla">{esc(pg["nombre"])}</span></p>',
+           '<section class="fila primera">']
+    cita = pr.get('cita')
+    ex = pr.get('explica')
+    lado = ''
+    if cita:
+        lado += f'<blockquote><p>{esc(cita["texto"])}</p><cite>{esc(cita["de"])}</cite></blockquote>'
+    if ex:
+        lado += (f'<div class="explica"><p class="etiqueta">El Atlas lo explica</p><p>{esc(ex["texto"])}</p>'
+                 + ''.join(enlace('puerta', a) for a in ex['atlas']) + '</div>')
+    out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
+               f'<p class="entradilla">{esc(pr["entradilla"])}</p><div class="dos">{parrafos(pr)}</div>'
+               f'<div class="lado">{lado}</div>{pie_pieza({"fuentes": pr.get("fuentes", [])})}</article>')
+    nums = ''.join(f'<div><b>{esc(i["n"])}</b><p>{esc(i["texto"])}</p></div>' for i in cu['items'])
+    out.append(f'<aside class="lateral cumple"><p class="etiqueta">{esc(cu["titulo"])}</p><div class="nums">{nums}</div>'
+               f'<div class="sabias"><p class="etiqueta">¿Sabías que…?</p><p>{esc(cu["sabias"])}</p>'
+               f'{pie_pieza({"atlas": cu.get("atlas", [])})}</div></aside>')
+    out.append('</section><section class="fila segundas">')
+    for s in pg['segundas']:
+        out.append(f'<article><p class="volanta">{esc(s["seccion"])}</p><h3>{esc(s["titulo"])}</h3>{parrafos(s)}{pie_pieza(s, pref)}</article>')
+    out.append('</section>')
+    if pg.get('sigue'):
+        out.append(f'<p class="sigue">{esc(pg["sigue"])}</p>')
+    out.append('</main>')
+    return '\n'.join(out) + '\n'
+
+
+def escribir(ruta, texto):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, 'w', encoding='utf-8') as f:
+        f.write(texto)
+
+
+def main():
+    numeros = []
+    for f in glob.glob(os.path.join(RAIZ, 'contenido', '*.json')):
+        with open(f, encoding='utf-8') as fh:
+            numeros.append(json.load(fh))
+    numeros.sort(key=lambda d: d['numero'])
+    if not numeros:
+        raise SystemExit('No hay números en contenido/.')
+
+    urls = []
+    for d in numeros:
+        n = d['numero']
+        carpeta = os.path.join(RAIZ, str(n))
+        if os.path.isdir(carpeta):
+            shutil.rmtree(carpeta)
+        pr = d['portada']['principal']
+        desc = f'La Puerta, número {n}: {pr["titulo"]}. La crónica semanal del Atlas Comparado de las Culturas.'
+        url = f'{BASE}/{n}/'
+        cuerpo = cabecera(n, d) + nav(n, d, '') + portada(n, d) + pie(n, d)
+        escribir(os.path.join(carpeta, 'index.html'),
+                 cabeza(f'La Puerta · número {n} · {pr["titulo"]}', desc, url, 'clasica') + cuerpo)
+        urls.append((url, d['fecha']))
+        for pg in d.get('paginas', []):
+            u = f'{BASE}/{n}/{pg["slug"]}/'
+            cuerpo = cabecera(n, d, f'/{n}/') + nav(n, d, pg['slug'] + '/') + interior(n, d, pg) + pie(n, d)
+            escribir(os.path.join(carpeta, pg['slug'], 'index.html'),
+                     cabeza(f'La Puerta · número {n} · {pg["nombre"]}', f'{pg["nombre"]}: {pg["principal"]["titulo"]}.', u, 'hibrida') + cuerpo)
+            urls.append((u, d['fecha']))
+
+    # Portada del sitio: el último número, con su dirección propia como canónica
+    ult = numeros[-1]
+    n = ult['numero']
+    pr = ult['portada']['principal']
+    cuerpo = cabecera(n, ult) + nav(n, ult, '') + portada(n, ult) + pie(n, ult)
+    escribir(os.path.join(RAIZ, 'index.html'),
+             cabeza('La Puerta · La crónica semanal del Atlas',
+                    'Cada domingo, noticias culturales y científicas reales, con la puerta abierta al Atlas Comparado de las Culturas.',
+                    f'{BASE}/{n}/', 'clasica') + cuerpo)
+
+    filas = ''.join(
+        f'<li><a href="/{d["numero"]}/">Número {d["numero"]}</a> · {fecha_larga(d["fecha"])} · {esc(d["portada"]["principal"]["titulo"])}</li>'
+        for d in reversed(numeros))
+    escribir(os.path.join(RAIZ, 'archivo', 'index.html'),
+             cabeza('Archivo · La Puerta', 'Todos los números de La Puerta, la crónica semanal del Atlas.', f'{BASE}/archivo/', 'clasica')
+             + cabecera(n, ult) + nav(n, ult, None)
+             + f'<main class="hoja archivo"><h2>Archivo</h2><ul>{filas}</ul></main>\n' + pie(n, ult))
+    urls.append((f'{BASE}/archivo/', ult['fecha']))
+    urls.insert(0, (f'{BASE}/', ult['fecha']))
+
+    sm = ''.join(f'<url><loc>{u}</loc><lastmod>{f}</lastmod></url>\n' for u, f in urls)
+    escribir(os.path.join(RAIZ, 'sitemap.xml'),
+             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm + '</urlset>\n')
+    escribir(os.path.join(RAIZ, 'robots.txt'),
+             f'# La Puerta · La crónica semanal del Atlas\n# {BASE}\n\nUser-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    print(f'Generados {len(numeros)} número(s), {len(urls)} direcciones en el sitemap.')
+
+
+if __name__ == '__main__':
+    main()

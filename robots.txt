@@ -1,0 +1,7 @@
+# La Puerta · La crónica semanal del Atlas
+# https://cronica.lapuertadelatlas.com
+
+User-agent: *
+Allow: /
+
+Sitemap: https://cronica.lapuertadelatlas.com/sitemap.xml

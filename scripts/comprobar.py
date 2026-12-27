@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Comprobaciones de La Puerta. Termina en «Todo correcto» o lista los problemas."""
+import glob
+import json
+import os
+import re
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+problemas = []
+avisos = []
+
+
+def textos(o, ruta=''):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from textos(v, f'{ruta}.{k}')
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from textos(v, f'{ruta}[{i}]')
+    elif isinstance(o, str):
+        yield ruta, o
+
+
+def piezas(d):
+    p = d['portada']
+    yield 'portada.principal', p['principal']
+    yield 'portada.lateral', p['lateral']
+    for i, b in enumerate(p['breves']):
+        yield f'portada.breves[{i}]', b
+    for pg in d.get('paginas', []):
+        yield f'{pg["slug"]}.principal', pg['principal']
+        for i, s in enumerate(pg.get('segundas', [])):
+            yield f'{pg["slug"]}.segundas[{i}]', s
+
+
+for f in sorted(glob.glob(os.path.join(RAIZ, 'contenido', '*.json'))):
+    nombre = os.path.relpath(f, RAIZ)
+    try:
+        d = json.load(open(f, encoding='utf-8'))
+    except Exception as e:
+        problemas.append(f'{nombre}: JSON inválido ({e})')
+        continue
+    if 'registro' in d:
+        d_sin_registro = {k: v for k, v in d.items() if k != 'registro'}
+    else:
+        d_sin_registro = d
+    for ruta, t in textos(d_sin_registro):
+        if '\u2014' in t:
+            problemas.append(f'{nombre}{ruta}: raya larga (—)')
+        if ', y ' in re.sub(r'<[^>]+>', '', t):
+            problemas.append(f'{nombre}{ruta}: «, y»')
+        if 'concordancia.ernestocisneros.art' in t:
+            problemas.append(f'{nombre}{ruta}: dirección antigua del Atlas')
+        if 'verificad' in t.lower():
+            problemas.append(f'{nombre}{ruta}: «verificado» (usar «Cotejado por el proyecto»)')
+    if not d.get('version'):
+        problemas.append(f'{nombre}: falta la versión')
+    for ruta, p in piezas(d):
+        fuentes = [x for x in p.get('fuentes', []) if x.get('url', '').startswith('https://')]
+        if not fuentes and not p.get('atlas'):
+            problemas.append(f'{nombre} {ruta}: noticia sin fuente enlazada')
+    op = d['portada'].get('opinion', {})
+    if op.get('pendiente'):
+        avisos.append(f'{nombre}: la columna de opinión está pendiente (marcador visible)')
+    if d.get('estado') == 'borrador':
+        avisos.append(f'{nombre}: número en borrador')
+
+# Páginas generadas: versión visible en el pie y ningún enlace a la dirección antigua
+for h in glob.glob(os.path.join(RAIZ, '**', 'index.html'), recursive=True):
+    s = open(h, encoding='utf-8').read()
+    r = os.path.relpath(h, RAIZ)
+    if not re.search(r'<footer>.*?· v\d', s, re.S):
+        problemas.append(f'{r}: la versión no se ve en el pie')
+    if 'concordancia.ernestocisneros.art' in s:
+        problemas.append(f'{r}: dirección antigua del Atlas')
+    if '\u2014' in re.sub(r'<style.*?</style>', '', s, flags=re.S):
+        problemas.append(f'{r}: raya larga (—)')
+
+for a in avisos:
+    print('Aviso:', a)
+if problemas:
+    print('\n'.join(problemas))
+    sys.exit(1)
+print('Todo correcto.')
