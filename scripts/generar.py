@@ -94,7 +94,7 @@ def cabecera(n, d, raiz='/'):
     return f'''<header>
 <div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span>Libre · cada domingo</span><span class="ver">v{esc(d["version"])}</span></div>
 <a class="mancheta" href="{raiz}">
-<img class="jano" src="/img/jano-escultura-oro.webp" alt="Jano, el dios de dos caras que mira al pasado y al futuro: emblema de La Puerta" width="680" height="556">
+<img class="jano" src="/img/jano-escultura-oro.webp" alt="Jano, el dios de dos caras que mira al pasado y al futuro: emblema de La Puerta" width="560" height="528">
 <span class="filete" aria-hidden="true"></span>
 <span class="marca"><img class="rotulo" src="/img/la-puerta-rotulo.svg" alt="La Puerta" width="468" height="102"><span class="lema"><i aria-hidden="true"></i>La crónica semanal del Atlas<i aria-hidden="true"></i></span></span>
 </a>
@@ -130,6 +130,13 @@ def portada(n, d):
     out.append(f'<article class="lateral"><p class="volanta">{esc(la["seccion"])}</p><h3>{esc(la["titulo"])}</h3>'
                f'{parrafos(la)}{pie_pieza(la, pref)}</article>')
     out.append('</section>')
+    cv = p.get('convencion')
+    if cv:
+        sen = ''.join(
+            f'<div class="sen {x["tipo"]}"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONO[x["tipo"]]}</svg>'
+            f'<div><p class="sen-nombre">{esc(x["nombre"])}<span>{esc(x["verbo"])}</span></p><p>{esc(x["texto"])}</p></div></div>'
+            for x in cv['senales'])
+        out.append(f'<section class="convencion"><div class="cv-cab"><p class="volanta">{esc(cv["titulo"])}</p><p>{esc(cv["texto"])}</p></div><div class="cv-sen">{sen}</div></section>')
     out.append('<section class="fila breves">')
     for b in p['breves']:
         out.append(f'<article><p class="volanta">{esc(b["seccion"])}</p><h3>{esc(b["titulo"])}</h3>{parrafos(b)}{pie_pieza(b, pref)}</article>')

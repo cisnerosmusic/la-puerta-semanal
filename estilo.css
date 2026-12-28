@@ -87,3 +87,15 @@ nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,
 .rotulo{width:100%;height:auto}
 .lema{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--oro);display:flex;align-items:center;gap:clamp(8px,1.6vw,18px);font-size:clamp(12px,2.6vw,27px);margin-top:.15em;white-space:nowrap}
 .lema i{display:block;width:clamp(18px,6vw,80px);height:1px;background:var(--oro)}
+
+/* La convención de las tres señales (número cero) */
+.convencion{display:grid;grid-template-columns:1fr 3fr;gap:28px;align-items:center;margin-top:-10px;border-bottom:3px double var(--tinta);padding:18px 0}
+.convencion .cv-cab p:last-child{font-style:italic;font-size:15px;margin:0}
+.cv-sen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sen{display:flex;gap:14px;align-items:center;color:var(--tinta)}
+.sen+.sen{border-left:1px solid var(--linea);padding-left:22px}
+.sen svg{flex:none;color:var(--rojo)}
+.sen p{margin:0;font-size:14px;line-height:1.4}
+.sen-nombre{font-family:'Playfair Display',serif;font-weight:700;font-size:21px!important;line-height:1.1!important;margin-bottom:4px!important}
+.sen-nombre span{display:block;margin-top:2px;font-family:'Old Standard TT',serif;font-style:italic;font-weight:400;font-size:15px;color:var(--rojo)}
+@media (max-width:900px){.convencion{grid-template-columns:1fr}.cv-sen{grid-template-columns:1fr}.sen+.sen{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:12px}}
