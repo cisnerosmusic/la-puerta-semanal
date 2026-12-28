@@ -60,6 +60,19 @@ for f in sorted(glob.glob(os.path.join(RAIZ, 'contenido', '*.json'))):
         fuentes = [x for x in p.get('fuentes', []) if x.get('url', '').startswith('https://')]
         if not fuentes and not p.get('atlas'):
             problemas.append(f'{nombre} {ruta}: noticia sin fuente enlazada')
+        im = p.get('imagen')
+        if im:
+            for campo in ('src', 'alt', 'pie', 'credito'):
+                if not im.get(campo):
+                    problemas.append(f'{nombre} {ruta}: a la imagen le falta «{campo}»')
+            if not im.get('src', '').endswith('.webp'):
+                problemas.append(f'{nombre} {ruta}: la imagen no es WebP')
+            elif not os.path.exists(os.path.join(RAIZ, im['src'].lstrip('/'))):
+                problemas.append(f'{nombre} {ruta}: no existe {im["src"]}')
+            if im.get('tipo') == 'ilustracion' and not im.get('pie', '').startswith('Ilustración'):
+                problemas.append(f'{nombre} {ruta}: una ilustración debe llevar el pie «Ilustración…»')
+            if im.get('tipo') not in ('foto', 'ilustracion'):
+                problemas.append(f'{nombre} {ruta}: tipo de imagen desconocido')
     op = d['portada'].get('opinion', {})
     if op.get('pendiente'):
         avisos.append(f'{nombre}: la columna de opinión está pendiente (marcador visible)')

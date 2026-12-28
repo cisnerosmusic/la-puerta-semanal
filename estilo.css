@@ -99,3 +99,12 @@ nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,
 .sen-nombre{font-family:'Playfair Display',serif;font-weight:700;font-size:21px!important;line-height:1.1!important;margin-bottom:4px!important}
 .sen-nombre span{display:block;margin-top:2px;font-family:'Old Standard TT',serif;font-style:italic;font-weight:400;font-size:15px;color:var(--rojo)}
 @media (max-width:900px){.convencion{grid-template-columns:1fr}.cv-sen{grid-template-columns:1fr}.sen+.sen{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:12px}}
+
+/* Imágenes: fotos en tinta sepia, siempre con pie y crédito */
+.img{margin:4px 0 12px}
+.img img{display:block;width:100%;height:auto;border:1px solid var(--linea)}
+.img figcaption{font-size:12.5px;line-height:1.4;font-style:italic;color:var(--gris);margin-top:5px}
+.img .cred{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#7b7262}
+.img .cred a{color:inherit}
+.img.grande{margin:6px 0 16px}
+.hibrida .img figcaption,.hibrida .img .cred{font-family:'Inter',system-ui,sans-serif}

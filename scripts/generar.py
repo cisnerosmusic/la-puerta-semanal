@@ -54,6 +54,16 @@ def pie_pieza(p, prefijo=''):
     return f'<div class="enlaces">{"".join(partes)}</div>' if partes else ''
 
 
+def figura(p, clase=''):
+    im = p.get('imagen')
+    if not im:
+        return ''
+    pie = esc(im['pie'])
+    cred = f'<a href="{esc(im["url"])}" rel="noopener">{esc(im["credito"])}</a>' if im.get('url') else esc(im['credito'])
+    return (f'<figure class="img {clase}"><img src="{esc(im["src"])}" alt="{esc(im["alt"])}" width="{im["ancho"]}" height="{im["alto"]}" loading="lazy" decoding="async">'
+            f'<figcaption>{pie} <span class="cred">{cred}</span></figcaption></figure>')
+
+
 def parrafos(p):
     return ''.join(f'<p>{t}</p>' for t in p.get('texto', []))
 
@@ -126,7 +136,7 @@ def portada(n, d):
     out.append('<main class="hoja">')
     out.append('<section class="fila primera">')
     out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
-               f'<p class="entradilla">{esc(pr["entradilla"])}</p><div class="dos">{parrafos(pr)}</div>{pie_pieza(pr, pref)}</article>')
+               f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>{pie_pieza(pr, pref)}</article>')
     out.append(f'<article class="lateral"><p class="volanta">{esc(la["seccion"])}</p><h3>{esc(la["titulo"])}</h3>'
                f'{parrafos(la)}{pie_pieza(la, pref)}</article>')
     out.append('</section>')
@@ -139,7 +149,7 @@ def portada(n, d):
         out.append(f'<section class="convencion"><div class="cv-cab"><p class="volanta">{esc(cv["titulo"])}</p><p>{esc(cv["texto"])}</p></div><div class="cv-sen">{sen}</div></section>')
     out.append('<section class="fila breves">')
     for b in p['breves']:
-        out.append(f'<article><p class="volanta">{esc(b["seccion"])}</p><h3>{esc(b["titulo"])}</h3>{parrafos(b)}{pie_pieza(b, pref)}</article>')
+        out.append(f'<article><p class="volanta">{esc(b["seccion"])}</p><h3>{esc(b["titulo"])}</h3>{figura(b)}{parrafos(b)}{pie_pieza(b, pref)}</article>')
     out.append('</section>')
     ef, op = p['efemerides'], p['opinion']
     items = ''.join(
@@ -171,7 +181,7 @@ def interior(n, d, pg):
         lado += (f'<div class="explica"><p class="etiqueta">El Atlas lo explica</p><p>{esc(ex["texto"])}</p>'
                  + ''.join(enlace('puerta', a) for a in ex['atlas']) + '</div>')
     out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
-               f'<p class="entradilla">{esc(pr["entradilla"])}</p><div class="dos">{parrafos(pr)}</div>'
+               f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>'
                f'<div class="lado">{lado}</div>{pie_pieza({"fuentes": pr.get("fuentes", [])})}</article>')
     nums = ''.join(f'<div><b>{esc(i["n"])}</b><p>{esc(i["texto"])}</p></div>' for i in cu['items'])
     out.append(f'<aside class="lateral cumple"><p class="etiqueta">{esc(cu["titulo"])}</p><div class="nums">{nums}</div>'

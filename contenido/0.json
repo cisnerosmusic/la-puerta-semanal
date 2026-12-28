@@ -87,8 +87,8 @@
         ],
         "fuentes": [
           {
-            "texto": "NASA en la reunión anual de la AGU, vía Eos",
-            "url": "https://eos.org/research-and-developments/dawn-of-the-roman-era"
+            "texto": "NASA, comunicado de las primeras imágenes del Roman (7 de diciembre de 2026)",
+            "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
           }
         ],
         "atlas": [
@@ -100,6 +100,16 @@
         "puente": {
           "texto": "Sigue en Ciencia y vida",
           "url": "ciencia-y-vida/"
+        },
+        "imagen": {
+          "src": "/img/0/roman-carina.webp",
+          "ancho": 900,
+          "alto": 506,
+          "tipo": "foto",
+          "alt": "Nubes de gas y miles de estrellas en el complejo de la nebulosa de Carina, fotografiado por el telescopio Roman",
+          "pie": "El complejo de la nebulosa de Carina, en una de las primeras imágenes del telescopio Roman.",
+          "credito": "NASA, STScI, Caltech/IPAC (dominio público)",
+          "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
         }
       },
       {
@@ -138,7 +148,17 @@
             "texto": "Historia de la música › el fonógrafo de Edison",
             "url": "https://lapuertadelatlas.com/musica/#edis"
           }
-        ]
+        ],
+        "imagen": {
+          "src": "/img/0/fonografo-edison-1878.webp",
+          "ancho": 900,
+          "alto": 356,
+          "tipo": "foto",
+          "alt": "Fonógrafo de hoja de estaño de Edison: un cilindro sobre un eje largo con dos ruedas de inercia, montado en una base de madera",
+          "pie": "Un fonógrafo de hoja de estaño de 1878.",
+          "credito": "Smithsonian, Museo Nacional de Historia Estadounidense (CC0)",
+          "url": "https://www.si.edu/object/nmah_855475"
+        }
       },
       {
         "seccion": "Vida · el año",
@@ -264,10 +284,20 @@
         },
         "fuentes": [
           {
-            "texto": "NASA en la reunión anual de la AGU, vía Eos (7 de diciembre de 2026)",
-            "url": "https://eos.org/research-and-developments/dawn-of-the-roman-era"
+            "texto": "NASA, comunicado de las primeras imágenes del Roman (7 de diciembre de 2026)",
+            "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
           }
-        ]
+        ],
+        "imagen": {
+          "src": "/img/0/roman-centro-galactico.webp",
+          "ancho": 1200,
+          "alto": 675,
+          "tipo": "foto",
+          "alt": "El centro de la Vía Láctea, una multitud de estrellas entre bandas de polvo oscuro, en un mosaico del telescopio Roman",
+          "pie": "El centro de la Vía Láctea: un mosaico de 28 campos del telescopio Roman con unos 300 millones de estrellas.",
+          "credito": "NASA, STScI, Caltech/IPAC (dominio público)",
+          "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
+        }
       },
       "cumple": {
         "titulo": "Cumplen años en 2027",
