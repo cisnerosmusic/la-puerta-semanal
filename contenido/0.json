@@ -33,7 +33,17 @@
           "texto": "El mundo en el tiempo",
           "url": "https://lapuertadelatlas.com/mapa/"
         }
-      ]
+      ],
+      "imagen": {
+        "src": "/img/0/monte-alban.webp",
+        "ancho": 1400,
+        "alto": 591,
+        "tipo": "foto",
+        "alt": "La Gran Plaza de Monte Albán con una plataforma de piedra en primer plano y, al fondo, la ciudad de Oaxaca en el valle",
+        "pie": "Monte Albán, la gran ciudad zapoteca, domina el valle de Oaxaca. La Tumba 10 está en el valle de Etla, al noroeste.",
+        "credito": "Bobak Ha'Eri, Wikimedia Commons, CC BY 2.5 (en tinta sepia)",
+        "url": "https://commons.wikimedia.org/wiki/File:Monte_Alb%C3%A1n-12-05oaxaca034.jpg"
+      }
     },
     "lateral": {
       "seccion": "Letras y cine · 1 de enero",
