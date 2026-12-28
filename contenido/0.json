@@ -62,7 +62,16 @@
           "texto": "Historia de la literatura",
           "url": "https://lapuertadelatlas.com/literatura/"
         }
-      ]
+      ],
+      "imagen": {
+        "src": "/img/0/ilustracion-1931.webp",
+        "ancho": 426,
+        "alto": 588,
+        "tipo": "ilustracion",
+        "alt": "Ilustración en grabado de tres figuras del cine de 1931: el monstruo de Frankenstein, el conde Drácula y el vagabundo de Chaplin",
+        "pie": "Ilustración: tres estrenos de 1931 que el 1 de enero pasan al dominio público en Estados Unidos.",
+        "credito": "La Puerta"
+      }
     },
     "convencion": {
       "titulo": "Así se lee La Puerta",

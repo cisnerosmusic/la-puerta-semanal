@@ -138,7 +138,7 @@ def portada(n, d):
     out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
                f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>{pie_pieza(pr, pref)}</article>')
     out.append(f'<article class="lateral"><p class="volanta">{esc(la["seccion"])}</p><h3>{esc(la["titulo"])}</h3>'
-               f'{parrafos(la)}{pie_pieza(la, pref)}</article>')
+               f'{parrafos(la)}{figura(la)}{pie_pieza(la, pref)}</article>')
     out.append('</section>')
     cv = p.get('convencion')
     if cv:
