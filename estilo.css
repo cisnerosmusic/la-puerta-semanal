@@ -84,11 +84,6 @@ blockquote cite{display:block;font-style:normal;font-size:11px;letter-spacing:.1
 }
 nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,56px));max-width:calc(1200px - 2*clamp(16px,4vw,56px))}
 .hibrida .sabias .enl.puerta{color:#e2c98f}
-/* Cabecera: emblema a la izquierda, filete vertical, nombre y lema; todo en oro envejecido */
-.mancheta{justify-content:center;gap:clamp(14px,3vw,34px);padding:clamp(16px,2.5vw,26px) clamp(18px,4vw,48px)}
-.filete{width:1px;align-self:stretch;background:var(--oro);opacity:.7;flex:none}
+/* Cabecera: emblema junto al nombre, todo en oro envejecido */
 .marca{display:flex;flex-direction:column;align-items:center}
-.lema{color:var(--oro);display:flex;align-items:center;gap:14px;letter-spacing:.02em}
-.lema i{display:block;width:clamp(24px,6vw,70px);height:1px;background:var(--oro);opacity:.8}
-.franja{color:var(--tinta)}
-@media (max-width:600px){.lema i{display:none}.filete{display:none}}
+.lema{color:var(--oro)}

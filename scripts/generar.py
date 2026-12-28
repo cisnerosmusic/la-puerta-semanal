@@ -95,8 +95,7 @@ def cabecera(n, d, raiz='/'):
 <div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span>Libre · cada domingo</span><span class="ver">v{esc(d["version"])}</span></div>
 <a class="mancheta" href="{raiz}">
 <img src="/img/jano-dorado.svg" alt="Jano, el dios de dos caras: emblema de La Puerta" width="108" height="120">
-<span class="filete" aria-hidden="true"></span>
-<span class="marca"><span class="nombre">La Puerta</span><span class="lema"><i aria-hidden="true"></i>La crónica semanal del Atlas<i aria-hidden="true"></i></span></span>
+<span class="marca"><span class="nombre">La Puerta</span><span class="lema">La crónica semanal del Atlas</span></span>
 </a>
 </header>
 '''
