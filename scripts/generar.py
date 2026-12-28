@@ -83,7 +83,7 @@ def cabeza(titulo, descripcion, url, css):
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B0F0D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css?v={GENERADOR}">
 </head>
 <body class="{css}">
@@ -94,8 +94,9 @@ def cabecera(n, d, raiz='/'):
     return f'''<header>
 <div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span>Libre · cada domingo</span><span class="ver">v{esc(d["version"])}</span></div>
 <a class="mancheta" href="{raiz}">
-<img src="/img/jano-dorado.svg" alt="Jano, el dios de dos caras: emblema de La Puerta" width="108" height="120">
-<span class="marca"><span class="nombre">La Puerta</span><span class="lema">La crónica semanal del Atlas</span></span>
+<img class="jano" src="/img/jano-escultura-oro.webp" alt="Jano, el dios de dos caras que mira al pasado y al futuro: emblema de La Puerta" width="680" height="556">
+<span class="filete" aria-hidden="true"></span>
+<span class="marca"><img class="rotulo" src="/img/la-puerta-rotulo.svg" alt="La Puerta" width="468" height="102"><span class="lema"><i aria-hidden="true"></i>La crónica semanal del Atlas<i aria-hidden="true"></i></span></span>
 </a>
 </header>
 '''
