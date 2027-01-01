@@ -1,6 +1,6 @@
 # La Puerta · instrucciones para agentes
 
-> **Borrador v0.1 para revisión de Ernesto Cisneros Cino.** Nada de este archivo es definitivo hasta que él lo apruebe.
+> **Borrador v0.2 para revisión de Ernesto Cisneros Cino.** Nada de este archivo es definitivo hasta que él lo apruebe.
 
 **La Puerta** es la crónica semanal del [Atlas Comparado de las Culturas](https://lapuertadelatlas.com). Sale cada domingo en https://cronica.lapuertadelatlas.com. La dirige Ernesto Cisneros Cino.
 
@@ -21,6 +21,28 @@ Su propósito es llevar lectores al Atlas: cada número cuenta noticias cultural
 5. **«Cotejado por el proyecto»**, nunca «verificado».
 6. **Temas delicados:** la sección «Ciencia y religión» y la futura sección sobre teorías de la conspiración se tratan con neutralidad, con hechos y fuentes, sin burla hacia las creencias de nadie.
 7. Se respetan las licencias: no se copian textos ni imágenes ajenas sin permiso. Las citas textuales son breves y van atribuidas.
+
+## Secciones
+
+Cada número tiene entre 4 y 8 páginas, con partes fijas y partes variables.
+
+**Fijas (salen siempre, en este orden):**
+
+1. **Portada.** Noticia principal con imagen, una pieza lateral, cuatro breves, efemérides del año y la columna de opinión de Ernesto.
+2. **Ciencia y vida.** Una pieza principal, la caja «Cumplen años» con su «¿Sabías que…?» y dos o tres piezas segundas.
+3. **Artes y música.** Misma estructura.
+4. **Letras.** Un poema o un cuento breve. Si es de otro autor, debe ser de dominio público y se cita la edición.
+- **La última** (siempre la última página). Sátira política sin nombres propios de personas reales y con el mismo trato para todos los colores; chistes absurdos; «Leyes de verdad», cada una con su fuente legal enlazada; «La paradoja de la semana».
+
+**Variables (pueden estar o no):** Ciencia y religión (con la serie «Si hubieras nacido en…»), Fama (teorías de la conspiración: qué es real y qué no), Acta diurna (breves del día a día) y El Atlas responde.
+
+**Nunca:** horóscopos, astrología, predicciones ni nada por el estilo.
+
+## Imágenes
+
+- Solo imágenes de dominio público, con licencia libre o con permiso; siempre con pie y crédito enlazado. Todas en WebP y en tinta sepia.
+- Las ilustraciones generadas o dibujadas llevan el pie «Ilustración» y no contradicen lo que dicen las fuentes.
+- El comprobador exige pie, crédito, texto alternativo y formato WebP.
 
 ## Las tres señales
 

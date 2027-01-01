@@ -1,31 +1,54 @@
 {
   "numero": 0,
-  "fecha": "2026-12-27",
-  "semana": "semana del 27 de diciembre de 2026",
-  "version": "0.7",
+  "fecha": "2027-01-03",
+  "semana": "domingo 3 de enero de 2027",
+  "version": "0.8",
   "estado": "borrador",
+  "secciones": {
+    "fijas": [
+      "Portada",
+      "Ciencia y vida",
+      "Artes y música",
+      "Letras",
+      "La última"
+    ],
+    "variables": [
+      "Ciencia y religión",
+      "Fama (teorías de la conspiración)",
+      "Acta diurna",
+      "El Atlas responde"
+    ]
+  },
   "registro": [
     "Huitzo: la tumba está en la cima del cerro de la Cantera, parte del sitio arqueológico Cerro de la Campana (recuento del INAH de diciembre de 2026). El anuncio original fue el 23 de enero de 2026.",
-    "Sulawesi: la fuente pasa de «BBC, balance de 2026» a la nota de Griffith University sobre el estudio de Nature (21 de enero de 2026). La cueva, Liang Metanduno, está en la isla de Muna, al sureste de Sulawesi.",
-    "La cita del Atlas en «Ciencia y vida» se cambia por una frase literal del capítulo «Historia de las ciencias» (entrada «El universo se expande»)."
+    "Sulawesi: la fuente es el balance científico de BBC News Mundo (23 de diciembre de 2026) y la nota de Griffith University sobre el estudio de Nature. La cueva, Liang Metanduno, está en la isla de Muna, al sureste de Sulawesi.",
+    "Darío, «Año nuevo»: texto de Prosas profanas según la edición de Obras completas (Mundo Latino) en Project Gutenberg. En el verso 2 esa transcripción trae «Y el fulgor»; seguimos «y al fulgor», como otras ediciones.",
+    "El naufragio de Kekova se data por el estilo de sus ánforas, no por madera: no se conservó nada del casco.",
+    "La Puerta no puede generar imágenes: las ilustraciones de grabado son de Ernesto Cisneros Cino; las demás fotos y grabados son de dominio público o de licencia libre, con su crédito."
   ],
   "portada": {
     "principal": {
-      "seccion": "Arqueología · Oaxaca",
-      "titulo": "Un búho guarda la tumba de un señor zapoteca",
-      "entradilla": "El INAH cierra el año con la Tumba 10 de Huitzo: una cámara funeraria pintada en ocre, blanco, verde, rojo y azul, en lo alto del cerro de la Cantera.",
+      "seccion": "Arqueología · Turquía",
+      "titulo": "El barco más viejo del mundo naufragó cuando se alzaban las pirámides",
+      "entradilla": "Frente a la isla de Kekova, unos buzos dieron con el naufragio más antiguo que se conoce: entre 4.400 y 4.700 años, en plena Edad del Bronce.",
+      "imagen": {
+        "src": "/img/0/barco-meketre.webp",
+        "ancho": 1200,
+        "alto": 892,
+        "tipo": "foto",
+        "alt": "Maqueta egipcia de madera pintada: un velero de casco verde con remeros y un mástil alto",
+        "pie": "Así navegaban unos siglos después: maqueta de un velero de la tumba de Meketre, en Egipto, hacia 1980 antes de nuestra era.",
+        "credito": "The Metropolitan Museum of Art (CC0, dominio público)",
+        "url": "https://www.metmuseum.org/art/collection/search/577298"
+      },
       "texto": [
-        "En la entrada de la antecámara, un búho modelado cubre con el pico el rostro estucado y pintado de un señor zapoteca, quizá el antepasado al que se dedicó el lugar. En los muros de la cámara sobrevive parte de una pintura que representa una procesión de personajes. La tumba forma parte del sitio arqueológico Cerro de la Campana, en el valle de Etla.",
-        "<b>Lo que dice el Atlas.</b> Los zapotecas levantaron Monte Albán hacia el 500 antes de nuestra era, una de las primeras ciudades de Mesoamérica. En «El mundo en el tiempo» puede seguirse, etapa por etapa, cómo creció su territorio."
+        "Del casco no quedó ni una astilla. Lo que sobrevivió fueron tres anclas de piedra y una treintena de ánforas de cerámica, algunas todavía con restos de lo que llevaban. Por el estilo de esas vasijas los arqueólogos fecharon el barco en la Edad del Bronce Temprana, más o menos cuando en Egipto se levantaba la Gran Pirámide.",
+        "<b>Lo que dice el Atlas.</b> En «El mundo en el tiempo» puede verse qué pueblos compartían entonces el Mediterráneo oriental: un mar que ya era camino antes de ser frontera."
       ],
       "fuentes": [
         {
-          "texto": "INAH, recuento de hallazgos de 2026, vía Prensa Latina (22 de diciembre de 2026)",
-          "url": "https://www.prensa-latina.cu/2026/12/22/mexico-huellas-de-dinosaurios-y-ciudad-maya-entre-hallazgos-de-2026/"
-        },
-        {
-          "texto": "INAH, boletín 30, anuncio de la Tumba 10 (23 de enero de 2026)",
-          "url": "https://inah.gob.mx/images/boletines/2026/30/Boletin_30.pdf"
+          "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
+          "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
         }
       ],
       "atlas": [
@@ -33,28 +56,31 @@
           "texto": "El mundo en el tiempo",
           "url": "https://lapuertadelatlas.com/mapa/"
         }
-      ],
-      "imagen": {
-        "src": "/img/0/monte-alban.webp",
-        "ancho": 1400,
-        "alto": 591,
-        "tipo": "foto",
-        "alt": "La Gran Plaza de Monte Albán con una plataforma de piedra en primer plano y, al fondo, la ciudad de Oaxaca en el valle",
-        "pie": "Monte Albán, la gran ciudad zapoteca, domina el valle de Oaxaca. La Tumba 10 está en el valle de Etla, al noroeste.",
-        "credito": "Bobak Ha'Eri, Wikimedia Commons, CC BY 2.5 (en tinta sepia)",
-        "url": "https://commons.wikimedia.org/wiki/File:Monte_Alb%C3%A1n-12-05oaxaca034.jpg"
-      }
+      ]
     },
     "lateral": {
       "seccion": "Letras y cine · 1 de enero",
       "titulo": "Drácula, Frankenstein y Chaplin salen de la cárcel del copyright",
       "texto": [
-        "Con el año nuevo pasan al dominio público de Estados Unidos las obras publicadas en 1931: las películas <i>Drácula</i>, <i>Frankenstein</i> y <i>Luces de la ciudad</i>, la novela <i>La buena tierra</i> de Pearl S. Buck y la canción «As Time Goes By». En Europa quedan libres los autores muertos en 1956, como Bertolt Brecht y A. A. Milne, el padre de Winnie the Pooh."
+        "Desde el viernes son de todos, en Estados Unidos, las obras publicadas en 1931: las películas <i>Drácula</i>, <i>Frankenstein</i> y <i>Luces de la ciudad</i>, <i>La buena tierra</i> de Pearl S. Buck, los primeros libros del Dr. Seuss, la canción «As Time Goes By» y un cuadro muy famoso, <i>La persistencia de la memoria</i> de Dalí. Ojo: queda libre la versión de 1931, no los personajes tal como se añadieron después, ni las marcas registradas."
       ],
+      "imagen": {
+        "src": "/img/0/ilustracion-1931.webp",
+        "alto": 912,
+        "tipo": "ilustracion",
+        "alt": "Ilustración en grabado de tres figuras del cine de 1931: el monstruo de Frankenstein, el conde Drácula y el vagabundo de Chaplin",
+        "pie": "Ilustración: tres estrenos de 1931 que el 1 de enero pasan al dominio público en Estados Unidos.",
+        "credito": "La Puerta",
+        "ancho": 660
+      },
       "fuentes": [
         {
           "texto": "Duke Law, Public Domain Day 2027",
           "url": "https://cspd.law.duke.edu/publicdomainday/2027"
+        },
+        {
+          "texto": "AP, obras que entran al dominio público en 2027, vía KSL",
+          "url": "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027"
         }
       ],
       "atlas": [
@@ -62,16 +88,7 @@
           "texto": "Historia de la literatura",
           "url": "https://lapuertadelatlas.com/literatura/"
         }
-      ],
-      "imagen": {
-        "src": "/img/0/ilustracion-1931.webp",
-        "ancho": 660,
-        "alto": 912,
-        "tipo": "ilustracion",
-        "alt": "Ilustración en grabado de tres figuras del cine de 1931: el monstruo de Frankenstein, el conde Drácula y el vagabundo de Chaplin",
-        "pie": "Ilustración: tres estrenos de 1931 que el 1 de enero pasan al dominio público en Estados Unidos.",
-        "credito": "La Puerta"
-      }
+      ]
     },
     "convencion": {
       "titulo": "Así se lee La Puerta",
@@ -102,24 +119,8 @@
         "seccion": "Ciencia · el cielo",
         "titulo": "El telescopio Roman abre los ojos",
         "texto": [
-          "La NASA presentó el 7 de diciembre las primeras imágenes del telescopio espacial Nancy Grace Roman: el universo lejano visto como nunca antes."
+          "La NASA presentó el 7 de diciembre las primeras imágenes del telescopio espacial Nancy Grace Roman: nebulosas, galaxias y el corazón de la Vía Láctea."
         ],
-        "fuentes": [
-          {
-            "texto": "NASA, comunicado de las primeras imágenes del Roman (7 de diciembre de 2026)",
-            "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
-          }
-        ],
-        "atlas": [
-          {
-            "texto": "Las estrellas",
-            "url": "https://lapuertadelatlas.com/estrellas/"
-          }
-        ],
-        "puente": {
-          "texto": "Sigue en Ciencia y vida",
-          "url": "ciencia-y-vida/"
-        },
         "imagen": {
           "src": "/img/0/roman-carina.webp",
           "ancho": 900,
@@ -129,77 +130,85 @@
           "pie": "El complejo de la nebulosa de Carina, en una de las primeras imágenes del telescopio Roman.",
           "credito": "NASA, STScI, Caltech/IPAC (dominio público)",
           "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
-        }
-      },
-      {
-        "seccion": "Artes · el año",
-        "titulo": "Una mano de 67.800 años",
-        "texto": [
-          "El contorno de una mano en una cueva de la isla de Muna, junto a Sulawesi (Indonesia), fechado en al menos 67.800 años, es la pintura rupestre más antigua que se conoce. Fue uno de los hallazgos del año."
-        ],
+        },
         "fuentes": [
           {
-            "texto": "Griffith University, estudio publicado en Nature (21 de enero de 2026)",
-            "url": "https://news.griffith.edu.au/?p=85777"
+            "texto": "NASA, comunicado de las primeras imágenes del Roman (7 de diciembre de 2026)",
+            "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
           }
         ],
         "atlas": [
           {
-            "texto": "Historia del arte",
-            "url": "https://lapuertadelatlas.com/arte/"
-          }
-        ]
-      },
-      {
-        "seccion": "Música · 1877-2027",
-        "titulo": "Ciento cincuenta años del fonógrafo",
-        "texto": [
-          "En 1877 Edison grabó el sonido en una hoja de estaño y lo hizo volver a sonar. Este 1 de enero, además, las grabaciones de 1926 pasan al dominio público en Estados Unidos."
-        ],
-        "fuentes": [
-          {
-            "texto": "Duke Law, Public Domain Day 2027",
-            "url": "https://cspd.law.duke.edu/publicdomainday/2027"
-          }
-        ],
-        "atlas": [
-          {
-            "texto": "Historia de la música › el fonógrafo de Edison",
-            "url": "https://lapuertadelatlas.com/musica/#edis"
-          }
-        ],
-        "imagen": {
-          "src": "/img/0/fonografo-edison-1878.webp",
-          "ancho": 900,
-          "alto": 356,
-          "tipo": "foto",
-          "alt": "Fonógrafo de hoja de estaño de Edison: un cilindro sobre un eje largo con dos ruedas de inercia, montado en una base de madera",
-          "pie": "Un fonógrafo de hoja de estaño de 1878.",
-          "credito": "Smithsonian, Museo Nacional de Historia Estadounidense (CC0)",
-          "url": "https://www.si.edu/object/nmah_855475"
-        }
-      },
-      {
-        "seccion": "Vida · el año",
-        "titulo": "Huellas de dinosaurio en Michoacán",
-        "texto": [
-          "Más de 50 huellas del Cretácico, de carnívoros, raptores y picos de pato, aparecieron en el cauce de un río de Apatzingán."
-        ],
-        "fuentes": [
-          {
-            "texto": "INAH, recuento de hallazgos de 2026, vía Prensa Latina",
-            "url": "https://www.prensa-latina.cu/2026/12/22/mexico-huellas-de-dinosaurios-y-ciudad-maya-entre-hallazgos-de-2026/"
+            "texto": "Las estrellas y el origen de los átomos",
+            "url": "https://lapuertadelatlas.com/estrellas/"
           }
         ],
         "puente": {
           "texto": "Sigue en Ciencia y vida",
           "url": "ciencia-y-vida/"
         }
+      },
+      {
+        "seccion": "Arqueología · Oaxaca",
+        "titulo": "Un búho guarda la tumba de un señor zapoteca",
+        "texto": [
+          "En la Tumba 10 de Huitzo, un búho de estuco cubre con el pico el rostro pintado de un señor zapoteca. El INAH la cuenta entre los hallazgos del año."
+        ],
+        "fuentes": [
+          {
+            "texto": "INAH, recuento de hallazgos de 2026, vía Prensa Latina (22 de diciembre de 2026)",
+            "url": "https://www.prensa-latina.cu/2026/12/22/mexico-huellas-de-dinosaurios-y-ciudad-maya-entre-hallazgos-de-2026/"
+          }
+        ],
+        "atlas": [
+          {
+            "texto": "El mundo en el tiempo",
+            "url": "https://lapuertadelatlas.com/mapa/"
+          }
+        ]
+      },
+      {
+        "seccion": "Artes · el año",
+        "titulo": "Una mano de 67.800 años",
+        "texto": [
+          "El contorno de una mano soplado en una cueva de la isla de Muna, junto a Sulawesi, es la pintura rupestre más antigua que se conoce."
+        ],
+        "fuentes": [
+          {
+            "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
+            "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+          }
+        ],
+        "puente": {
+          "texto": "Sigue en Artes y música",
+          "url": "artes-y-musica/"
+        }
+      },
+      {
+        "seccion": "Mundo · 2027",
+        "titulo": "Un año para viajar mejor",
+        "texto": [
+          "Naciones Unidas dedica 2027 al turismo sostenible y resiliente: viajar sin gastar los lugares que se visitan."
+        ],
+        "fuentes": [
+          {
+            "texto": "ONU Turismo, Año Internacional del Turismo Sostenible y Resiliente 2027",
+            "url": "https://www.untourism.int/sustainable-development/international-year-of-sustainable-and-resilient-tourism-2027"
+          }
+        ]
       }
     ],
     "efemerides": {
       "titulo": "Efemérides · lo que cumple años en 2027",
       "items": [
+        {
+          "anio": "1827",
+          "texto": "Nace Josef Strauss, el hermano callado de los valses.",
+          "atlas": {
+            "texto": "La música",
+            "url": "https://lapuertadelatlas.com/musica/#clas"
+          }
+        },
         {
           "anio": "1877",
           "texto": "Edison presenta el fonógrafo.",
@@ -222,14 +231,6 @@
           "atlas": {
             "texto": "La pandemia",
             "url": "https://lapuertadelatlas.com/covid/#sir27"
-          }
-        },
-        {
-          "anio": "1952",
-          "texto": "Cuatro minutos y treinta y tres segundos de silencio de John Cage.",
-          "atlas": {
-            "texto": "La música",
-            "url": "https://lapuertadelatlas.com/musica/#cage"
           }
         },
         {
@@ -257,19 +258,6 @@
       ],
       "firma": "Ernesto Cisneros Cino",
       "pendiente": true
-    },
-    "humor": {
-      "seccion": "La razón tropieza",
-      "titulo": "La paradoja de la semana",
-      "texto": [
-        "<b>Olbers.</b> Si el universo fuera eterno, inmóvil, infinito y lleno de estrellas, mirásemos donde mirásemos daríamos con una. Entonces, ¿por qué es oscura la noche? La respuesta tiene que ver con la edad del universo y con su expansión: la misma expansión que Lemaître dedujo hace cien años."
-      ],
-      "atlas": [
-        {
-          "texto": "Cuando la razón tropieza consigo misma › paradojas famosas",
-          "url": "https://lapuertadelatlas.com/curiosidad/humor/#lista-paradojas"
-        }
-      ]
     }
   },
   "paginas": [
@@ -348,6 +336,25 @@
       },
       "segundas": [
         {
+          "seccion": "Biodiversidad · el año",
+          "titulo": "Un gato tigre en Bolivia y un mono que no se dejaba ver",
+          "texto": [
+            "Dos mamíferos entraron en 2026 en los catálogos. Uno es un gato tigre boliviano, de un grupo de felinos tan parecidos entre sí que podrían ser hasta cinco especies distintas. El otro es un mono del Congo de labios anaranjados, al que la gente del lugar llama «Likweli» y que nunca se había dejado ver el tiempo suficiente para describirlo. Los confirmaron grabaciones de sonido, fotos y análisis genéticos."
+          ],
+          "fuentes": [
+            {
+              "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
+              "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+            }
+          ],
+          "atlas": [
+            {
+              "texto": "La vida",
+              "url": "https://lapuertadelatlas.com/vida/"
+            }
+          ]
+        },
+        {
           "seccion": "Paleontología · Michoacán",
           "titulo": "Tres familias de dinosaurios cruzaron el mismo río",
           "texto": [
@@ -378,7 +385,419 @@
           ]
         }
       ],
-      "sigue": "Sigue en la página 4: Artes y música"
+      "sigue": "Sigue en la página 3: Artes y música",
+      "numero": 2,
+      "fija": true
+    },
+    {
+      "slug": "artes-y-musica",
+      "nombre": "Artes y música",
+      "numero": 3,
+      "fija": true,
+      "principal": {
+        "seccion": "Música · Viena, 1 de enero",
+        "titulo": "Doscientos años del Strauss que vivía a la sombra",
+        "entradilla": "El Concierto de Año Nuevo de la Filarmónica de Viena celebró el bicentenario de Josef Strauss, el hermano menos famoso de la dinastía del vals.",
+        "imagen": {
+          "src": "/img/0/zorn-vals.webp",
+          "ancho": 700,
+          "alto": 1003,
+          "tipo": "foto",
+          "alt": "Aguafuerte de una pareja que baila un vals en un salón en penumbra, rodeada de otras parejas",
+          "pie": "El vals, según el grabador sueco Anders Zorn (aguafuerte de 1891).",
+          "credito": "The Metropolitan Museum of Art (CC0, dominio público)",
+          "url": "https://www.metmuseum.org/art/collection/search/384540"
+        },
+        "texto": [
+          "Josef Strauss nació en 1827 y pasó la vida eclipsado por su hermano mayor, Johann, el de <i>El Danubio azul</i>. Este 1 de enero la Sala Dorada del Musikverein le devolvió el centro del escenario: media docena de sus piezas sonaron en el programa, entre ellas <i>Delirien</i> y la polca <i>Jocus</i>.",
+          "El concierto tuvo además dos estrenos de otro tipo. Lo dirigió por primera vez el ruso Tugan Sokhiev, que trabaja con la orquesta desde 2009. Por primera vez sonó una obra de una compositora francesa, <i>Callirhoë</i> de Cécile Chaminade. El Coro de Niñas de Viena cantó en dos polcas."
+        ],
+        "cita": {
+          "texto": "Al final, como cada año, El Danubio azul y la Marcha Radetzky.",
+          "de": "El programa del concierto"
+        },
+        "explica": {
+          "texto": "La Viena de los valses fue antes la de Haydn, Mozart y Beethoven. La historia de la música del Atlas recorre ese camino.",
+          "atlas": [
+            {
+              "texto": "Entrar en Historia de la música",
+              "url": "https://lapuertadelatlas.com/musica/#clas"
+            }
+          ]
+        },
+        "fuentes": [
+          {
+            "texto": "El Debate, programa del Concierto de Año Nuevo 2027 (30 de diciembre de 2026)",
+            "url": "https://www.eldebate.com/cultura/20261230/programa-concierto-ano-nuevo-2027-todas-obras-josef-strauss-protagonista-cnsm_495857.html"
+          },
+          {
+            "texto": "Excélsior, Tugan Sokhiev dirige el concierto de 2027",
+            "url": "https://www.excelsior.com.mx/cultura/concierto-ciclo-nuevo-2027-tugan-sokhiev"
+          }
+        ]
+      },
+      "cumple": {
+        "titulo": "El año en las artes",
+        "items": [
+          {
+            "n": "67.800",
+            "texto": "años tiene la mano de Muna, la pintura rupestre más antigua"
+          },
+          {
+            "n": "150",
+            "texto": "años cumple en 2027 el fonógrafo de Edison"
+          },
+          {
+            "n": "1931",
+            "texto": "es el año de las obras que ya son de todos en Estados Unidos"
+          },
+          {
+            "n": "200",
+            "texto": "años del nacimiento de Josef Strauss"
+          }
+        ],
+        "sabias": "La mano de Muna es más de mil años más antigua que la pintura que tenía el récord, en España. Para el arqueólogo Adam Brumm, de Griffith University, pone en duda que la explosión creativa humana ocurriera en un rincón de Europa.",
+        "fuentes": [
+          {
+            "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
+            "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+          }
+        ],
+        "atlas": [
+          {
+            "texto": "Historia del arte",
+            "url": "https://lapuertadelatlas.com/arte/"
+          }
+        ]
+      },
+      "segundas": [
+        {
+          "seccion": "Música · 1877-2027",
+          "titulo": "Ciento cincuenta años del fonógrafo",
+          "texto": [
+            "En 1877 Edison grabó el sonido en una hoja de estaño enrollada en un cilindro y lo hizo volver a sonar. Este 1 de enero, además, las grabaciones publicadas en 1926 pasaron al dominio público en Estados Unidos."
+          ],
+          "imagen": {
+            "src": "/img/0/fonografo-edison-1878.webp",
+            "ancho": 900,
+            "alto": 356,
+            "tipo": "foto",
+            "alt": "Fonógrafo de hoja de estaño de Edison: un cilindro sobre un eje largo con dos ruedas de inercia, montado en una base de madera",
+            "pie": "Un fonógrafo de hoja de estaño de 1878.",
+            "credito": "Smithsonian, Museo Nacional de Historia Estadounidense (CC0)",
+            "url": "https://www.si.edu/object/nmah_855475"
+          },
+          "fuentes": [
+            {
+              "texto": "Duke Law, Public Domain Day 2027",
+              "url": "https://cspd.law.duke.edu/publicdomainday/2027"
+            }
+          ],
+          "atlas": [
+            {
+              "texto": "Historia de la música › el fonógrafo de Edison",
+              "url": "https://lapuertadelatlas.com/musica/#edis"
+            }
+          ]
+        },
+        {
+          "seccion": "Pintura · dominio público",
+          "titulo": "Los relojes blandos ya no tienen dueño en Estados Unidos",
+          "texto": [
+            "<i>La persistencia de la memoria</i>, pintada por Dalí en 1931, entró al dominio público estadounidense con el año nuevo. En Europa seguirá protegida hasta 2060, porque allí cuentan setenta años desde la muerte del autor. Dalí murió en 1989."
+          ],
+          "fuentes": [
+            {
+              "texto": "AP, obras que entran al dominio público en 2027, vía KSL",
+              "url": "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027"
+            }
+          ],
+          "atlas": [
+            {
+              "texto": "Historia del arte",
+              "url": "https://lapuertadelatlas.com/arte/"
+            }
+          ]
+        }
+      ],
+      "sigue": "Sigue en la página 4: Letras"
+    },
+    {
+      "slug": "letras",
+      "nombre": "Letras",
+      "numero": 4,
+      "fija": true,
+      "poema": {
+        "seccion": "El poema de la semana",
+        "titulo": "Año nuevo",
+        "autor": "Rubén Darío",
+        "dedicatoria": "A J. Piquet",
+        "obra": "Prosas profanas (1896)",
+        "estrofas": [
+          [
+            "A las doce de la noche, por las puertas de la gloria",
+            "y al fulgor de perla y oro de una luz extraterrestre,",
+            "sale en hombros de cuatro ángeles, y en su silla gestatoria,",
+            "San Silvestre."
+          ],
+          [
+            "Más hermoso que un rey mago, lleva puesta la tiara,",
+            "de que son bellos diamantes Sirio, Arturo y Orión;",
+            "y el anillo de su diestra, hecho cual si fuese para",
+            "Salomón."
+          ],
+          [
+            "Sus pies cubren los joyeles de la Osa adamantina,",
+            "y su capa raras piedras de una ilustre Visapur;",
+            "y colgada sobre el pecho resplandece la divina",
+            "Cruz del Sur."
+          ],
+          [
+            "Va el pontífice hacia Oriente; ¿va a encontrar el áureo barco",
+            "donde al brillo de la aurora viene en triunfo el rey Enero?",
+            "Ya la aljaba de Diciembre se fue toda por el arco",
+            "del Arquero."
+          ],
+          [
+            "A la orilla del abismo misterioso de lo Eterno",
+            "el inmenso Sagitario no se cansa de flechar;",
+            "le sustenta el frío Polo, lo corona el blanco Invierno,",
+            "y le cubre los riñones el vellón azul del mar."
+          ],
+          [
+            "Cada flecha que dispara, cada flecha es una hora;",
+            "doce aljabas, cada año, para él trae el rey Enero;",
+            "en la sombra se destaca la figura vencedora",
+            "del Arquero."
+          ],
+          [
+            "Al redor de la figura del gigante se oye el vuelo",
+            "misterioso y fugitivo de las almas que se van,",
+            "y el ruido con que pasa por la bóveda del cielo",
+            "con sus alas membranosas el murciélago Satán."
+          ],
+          [
+            "San Silvestre, bajo el palio de un zodiaco de virtudes,",
+            "del celeste Vaticano se detiene en los umbrales",
+            "mientras himnos y motetes canta un coro de laudes",
+            "inmortales."
+          ],
+          [
+            "Reza el santo y pontifica; y al mirar que viene el barco",
+            "donde en triunfo llega Enero,",
+            "ante Dios bendice al mundo; y su brazo abarca el arco",
+            "y el Arquero."
+          ]
+        ],
+        "imagen": {
+          "src": "/img/0/grandville-estrellas.webp",
+          "ancho": 360,
+          "alto": 445,
+          "tipo": "foto",
+          "alt": "Grabado de un anciano con bastón sentado junto a un muchacho, mirando el cielo nocturno",
+          "pie": "«Las estrellas fugaces», grabado de J. J. Grandville para las canciones de Béranger (1836).",
+          "credito": "The Metropolitan Museum of Art (CC0, dominio público)",
+          "url": "https://www.metmuseum.org/art/collection/search/813215"
+        },
+        "nota": "Darío convierte la noche de San Silvestre en un mapa del cielo. Brillan Sirio, Arturo, Orión, la Osa Mayor, la Cruz del Sur y Sagitario, el arquero que dispara una flecha por cada hora del año. Rubén Darío murió en 1916: su obra es de todos.",
+        "fuentes": [
+          {
+            "texto": "Rubén Darío, Prosas profanas, Obras completas, vol. II (Mundo Latino), en Project Gutenberg",
+            "url": "https://www.gutenberg.org/ebooks/47650"
+          }
+        ],
+        "atlas": [
+          {
+            "texto": "Historia de la literatura",
+            "url": "https://lapuertadelatlas.com/literatura/"
+          },
+          {
+            "texto": "Las estrellas y el origen de los átomos",
+            "url": "https://lapuertadelatlas.com/estrellas/"
+          }
+        ]
+      },
+      "sigue": "Sigue en la página 5: Ciencia y religión"
+    },
+    {
+      "slug": "ciencia-y-religion",
+      "nombre": "Ciencia y religión",
+      "numero": 5,
+      "fija": false,
+      "principal": {
+        "seccion": "Cien años de una idea",
+        "titulo": "El cura que vio nacer el universo",
+        "entradilla": "Georges Lemaître era sacerdote católico y físico. En 1927 propuso que el universo se expande. Nunca mezcló los dos oficios.",
+        "texto": [
+          "Lemaître dedujo la expansión de las ecuaciones de la relatividad general y de las primeras medidas de las galaxias. Más tarde fue más lejos: si el universo crece, en el pasado fue pequeño. Todo habría empezado en lo que llamó un «átomo primitivo». La idea que hoy conocemos como Big Bang nació, así, de la mano de un cura.",
+          "Cuando el papa Pío XII celebró en 1951 la nueva cosmología como un eco de la creación, Lemaître prefirió mantener separados los planos: la física no demostraba la fe, ni la fe necesitaba la física. Cien años después, su prudencia sigue siendo una lección para creyentes y no creyentes."
+        ],
+        "cita": {
+          "texto": "De ahí salió la idea de un origen del universo, que Lemaître llamó «átomo primitivo».",
+          "de": "Del Atlas · Historia de las ciencias"
+        },
+        "explica": {
+          "texto": "El Atlas cuenta el camino de Lemaître a Hubble y cómo se comparan los relatos del origen en las tradiciones del mundo.",
+          "atlas": [
+            {
+              "texto": "Entrar en Historia de las ciencias",
+              "url": "https://lapuertadelatlas.com/ciencia/#hubl"
+            },
+            {
+              "texto": "Entrar en Creencias, mitos y pensamiento",
+              "url": "https://lapuertadelatlas.com/creencias/"
+            }
+          ]
+        },
+        "fuentes": [
+          {
+            "texto": "Archivos de la UCLouvain, Lemaître y el discurso «Un'Ora» de Pío XII (22 de noviembre de 1951)",
+            "url": "https://archives.uclouvain.be/exhibits/show/georges-lemaitre-en/beginning-or-creation/pius-xii-un-ora"
+          }
+        ]
+      },
+      "cumple": {
+        "titulo": "Si hubieras nacido en…",
+        "items": [
+          {
+            "n": "600",
+            "texto": "la India, hacia el año 600"
+          },
+          {
+            "n": "3",
+            "texto": "grandes caminos a mano: hindú, budista y jaina"
+          }
+        ],
+        "sabias": "Esta serie no pregunta qué creencia es verdadera. Pregunta algo más modesto: qué habrías creído si hubieras nacido en otro lugar y otro siglo. Lo que pensamos también depende del mapa.",
+        "atlas": [
+          {
+            "texto": "Creencias, mitos y pensamiento",
+            "url": "https://lapuertadelatlas.com/creencias/"
+          }
+        ]
+      },
+      "segundas": [
+        {
+          "seccion": "Si hubieras nacido en… la India del año 600",
+          "titulo": "Entre templos, monasterios y ascetas",
+          "imagen": {
+            "src": "/img/0/buda-gupta.webp",
+            "ancho": 700,
+            "alto": 1024,
+            "tipo": "foto",
+            "alt": "Estatua de bronce de un Buda de pie con la mano derecha alzada en gesto de protección",
+            "pie": "Buda en gesto de protección, bronce del norte de la India (probablemente Bihar), de finales del siglo VI o comienzos del VII.",
+            "credito": "The Metropolitan Museum of Art (CC0, dominio público)",
+            "url": "https://www.metmuseum.org/art/collection/search/38965"
+          },
+          "texto": [
+            "Lo más probable es que tu vida girara en torno a los dioses de la tradición que hoy llamamos hindú: Shiva, Vishnu, la Diosa, con sus templos de piedra que empezaban a multiplicarse. Pero podías cruzarte con monjes budistas camino de Nalanda, el gran monasterio donde se estudiaba filosofía, lógica y medicina, al que pocos años después llegaría desde China el peregrino Xuanzang. También con ascetas jainas, que llevaban la no violencia hasta barrer el suelo para no pisar insectos."
+          ],
+          "atlas": [
+            {
+              "texto": "Yogācāra, la escuela que estudió Xuanzang",
+              "url": "https://lapuertadelatlas.com/pensamiento/yogacara/"
+            }
+          ]
+        }
+      ],
+      "sigue": "Sigue en la página 6: La última"
+    },
+    {
+      "slug": "la-ultima",
+      "nombre": "La última",
+      "numero": 6,
+      "fija": true,
+      "satira": {
+        "seccion": "Sátira",
+        "titulo": "Última hora del mundo",
+        "imagen": {
+          "src": "/img/0/grandville-1832.webp",
+          "ancho": 1200,
+          "alto": 491,
+          "tipo": "foto",
+          "alt": "Litografía satírica de 1832: un desfile caótico de personajes disfrazados, con banderas y plumas, pasa revista ante una multitud",
+          "pie": "La sátira política tiene abuelos: «Gran revista pasada por la caricatura», litografía de J. J. Grandville (1832).",
+          "credito": "The Metropolitan Museum of Art (CC0, dominio público)",
+          "url": "https://www.metmuseum.org/art/collection/search/359122"
+        },
+        "piezas": [
+          {
+            "titulo": "Los gobiernos del mundo llegan por fin a un acuerdo unánime",
+            "texto": "Tras décadas de desencuentros, todos los gobiernos del planeta, de izquierda, de derecha y de centro, coincidieron en una declaración conjunta: la culpa de todo la tiene 2026. El año saliente no pudo defenderse porque, según fuentes oficiales, «ya no está»."
+          },
+          {
+            "titulo": "Crean una comisión para reducir las comisiones",
+            "texto": "La nueva Comisión para la Reducción de Comisiones celebró su primera sesión con éxito: acordó crear tres subcomisiones que estudiarán la manera de reducirla."
+          },
+          {
+            "titulo": "Simplifican los trámites",
+            "texto": "A partir de este año, para solicitar la simplificación de un trámite bastará con rellenar el formulario F-27, disponible en la ventanilla 4 de martes a martes, previa cita pedida en el formulario F-26."
+          }
+        ]
+      },
+      "chistes": {
+        "seccion": "Chistes absurdos",
+        "items": [
+          "¿Por qué el libro de matemáticas estaba triste? Porque tenía demasiados problemas y ninguno era suyo.",
+          "Un fotón llega a un hotel. El recepcionista le pregunta si trae equipaje. «No, gracias, viajo ligero».",
+          "Le pregunté a Jano qué opinaba del año nuevo. Me contestó que lo estaba viendo venir… y también irse.",
+          "Un hombre entra en una biblioteca y pide un libro sobre la paranoia. La bibliotecaria le susurra: «Está justo detrás de usted»."
+        ]
+      },
+      "leyes": {
+        "seccion": "Leyes de verdad",
+        "nota": "Parecen inventadas. No lo son: todas siguen en los libros.",
+        "items": [
+          {
+            "lugar": "Reino Unido, 1986",
+            "texto": "La Ley del Salmón castiga manipular salmones «en circunstancias sospechosas»: cuando alguien cree, o podría sospechar razonablemente, que el pez se pescó de forma ilegal.",
+            "fuente": {
+              "texto": "Salmon Act 1986, sección 32",
+              "url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32"
+            }
+          },
+          {
+            "lugar": "Londres, 1839",
+            "texto": "Volar una cometa en la calle, si molesta a vecinos o transeúntes, es delito en el distrito de la Policía Metropolitana desde el reinado de Victoria.",
+            "fuente": {
+              "texto": "Metropolitan Police Act 1839, sección 54, párrafo 17",
+              "url": "https://www.legislation.gov.uk/ukpga/Vict/2-3/47/section/54"
+            }
+          },
+          {
+            "lugar": "Suiza, 2008",
+            "texto": "No se puede tener un solo cobaya, ni un solo periquito: los animales sociales deben vivir acompañados. Hay quien alquila un compañero cuando el otro muere.",
+            "fuente": {
+              "texto": "Oficina Federal de Seguridad Alimentaria y Veterinaria (BLV), protección animal",
+              "url": "https://www.blv.admin.ch/blv/en/home/tiere/tierschutz.html"
+            }
+          }
+        ]
+      },
+      "paradoja": {
+        "seccion": "La razón tropieza",
+        "titulo": "La paradoja de la semana",
+        "texto": [
+          "<b>Olbers.</b> Si el universo fuera eterno, inmóvil, infinito y lleno de estrellas, mirásemos donde mirásemos daríamos con una. Entonces, ¿por qué es oscura la noche? La respuesta tiene que ver con la edad del universo y con su expansión: la misma expansión que Lemaître dedujo hace cien años."
+        ],
+        "atlas": [
+          {
+            "texto": "Cuando la razón tropieza consigo misma › paradojas famosas",
+            "url": "https://lapuertadelatlas.com/curiosidad/humor/#lista-paradojas"
+          }
+        ],
+        "imagen": {
+          "src": "/img/0/mellan-luna.webp",
+          "ancho": 600,
+          "alto": 652,
+          "tipo": "foto",
+          "alt": "Grabado de la Luna llena con sus mares y cráteres, hecho con una sola línea en espiral",
+          "pie": "La Luna llena según el grabador francés Claude Mellan (1635), uno de los primeros retratos fieles de nuestro satélite.",
+          "credito": "The Metropolitan Museum of Art (CC0, dominio público)",
+          "url": "https://www.metmuseum.org/art/collection/search/393543"
+        }
+      }
     }
   ]
 }

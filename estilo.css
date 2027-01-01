@@ -108,3 +108,48 @@ nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,
 .img .cred a{color:inherit}
 .img.grande{margin:6px 0 16px}
 .hibrida .img figcaption,.hibrida .img .cred{font-family:'Inter',system-ui,sans-serif}
+
+/* Páginas interiores: número de página, poema, sátira, chistes y leyes */
+.cinta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pagina{font-family:'Inter',system-ui,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.segundas.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.segundas.n1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.segundas.n1 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0 24px}
+.segundas.n1 article .img{grid-row:1/5;grid-column:1}
+.segundas.n1 article>:not(.img){grid-column:2}
+.poema{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;border-bottom:1px solid var(--tinta);padding-bottom:26px}
+.poema h2{font-size:clamp(40px,6vw,64px)}
+.poema .autor{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin:0}
+.poema .obra{font-style:italic;color:var(--gris)}
+.poema .nota{font-size:15px;line-height:1.5;border-top:1px solid var(--linea);padding-top:10px}
+.versos{font-family:'EB Garamond','Old Standard TT',serif;font-size:19px;line-height:1.5;columns:2;column-gap:36px}
+.versos .dedicatoria{font-style:italic;text-align:right;color:var(--gris);column-span:all}
+.estrofa{break-inside:avoid;margin:0 0 1em}
+.quebrado{display:inline-block;padding-left:55%}
+.satira{border-bottom:1px solid var(--tinta);padding-bottom:22px}
+.satira h2{font-size:clamp(32px,4.5vw,48px)}
+.tres-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tres-col article+article{border-left:1px solid var(--linea);padding-left:24px}
+.tres-col h3{font-size:23px;line-height:1.15}
+.dos-cajas{grid-template-columns:1fr 1fr}
+.chistes p:not(.volanta){font-size:16px;border-bottom:1px dotted var(--linea);padding-bottom:10px}
+.leyes{border-left:1px solid var(--tinta);padding-left:28px}
+.leyes .nota{font-style:italic;font-size:15px}
+.leyes ul{list-style:none;padding:0;margin:0}
+.leyes li{margin:0 0 12px;font-size:15.5px;line-height:1.5}
+.leyes .enl{display:flex;margin-top:3px}
+.humor .img img{border-color:#4a443b}.humor .img figcaption{color:#cfc4ad}.humor .img .cred{color:#a89e8a}
+@media (max-width:900px){
+.segundas.n3,.segundas.n1,.poema,.tres-col,.dos-cajas{grid-template-columns:1fr}
+.segundas.n1 article{display:block}
+.tres-col article+article,.leyes{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:16px}
+.versos{columns:1}
+}
+/* Ajustes v0.8 */
+.segundas.n1 article{align-content:start;grid-auto-rows:min-content}
+.segundas.n1 article .img{grid-row:1/span 8}
+.versos{columns:1;font-size:18.5px}
+.quebrado{padding-left:40%}
+.img.grande img{max-height:680px;object-fit:contain;background:#ebe2cf}
+.hibrida .humor .volanta{color:#e2b04a}
+.hibrida .humor .enl,.hibrida .humor .enl.puerta{color:#e2c98f}

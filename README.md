@@ -4,7 +4,7 @@
 
 - Dirección: https://cronica.lapuertadelatlas.com
 - Dirige: Ernesto Cisneros Cino
-- Versión del número cero: 0.7 (borrador)
+- Versión del número cero: 0.8 (borrador, 6 páginas)
 
 ## Cómo funciona
 

@@ -159,38 +159,71 @@ def portada(n, d):
     pend = ' pendiente' if op.get('pendiente') else ''
     out.append(f'<article class="opinion{pend}"><p class="volanta">Opinión</p><h3>{esc(op["titulo"])}</h3>{parrafos(op)}'
                f'<p class="firma">{esc(op["firma"])}</p></article></section>')
-    h = p['humor']
-    out.append(f'<section class="humor"><div><p class="volanta">{esc(h["seccion"])}</p><h3>{esc(h["titulo"])}</h3></div>'
+    h = p.get('humor')
+    if h: out.append(f'<section class="humor"><div><p class="volanta">{esc(h["seccion"])}</p><h3>{esc(h["titulo"])}</h3></div>'
                f'<div>{parrafos(h)}{pie_pieza(h, pref)}</div></section>')
     out.append('</main>')
     return '\n'.join(out) + '\n'
 
 
 def interior(n, d, pg):
-    pr, cu = pg['principal'], pg['cumple']
     pref = f'/{n}/'
+    etiqueta = 'Sección fija' if pg.get('fija', True) else 'Esta semana'
     out = ['<main class="hoja interior">',
-           f'<p class="cinta"><span class="pastilla">{esc(pg["nombre"])}</span></p>',
-           '<section class="fila primera">']
-    cita = pr.get('cita')
-    ex = pr.get('explica')
-    lado = ''
-    if cita:
-        lado += f'<blockquote><p>{esc(cita["texto"])}</p><cite>{esc(cita["de"])}</cite></blockquote>'
-    if ex:
-        lado += (f'<div class="explica"><p class="etiqueta">El Atlas lo explica</p><p>{esc(ex["texto"])}</p>'
-                 + ''.join(enlace('puerta', a) for a in ex['atlas']) + '</div>')
-    out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
-               f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>'
-               f'<div class="lado">{lado}</div>{pie_pieza({"fuentes": pr.get("fuentes", [])})}</article>')
-    nums = ''.join(f'<div><b>{esc(i["n"])}</b><p>{esc(i["texto"])}</p></div>' for i in cu['items'])
-    out.append(f'<aside class="lateral cumple"><p class="etiqueta">{esc(cu["titulo"])}</p><div class="nums">{nums}</div>'
-               f'<div class="sabias"><p class="etiqueta">¿Sabías que…?</p><p>{esc(cu["sabias"])}</p>'
-               f'{pie_pieza({"atlas": cu.get("atlas", [])})}</div></aside>')
-    out.append('</section><section class="fila segundas">')
-    for s in pg['segundas']:
-        out.append(f'<article><p class="volanta">{esc(s["seccion"])}</p><h3>{esc(s["titulo"])}</h3>{parrafos(s)}{pie_pieza(s, pref)}</article>')
-    out.append('</section>')
+           f'<p class="cinta"><span class="pastilla">{esc(pg["nombre"])}</span>'
+           f'<span class="pagina">Página {pg.get("numero", "")} · {etiqueta}</span></p>']
+    pr, cu = pg.get('principal'), pg.get('cumple')
+    if pr or cu:
+        out.append('<section class="fila primera">')
+        if pr:
+            lado = ''
+            if pr.get('cita'):
+                lado += f'<blockquote><p>{esc(pr["cita"]["texto"])}</p><cite>{esc(pr["cita"]["de"])}</cite></blockquote>'
+            if pr.get('explica'):
+                ex = pr['explica']
+                lado += (f'<div class="explica"><p class="etiqueta">El Atlas lo explica</p><p>{esc(ex["texto"])}</p>'
+                         + ''.join(enlace('puerta', a) for a in ex['atlas']) + '</div>')
+            out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
+                       f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>'
+                       f'<div class="lado">{lado}</div>{pie_pieza({"fuentes": pr.get("fuentes", [])})}</article>')
+        if cu:
+            nums = ''.join(f'<div><b>{esc(i["n"])}</b><p>{esc(i["texto"])}</p></div>' for i in cu['items'])
+            out.append(f'<aside class="lateral cumple"><p class="etiqueta">{esc(cu["titulo"])}</p><div class="nums">{nums}</div>'
+                       f'<div class="sabias"><p class="etiqueta">¿Sabías que…?</p><p>{esc(cu["sabias"])}</p>'
+                       f'{pie_pieza({"fuentes": cu.get("fuentes", []), "atlas": cu.get("atlas", [])})}</div></aside>')
+        out.append('</section>')
+    if pg.get('segundas'):
+        out.append(f'<section class="fila segundas n{len(pg["segundas"])}">')
+        for s in pg['segundas']:
+            out.append(f'<article><p class="volanta">{esc(s["seccion"])}</p><h3>{esc(s["titulo"])}</h3>{figura(s)}{parrafos(s)}{pie_pieza(s, pref)}</article>')
+        out.append('</section>')
+    po = pg.get('poema')
+    if po:
+        est = ''.join('<p class="estrofa">' + '<br>'.join(
+            (f'<span class="quebrado">{esc(v)}</span>' if len(v) < 24 else esc(v)) for v in e) + '</p>' for e in po['estrofas'])
+        out.append(f'<section class="poema"><div class="poema-cab"><p class="volanta">{esc(po["seccion"])}</p>'
+                   f'<h2>{esc(po["titulo"])}</h2><p class="autor">{esc(po["autor"])}</p>'
+                   f'<p class="obra">{esc(po["obra"])}</p>{figura(po)}<p class="nota">{esc(po["nota"])}</p>{pie_pieza(po, pref)}</div>'
+                   f'<div class="versos"><p class="dedicatoria">{esc(po["dedicatoria"])}</p>{est}</div></section>')
+    sa = pg.get('satira')
+    if sa:
+        piezas = ''.join(f'<article><h3>{esc(x["titulo"])}</h3><p>{esc(x["texto"])}</p></article>' for x in sa['piezas'])
+        out.append(f'<section class="satira"><p class="volanta">{esc(sa["seccion"])}</p><h2>{esc(sa["titulo"])}</h2>'
+                   f'{figura(sa, "grande")}<div class="tres-col">{piezas}</div></section>')
+    ch, le = pg.get('chistes'), pg.get('leyes')
+    if ch or le:
+        out.append('<section class="fila dos-cajas">')
+        if ch:
+            out.append(f'<div class="chistes"><p class="volanta">{esc(ch["seccion"])}</p>'
+                       + ''.join(f'<p>{esc(c)}</p>' for c in ch['items']) + '</div>')
+        if le:
+            items = ''.join(f'<li><b>{esc(x["lugar"])}.</b> {esc(x["texto"])} {enlace("ventana", x["fuente"])}</li>' for x in le['items'])
+            out.append(f'<div class="leyes"><p class="volanta">{esc(le["seccion"])}</p><p class="nota">{esc(le["nota"])}</p><ul>{items}</ul></div>')
+        out.append('</section>')
+    h = pg.get('paradoja')
+    if h:
+        out.append(f'<section class="humor"><div><p class="volanta">{esc(h["seccion"])}</p><h3>{esc(h["titulo"])}</h3>{figura(h)}</div>'
+                   f'<div>{parrafos(h)}{pie_pieza(h, pref)}</div></section>')
     if pg.get('sigue'):
         out.append(f'<p class="sigue">{esc(pg["sigue"])}</p>')
     out.append('</main>')
@@ -229,7 +262,7 @@ def main():
             u = f'{BASE}/{n}/{pg["slug"]}/'
             cuerpo = cabecera(n, d, f'/{n}/') + nav(n, d, pg['slug'] + '/') + interior(n, d, pg) + pie(n, d)
             escribir(os.path.join(carpeta, pg['slug'], 'index.html'),
-                     cabeza(f'La Puerta · número {n} · {pg["nombre"]}', f'{pg["nombre"]}: {pg["principal"]["titulo"]}.', u, 'hibrida') + cuerpo)
+                     cabeza(f'La Puerta · número {n} · {pg["nombre"]}', f'{pg["nombre"]} · La Puerta, número {n}.', u, 'hibrida') + cuerpo)
             urls.append((u, d['fecha']))
 
     # Portada del sitio: el último número, con su dirección propia como canónica

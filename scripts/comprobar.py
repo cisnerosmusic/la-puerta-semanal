@@ -29,9 +29,17 @@ def piezas(d):
     for i, b in enumerate(p['breves']):
         yield f'portada.breves[{i}]', b
     for pg in d.get('paginas', []):
-        yield f'{pg["slug"]}.principal', pg['principal']
+        if pg.get('principal'):
+            yield f'{pg["slug"]}.principal', pg['principal']
         for i, s in enumerate(pg.get('segundas', [])):
             yield f'{pg["slug"]}.segundas[{i}]', s
+        if pg.get('poema'):
+            yield f'{pg["slug"]}.poema', pg['poema']
+        for clave in ('satira', 'paradoja'):
+            if pg.get(clave):
+                yield f'{pg["slug"]}.{clave}', dict(pg[clave], atlas=pg[clave].get('atlas') or [{'url': 'interno'}])
+        for i, ley in enumerate(pg.get('leyes', {}).get('items', [])):
+            yield f'{pg["slug"]}.leyes[{i}]', {'fuentes': [ley['fuente']]}
 
 
 for f in sorted(glob.glob(os.path.join(RAIZ, 'contenido', '*.json'))):
@@ -48,7 +56,7 @@ for f in sorted(glob.glob(os.path.join(RAIZ, 'contenido', '*.json'))):
     for ruta, t in textos(d_sin_registro):
         if '\u2014' in t:
             problemas.append(f'{nombre}{ruta}: raya larga (—)')
-        if ', y ' in re.sub(r'<[^>]+>', '', t):
+        if ', y ' in re.sub(r'<[^>]+>', '', t) and '.estrofas' not in ruta:
             problemas.append(f'{nombre}{ruta}: «, y»')
         if 'concordancia.ernestocisneros.art' in t:
             problemas.append(f'{nombre}{ruta}: dirección antigua del Atlas')
