@@ -4,13 +4,17 @@
 
 - Dirección: https://cronica.lapuertadelatlas.com
 - Dirige: Ernesto Cisneros Cino
-- Versión del número cero: 0.8 (borrador, 6 páginas)
+- Versión del número cero: 0.9 (borrador, 6 páginas)
 
 ## Cómo funciona
 
 - El contenido de cada número está en `contenido/N.json`.
-- `python3 scripts/generar.py` construye las páginas (no se editan a mano).
-- `python3 scripts/comprobar.py` revisa estilo, fuentes, enlaces y versión.
+- Una sola vez: `python -m pip install -r requirements.txt` y `python -m playwright install chromium`.
+- `python3 scripts/generar.py` construye las páginas en una carpeta temporal y exige la validación del formato antes de sustituirlas (no se editan a mano).
+- `python3 scripts/comprobar.py` revisa estilo, fuentes, enlaces, versión y el formato real renderizado.
+- Todas las páginas tienen un único pliego de **1200 × 2400 px**. Se escala sin cambiar la composición. El modo de lectura es una alternativa adaptable.
+- Las fuentes tipográficas locales (Google Fonts) se distribuyen con sus licencias OFL en `fuentes/`.
+- GitHub Actions exige regeneración y comprobación de dimensiones, sin cambios pendientes en los archivos generados.
 
 Las reglas del periódico están en [AGENTS.md](AGENTS.md).
 

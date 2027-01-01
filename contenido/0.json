@@ -2,7 +2,7 @@
   "numero": 0,
   "fecha": "2027-01-03",
   "semana": "domingo 3 de enero de 2027",
-  "version": "0.8",
+  "version": "0.9",
   "estado": "borrador",
   "secciones": {
     "fijas": [
@@ -24,13 +24,15 @@
     "Sulawesi: la fuente es el balance científico de BBC News Mundo (23 de diciembre de 2026) y la nota de Griffith University sobre el estudio de Nature. La cueva, Liang Metanduno, está en la isla de Muna, al sureste de Sulawesi.",
     "Darío, «Año nuevo»: texto de Prosas profanas según la edición de Obras completas (Mundo Latino) en Project Gutenberg. En el verso 2 esa transcripción trae «Y el fulgor»; seguimos «y al fulgor», como otras ediciones.",
     "El naufragio de Kekova se data por el estilo de sus ánforas, no por madera: no se conservó nada del casco.",
-    "La Puerta no puede generar imágenes: las ilustraciones de grabado son de Ernesto Cisneros Cino; las demás fotos y grabados son de dominio público o de licencia libre, con su crédito."
+    "La Puerta no puede generar imágenes: las ilustraciones de grabado son de Ernesto Cisneros Cino; las demás fotos y grabados son de dominio público o de licencia libre, con su crédito.",
+    "Kekova: el informe preliminar no atribuye de manera concluyente las tres anclas al naufragio. La datación por cerámica (2700–2400 a. C.) es provisional; se incorpora el informe y el testimonio de una integrante del equipo, además de la imagen contextual en MaSS.",
+    "Formato editorial único: todas las páginas del número se componen en un mismo pliego de 1200 × 2400 px, con validación obligatoria al generar."
   ],
   "portada": {
     "principal": {
       "seccion": "Arqueología · Turquía",
-      "titulo": "El barco más viejo del mundo naufragó cuando se alzaban las pirámides",
-      "entradilla": "Frente a la isla de Kekova, unos buzos dieron con el naufragio más antiguo que se conoce: entre 4.400 y 4.700 años, en plena Edad del Bronce.",
+      "titulo": "Kekova: un naufragio de la época de las pirámides",
+      "entradilla": "Frente a la isla de Kekova, unos buzos hallaron los restos de un naufragio que podría ser el más antiguo conocido, de la Edad del Bronce.",
       "imagen": {
         "src": "/img/0/barco-meketre.webp",
         "ancho": 1200,
@@ -42,13 +44,21 @@
         "url": "https://www.metmuseum.org/art/collection/search/577298"
       },
       "texto": [
-        "Del casco no quedó ni una astilla. Lo que sobrevivió fueron tres anclas de piedra y una treintena de ánforas de cerámica, algunas todavía con restos de lo que llevaban. Por el estilo de esas vasijas los arqueólogos fecharon el barco en la Edad del Bronce Temprana, más o menos cuando en Egipto se levantaba la Gran Pirámide.",
+        "Del casco no se conserva nada. El cargamento incluye una treintena de ánforas de cerámica, cuyo estilo sitúa provisionalmente el naufragio entre 2700 y 2400 a. C., en la época de las pirámides egipcias. Cerca aparecieron tres anclas de piedra, pero aún no se sabe si pertenecían al mismo barco.",
         "<b>Lo que dice el Atlas.</b> En «El mundo en el tiempo» puede verse qué pueblos compartían entonces el Mediterráneo oriental: un mar que ya era camino antes de ser frontera."
       ],
       "fuentes": [
         {
-          "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
-          "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+          "texto": "Öniz y Öztosun: informe preliminar (2026)",
+          "url": "https://link.springer.com/article/10.1007/s11457-026-09532-3#Abs1"
+        },
+        {
+          "texto": "Karin Sowada: datación provisional",
+          "url": "https://lighthouse.mq.edu.au/article/2026/october-2026/worlds-oldest-shipwreck-found-off-turkey"
+        },
+        {
+          "texto": "MaSS: ver un ánfora en el fondo de Kekova",
+          "url": "https://mass.cultureelerfgoed.nl/kekova-wreck"
         }
       ],
       "atlas": [

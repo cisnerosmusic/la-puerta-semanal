@@ -61,10 +61,19 @@ Cada enlace lleva una de las tres señales, y solo con este significado:
 - Las imágenes van en WebP.
 - Los enlaces al Atlas apuntan a https://lapuertadelatlas.com, nunca a la dirección antigua.
 
+## Formato de página (regla obligatoria aprobada por Ernesto)
+
+- Toda página editorial de La Puerta, incluida la portada, tiene exactamente **1200 × 2400 px** (proporción 1:2). Este es el pliego maestro, no un mínimo ni una medida aproximada. Todas las páginas comparten márgenes laterales de 56 px, mancheta, navegación, área editorial y pie en las mismas posiciones. Pueden variar las noticias, imágenes y columnas; nunca las dimensiones, tipografías o retícula general.
+- El pliego se escala entero según la pantalla, conservando la proporción; la opción «Modo de lectura» es exclusivamente una vista adaptable para leer con comodidad. No es un segundo formato de página. El archivo de números no es una página del periódico.
+- Si el contenido no cabe, hay que editar, reequilibrar o redistribuir las piezas dentro de la paginación aprobada: nunca ensanchar o alargar el pliego, esconder texto, recortar información ni aplicar un tamaño de letra especial a una página para falsear el resultado.
+- Las cuatro tipografías se sirven localmente para que las medidas no dependan de la respuesta de un servicio externo. Conserva sus licencias.
+- **Validación obligatoria, sin excepción:** `scripts/generar.py` construye primero en una carpeta temporal, comprueba con Chromium mediante `scripts/comprobar_formato.py` todos los pliegos y solo entonces sustituye las páginas HTML. El comprobador abre cada página a 1440, 768 y 390 px: exige tamaño exacto, misma estructura y márgenes, escala proporcional, tipografías e imágenes y ausencia de desbordamientos. `scripts/comprobar.py` repite la comprobación. Si falta Chromium o Playwright, la prueba falla; no se salta. El flujo de GitHub Actions repite generación y comprobaciones y exige que no haya HTML generado desactualizado.
+- Cualquier futuro generador de La Puerta debe pasar esta misma validación antes de entregar archivos. Cambiar el contrato de dimensiones requiere autorización expresa de Ernesto.
+
 ## Cómo se hace un número
 
 1. El contenido vive en `contenido/N.json` (N es el número). Es la única fuente: las páginas HTML se generan y **nunca se editan a mano**.
-2. `python3 scripts/generar.py` construye el sitio: `/N/` para cada número, la portada `/` con el último número, `/archivo/`, `sitemap.xml` y `robots.txt`.
+2. Antes del primer uso, instala las dependencias: `python -m pip install -r requirements.txt` y `python -m playwright install chromium`. `python3 scripts/generar.py` construye y valida el sitio: `/N/` para cada número, la portada `/` con el último número, `/archivo/`, `sitemap.xml` y `robots.txt`.
 3. `python3 scripts/comprobar.py` debe terminar en «Todo correcto»: revisa la raya larga, el «, y», que cada noticia tenga fuente con enlace, que los enlaces al Atlas usen el dominio nuevo y que la versión esté visible.
 4. Se publica cuando las comprobaciones pasan; Ernesto revisa después.
 

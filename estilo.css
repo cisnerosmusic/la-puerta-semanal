@@ -1,4 +1,4 @@
-/* La Puerta · estilo común (portada clásica, interior híbrido) */
+/* La Puerta · un único formato editorial para todos los pliegos */
 :root{--papel:#f3ecdc;--tinta:#1c1a17;--gris:#4a443b;--linea:#b9ad95;--rojo:#7a1f12;--oro:#B08D57;--oro-claro:#D9C7A3;--negro:#0B0F0D;--verde:#1f4a37}
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);font-family:'Old Standard TT',Georgia,serif;font-size:16px;line-height:1.55}
@@ -42,13 +42,10 @@ footer{text-align:center;font-size:12px;color:var(--gris);padding-bottom:40px}
 footer .leyenda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
 .archivo ul{list-style:none;padding:0;font-size:18px}.archivo li{padding:10px 0;border-bottom:1px solid var(--linea)}
 
-/* Interior híbrido: la misma tinta, con rótulos modernos para orientarse */
-.hibrida .volanta,.hibrida .etiqueta,.hibrida .pastilla,.hibrida .enl,.hibrida blockquote cite,.hibrida .sigue{font-family:'Inter',system-ui,sans-serif}
+/* Recursos de composición comunes a todas las páginas */
 .cinta{margin:0}
 .pastilla{display:inline-block;background:var(--verde);color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .etiqueta{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--verde)}
-.hibrida .volanta{color:var(--verde);font-weight:600}
-.hibrida .enl{font-style:normal}.hibrida .enl.puerta{color:var(--verde);font-weight:600}
 .lado{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:10px 0}
 blockquote{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.3;border-left:3px solid var(--oro);padding-left:16px}
 blockquote cite{display:block;font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-top:8px}
@@ -65,20 +62,19 @@ blockquote cite{display:block;font-style:normal;font-size:11px;letter-spacing:.1
 .sigue{text-align:right;font-size:13px;color:var(--gris)}
 
 @media (max-width:900px){
-.primera,.efop,.humor,.segundas{grid-template-columns:1fr}
-.breves{grid-template-columns:1fr 1fr}
-.breves article:nth-child(3){border-left:0;padding-left:0}
-.lateral,.opinion,.segundas article+article{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:18px}
-.tres{grid-template-columns:1fr 1fr}
+:is(body:not(.edicion),body.modo-lectura) .primera,:is(body:not(.edicion),body.modo-lectura) .efop,:is(body:not(.edicion),body.modo-lectura) .humor,:is(body:not(.edicion),body.modo-lectura) .segundas{grid-template-columns:1fr}
+:is(body:not(.edicion),body.modo-lectura) .breves{grid-template-columns:1fr 1fr}
+:is(body:not(.edicion),body.modo-lectura) .breves article:nth-child(3){border-left:0;padding-left:0}
+:is(body:not(.edicion),body.modo-lectura) .lateral,:is(body:not(.edicion),body.modo-lectura) .opinion,:is(body:not(.edicion),body.modo-lectura) .segundas article+article{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:18px}
+:is(body:not(.edicion),body.modo-lectura) .tres{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
-.dos{columns:1}.breves{grid-template-columns:1fr}
-.breves article+article{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:16px}
-.lado{grid-template-columns:1fr}
-.humor{padding:20px}
+:is(body:not(.edicion),body.modo-lectura) .dos{columns:1}:is(body:not(.edicion),body.modo-lectura) .breves{grid-template-columns:1fr}
+:is(body:not(.edicion),body.modo-lectura) .breves article+article{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:16px}
+:is(body:not(.edicion),body.modo-lectura) .lado{grid-template-columns:1fr}
+:is(body:not(.edicion),body.modo-lectura) .humor{padding:20px}
 }
 nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,56px));max-width:calc(1200px - 2*clamp(16px,4vw,56px))}
-.hibrida .sabias .enl.puerta{color:#e2c98f}
 /* Cabecera: Jano escultórico, filete y rótulo trazado; todo en oro envejecido */
 .mancheta{display:flex;align-items:center;justify-content:center;gap:0;background:var(--negro);padding:0 clamp(12px,3vw,36px);margin:14px 0;text-decoration:none;aspect-ratio:705/139;max-height:240px}
 .mancheta .jano{height:100%;width:auto;flex:none;object-fit:contain}
@@ -98,7 +94,7 @@ nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,
 .sen p{margin:0;font-size:14px;line-height:1.4}
 .sen-nombre{font-family:'Playfair Display',serif;font-weight:700;font-size:21px!important;line-height:1.1!important;margin-bottom:4px!important}
 .sen-nombre span{display:block;margin-top:2px;font-family:'Old Standard TT',serif;font-style:italic;font-weight:400;font-size:15px;color:var(--rojo)}
-@media (max-width:900px){.convencion{grid-template-columns:1fr}.cv-sen{grid-template-columns:1fr}.sen+.sen{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:12px}}
+@media (max-width:900px){:is(body:not(.edicion),body.modo-lectura) .convencion{grid-template-columns:1fr}:is(body:not(.edicion),body.modo-lectura) .cv-sen{grid-template-columns:1fr}:is(body:not(.edicion),body.modo-lectura) .sen+.sen{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:12px}}
 
 /* Imágenes: fotos en tinta sepia, siempre con pie y crédito */
 .img{margin:4px 0 12px}
@@ -107,13 +103,12 @@ nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,
 .img .cred{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#7b7262}
 .img .cred a{color:inherit}
 .img.grande{margin:6px 0 16px}
-.hibrida .img figcaption,.hibrida .img .cred{font-family:'Inter',system-ui,sans-serif}
 
 /* Páginas interiores: número de página, poema, sátira, chistes y leyes */
 .cinta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .pagina{font-family:'Inter',system-ui,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
 .segundas.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.segundas.n1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.segundas.n1{grid-template-columns:minmax(0,1fr)}
 .segundas.n1 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0 24px}
 .segundas.n1 article .img{grid-row:1/5;grid-column:1}
 .segundas.n1 article>:not(.img){grid-column:2}
@@ -140,10 +135,10 @@ nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,
 .leyes .enl{display:flex;margin-top:3px}
 .humor .img img{border-color:#4a443b}.humor .img figcaption{color:#cfc4ad}.humor .img .cred{color:#a89e8a}
 @media (max-width:900px){
-.segundas.n3,.segundas.n1,.poema,.tres-col,.dos-cajas{grid-template-columns:1fr}
-.segundas.n1 article{display:block}
-.tres-col article+article,.leyes{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:16px}
-.versos{columns:1}
+:is(body:not(.edicion),body.modo-lectura) .segundas.n3,:is(body:not(.edicion),body.modo-lectura) .segundas.n1,:is(body:not(.edicion),body.modo-lectura) .poema,:is(body:not(.edicion),body.modo-lectura) .tres-col,:is(body:not(.edicion),body.modo-lectura) .dos-cajas{grid-template-columns:1fr}
+:is(body:not(.edicion),body.modo-lectura) .segundas.n1 article{display:block}
+:is(body:not(.edicion),body.modo-lectura) .tres-col article+article,:is(body:not(.edicion),body.modo-lectura) .leyes{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:16px}
+:is(body:not(.edicion),body.modo-lectura) .versos{columns:1}
 }
 /* Ajustes v0.8 */
 .segundas.n1 article{align-content:start;grid-auto-rows:min-content}
@@ -151,5 +146,77 @@ nav.secciones{padding-left:0;padding-right:0;width:calc(100% - 2*clamp(16px,4vw,
 .versos{columns:1;font-size:18.5px}
 .quebrado{padding-left:40%}
 .img.grande img{max-height:680px;object-fit:contain;background:#ebe2cf}
-.hibrida .humor .volanta{color:#e2b04a}
-.hibrida .humor .enl,.hibrida .humor .enl.puerta{color:#e2c98f}
+
+
+/* Contrato del pliego (scripts/comprobar_formato.py): 1200 × 2400 px.
+   Misma caja, retícula, márgenes, cabecera y pie en todos los números.
+   En pantallas estrechas se escala la hoja completa. La lectura adaptable
+   es una vista alternativa, no otro formato editorial. Nunca recortar texto. */
+:root{--ancho-pliego:1200px;--alto-pliego:2400px;--margen-pliego:56px}
+body.edicion{background:#d5cdbd;--escala-pliego:1}
+.modo-vista{max-width:1200px;margin:0 auto;padding:8px 12px;text-align:right;height:46px}
+.modo-vista button{font:600 13px Inter,system-ui,sans-serif;color:var(--tinta);background:var(--papel);border:1px solid var(--linea);padding:7px 13px;cursor:pointer}
+.pliego{width:var(--ancho-pliego);height:var(--alto-pliego);margin:0 auto 24px;background:var(--papel);display:flex;flex-direction:column;zoom:var(--escala-pliego);box-shadow:0 6px 24px #0002}
+.pliego>header,.pliego>footer{flex:none;width:100%;padding-left:var(--margen-pliego);padding-right:var(--margen-pliego)}
+.pliego>header{height:280px}
+.pliego>.secciones{flex:none;width:calc(100% - 2 * var(--margen-pliego));max-width:none;height:64px;align-content:center;gap:4px 22px;padding:5px 0}
+.pliego>.hoja{flex:1;min-height:0;width:100%;padding:18px var(--margen-pliego);gap:16px}
+.pliego>.hoja>*{flex-shrink:0;min-width:0}
+.pliego>.hoja>.sigue{margin-top:auto}
+.pliego>footer{height:100px;padding-top:12px;padding-bottom:32px;border-top:3px double var(--linea)}
+.pliego .mancheta{padding:0 36px}
+.pliego .filete{margin:0 26px}
+.pliego .lema{gap:18px;font-size:27px}
+.pliego .lema i{width:80px}
+.pliego h2,.pliego .poema h2{font-size:50px}
+.pliego .satira h2{font-size:46px}
+.pliego .entradilla{font-size:21px}
+.pliego .lateral h3{font-size:29px}
+.pliego .fila{padding-bottom:14px}
+.pliego .img.grande img,.pliego .lateral .img img,.pliego .humor .img img,.pliego .segundas.n1 article .img img,.pliego .breves .img img{width:auto;max-width:100%;height:auto;margin:0 auto;object-fit:contain;background:none}
+.pliego .img.grande img{max-height:420px}
+.pliego .hoja:not(.interior) .img.grande img{max-height:300px}
+.pliego .lateral .img img{max-height:215px}
+.pliego .humor .img img{max-height:270px}
+.pliego .segundas.n1 article .img img{max-height:600px}
+.pliego .versos{font-size:22px;line-height:1.65}
+.pliego .breves{gap:20px}
+.pliego .breves article+article{padding-left:16px}
+.pliego .breves .img img{max-height:95px}
+.pliego .breves p{line-height:1.42}
+.pliego .breves h3{font-size:23px}
+.pliego .convencion{margin-top:0;gap:16px;padding:8px 0}
+.pliego .convencion .sen{gap:9px}
+.pliego .convencion .sen svg{width:45px;height:45px}
+.pliego .convencion .sen+.sen{padding-left:12px}
+.pliego .enlaces{gap:2px}
+.pliego .efop{grid-template-columns:1fr 1.35fr;gap:24px}
+.pliego .efemerides .tres{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;font-size:13px;line-height:1.35}
+.pliego .efemerides .tres b{font-size:24px}
+.pliego .opinion>p:not(.volanta):not(.firma){font-size:15px;line-height:1.45}
+.pliego .poema,.pliego .segundas.n1{flex-grow:1;align-content:start}
+.cinta{justify-content:space-between;gap:10px;padding:0 0 8px;border-bottom:1px solid var(--linea)}
+.pastilla{background:none;color:var(--rojo);border-radius:0;padding:0;letter-spacing:.12em;font-size:13px;font-family:Inter,system-ui,sans-serif}
+.pagina{font-family:Inter,system-ui,sans-serif}
+.etiqueta{color:var(--rojo)}
+.humor .enl,.humor .enl.puerta,.sabias .enl,.sabias .enl.puerta{color:#e2c98f}
+
+/* Vista de lectura opcional, independiente del pliego y de su validación. */
+body.modo-lectura .pliego{zoom:1;width:100%;height:auto;min-height:100vh;box-shadow:none}
+body.modo-lectura .pliego>.hoja{flex:1 0 auto;min-height:auto}
+body.modo-lectura .pliego>header,body.modo-lectura .pliego>.secciones,body.modo-lectura .pliego>footer{height:auto}
+body.modo-lectura .pliego>header,body.modo-lectura .pliego>.hoja,body.modo-lectura .pliego>footer{padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px)}
+body.modo-lectura .pliego>.secciones{width:calc(100% - 2 * clamp(16px,4vw,56px))}
+body.modo-lectura .pliego h2{font-size:clamp(30px,5vw,50px)}
+body.modo-lectura .pliego .mancheta{padding:0 clamp(12px,3vw,36px)}
+body.modo-lectura .pliego .filete{margin:0 clamp(10px,2.4vw,26px)}
+body.modo-lectura .pliego .lema{gap:clamp(8px,1.6vw,18px);font-size:clamp(12px,2.6vw,27px)}
+body.modo-lectura .pliego .lema i{width:clamp(18px,6vw,80px)}
+body.modo-lectura .pliego .hoja:not(.interior) .img.grande img,body.modo-lectura .pliego .img.grande img,body.modo-lectura .pliego .lateral .img img,body.modo-lectura .pliego .breves .img img,body.modo-lectura .pliego .humor .img img{width:100%;max-height:none}
+@media(max-width:900px){body.modo-lectura .pliego .efop{grid-template-columns:1fr}body.modo-lectura .pliego .breves article+article{padding-left:0}}
+@media print{
+ @page{size:1200px 2400px;margin:0}
+ body.edicion{background:var(--papel);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .modo-vista{display:none}
+ body.edicion .pliego{zoom:1!important;width:var(--ancho-pliego);height:var(--alto-pliego);margin:0;box-shadow:none}
+}

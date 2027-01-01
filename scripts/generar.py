@@ -9,11 +9,13 @@ import html
 import json
 import os
 import shutil
+import tempfile
+from comprobar_formato import comprobar_formato
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://cronica.lapuertadelatlas.com'
 ATLAS = 'https://lapuertadelatlas.com'
-GENERADOR = '1.0'
+GENERADOR = '1.1'
 
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
          'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -92,9 +94,9 @@ def cabeza(titulo, descripcion, url, css):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0B0F0D">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fuentes.css?v={GENERADOR}">
 <link rel="stylesheet" href="/estilo.css?v={GENERADOR}">
+<script src="/formato.js?v={GENERADOR}" defer></script>
 </head>
 <body class="{css}">
 '''
@@ -120,12 +122,13 @@ def nav(n, d, actual):
     return f'<nav class="secciones" aria-label="Secciones">{li}</nav>\n'
 
 
-def pie(n, d):
+def pie(n, d, pliego=False):
     return (f'<footer><p>La Puerta · La crónica semanal del Atlas · '
             f'<a href="{ATLAS}/">lapuertadelatlas.com</a> · Número {n} · {fecha_larga(d["fecha"])} · '
             f'v{esc(d["version"])}</p>'
             f'<p class="leyenda">{icono("puerta")} entrar en el Atlas · {icono("puente")} cruzar a otra página · '
-            f'{icono("ventana")} asomarse a la fuente</p></footer>\n</body>\n</html>\n')
+            f'{icono("ventana")} asomarse a la fuente</p></footer>\n'
+            + ('</div>\n' if pliego else '') + '</body>\n</html>\n')
 
 
 def portada(n, d):
@@ -134,6 +137,7 @@ def portada(n, d):
     pref = f'/{n}/'
     out = []
     out.append('<main class="hoja">')
+    out.append(cinta('Portada', 1, True))
     out.append('<section class="fila primera">')
     out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
                f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>{pie_pieza(pr, pref)}</article>')
@@ -166,12 +170,15 @@ def portada(n, d):
     return '\n'.join(out) + '\n'
 
 
+def cinta(nombre, numero, fija):
+    etiqueta = 'Sección fija' if fija else 'Esta semana'
+    return (f'<p class="cinta"><span class="pastilla">{esc(nombre)}</span>'
+            f'<span class="pagina">Página {numero} · {etiqueta}</span></p>')
+
+
 def interior(n, d, pg):
     pref = f'/{n}/'
-    etiqueta = 'Sección fija' if pg.get('fija', True) else 'Esta semana'
-    out = ['<main class="hoja interior">',
-           f'<p class="cinta"><span class="pastilla">{esc(pg["nombre"])}</span>'
-           f'<span class="pagina">Página {pg.get("numero", "")} · {etiqueta}</span></p>']
+    out = ['<main class="hoja interior">', cinta(pg['nombre'], pg.get('numero', ''), pg.get('fija', True))]
     pr, cu = pg.get('principal'), pg.get('cumple')
     if pr or cu:
         out.append('<section class="fila primera">')
@@ -236,7 +243,12 @@ def escribir(ruta, texto):
         f.write(texto)
 
 
-def main():
+def pliego(n, d, actual, contenido):
+    return ('<div class="modo-vista"><button type="button" id="modo-lectura" aria-pressed="false" hidden>Modo de lectura</button></div>\n'
+            '<div class="pliego">\n' + cabecera(n, d, f'/{n}/') + nav(n, d, actual) + contenido + pie(n, d, pliego=True))
+
+
+def generar(destino):
     numeros = []
     for f in glob.glob(os.path.join(RAIZ, 'contenido', '*.json')):
         with open(f, encoding='utf-8') as fh:
@@ -248,37 +260,37 @@ def main():
     urls = []
     for d in numeros:
         n = d['numero']
-        carpeta = os.path.join(RAIZ, str(n))
+        carpeta = os.path.join(destino, str(n))
         if os.path.isdir(carpeta):
             shutil.rmtree(carpeta)
         pr = d['portada']['principal']
         desc = f'La Puerta, número {n}: {pr["titulo"]}. La crónica semanal del Atlas Comparado de las Culturas.'
         url = f'{BASE}/{n}/'
-        cuerpo = cabecera(n, d) + nav(n, d, '') + portada(n, d) + pie(n, d)
+        cuerpo = pliego(n, d, '', portada(n, d))
         escribir(os.path.join(carpeta, 'index.html'),
-                 cabeza(f'La Puerta · número {n} · {pr["titulo"]}', desc, url, 'clasica') + cuerpo)
+                 cabeza(f'La Puerta · número {n} · {pr["titulo"]}', desc, url, 'edicion') + cuerpo)
         urls.append((url, d['fecha']))
         for pg in d.get('paginas', []):
             u = f'{BASE}/{n}/{pg["slug"]}/'
-            cuerpo = cabecera(n, d, f'/{n}/') + nav(n, d, pg['slug'] + '/') + interior(n, d, pg) + pie(n, d)
+            cuerpo = pliego(n, d, pg['slug'] + '/', interior(n, d, pg))
             escribir(os.path.join(carpeta, pg['slug'], 'index.html'),
-                     cabeza(f'La Puerta · número {n} · {pg["nombre"]}', f'{pg["nombre"]} · La Puerta, número {n}.', u, 'hibrida') + cuerpo)
+                     cabeza(f'La Puerta · número {n} · {pg["nombre"]}', f'{pg["nombre"]} · La Puerta, número {n}.', u, 'edicion') + cuerpo)
             urls.append((u, d['fecha']))
 
     # Portada del sitio: el último número, con su dirección propia como canónica
     ult = numeros[-1]
     n = ult['numero']
     pr = ult['portada']['principal']
-    cuerpo = cabecera(n, ult) + nav(n, ult, '') + portada(n, ult) + pie(n, ult)
-    escribir(os.path.join(RAIZ, 'index.html'),
+    cuerpo = pliego(n, ult, '', portada(n, ult))
+    escribir(os.path.join(destino, 'index.html'),
              cabeza('La Puerta · La crónica semanal del Atlas',
                     'Cada domingo, noticias culturales y científicas reales, con la puerta abierta al Atlas Comparado de las Culturas.',
-                    f'{BASE}/{n}/', 'clasica') + cuerpo)
+                    f'{BASE}/{n}/', 'edicion') + cuerpo)
 
     filas = ''.join(
         f'<li><a href="/{d["numero"]}/">Número {d["numero"]}</a> · {fecha_larga(d["fecha"])} · {esc(d["portada"]["principal"]["titulo"])}</li>'
         for d in reversed(numeros))
-    escribir(os.path.join(RAIZ, 'archivo', 'index.html'),
+    escribir(os.path.join(destino, 'archivo', 'index.html'),
              cabeza('Archivo · La Puerta', 'Todos los números de La Puerta, la crónica semanal del Atlas.', f'{BASE}/archivo/', 'clasica')
              + cabecera(n, ult) + nav(n, ult, None)
              + f'<main class="hoja archivo"><h2>Archivo</h2><ul>{filas}</ul></main>\n' + pie(n, ult))
@@ -286,11 +298,33 @@ def main():
     urls.insert(0, (f'{BASE}/', ult['fecha']))
 
     sm = ''.join(f'<url><loc>{u}</loc><lastmod>{f}</lastmod></url>\n' for u, f in urls)
-    escribir(os.path.join(RAIZ, 'sitemap.xml'),
+    escribir(os.path.join(destino, 'sitemap.xml'),
              '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm + '</urlset>\n')
-    escribir(os.path.join(RAIZ, 'robots.txt'),
+    escribir(os.path.join(destino, 'robots.txt'),
              f'# La Puerta · La crónica semanal del Atlas\n# {BASE}\n\nUser-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
-    print(f'Generados {len(numeros)} número(s), {len(urls)} direcciones en el sitemap.')
+    return numeros, urls
+
+
+def main():
+    # Construcción provisional: no sustituir ningún número si el pliego no cabe.
+    with tempfile.TemporaryDirectory(prefix='la-puerta-') as destino:
+        numeros, urls = generar(destino)
+        for archivo in ('estilo.css', 'formato.js', 'fuentes.css'):
+            shutil.copy2(os.path.join(RAIZ, archivo), destino)
+        for carpeta in ('img', 'fuentes'):
+            shutil.copytree(os.path.join(RAIZ, carpeta), os.path.join(destino, carpeta))
+        comprobar_formato(destino, numeros)
+        for d in numeros:
+            carpeta = str(d['numero'])
+            final = os.path.join(RAIZ, carpeta)
+            if os.path.isdir(final):
+                shutil.rmtree(final)
+            shutil.copytree(os.path.join(destino, carpeta), final)
+        for archivo in ('index.html', 'archivo/index.html', 'sitemap.xml', 'robots.txt'):
+            final = os.path.join(RAIZ, archivo)
+            os.makedirs(os.path.dirname(final), exist_ok=True)
+            shutil.copy2(os.path.join(destino, archivo), final)
+        print(f'Generados {len(numeros)} número(s), {len(urls)} direcciones en el sitemap.')
 
 
 if __name__ == '__main__':

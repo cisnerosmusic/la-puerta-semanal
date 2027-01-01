@@ -5,10 +5,12 @@ import json
 import os
 import re
 import sys
+from comprobar_formato import comprobar_formato
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 problemas = []
 avisos = []
+numeros = []
 
 
 def textos(o, ruta=''):
@@ -49,6 +51,7 @@ for f in sorted(glob.glob(os.path.join(RAIZ, 'contenido', '*.json'))):
     except Exception as e:
         problemas.append(f'{nombre}: JSON inválido ({e})')
         continue
+    numeros.append(d)
     if 'registro' in d:
         d_sin_registro = {k: v for k, v in d.items() if k != 'registro'}
     else:
@@ -103,4 +106,5 @@ for a in avisos:
 if problemas:
     print('\n'.join(problemas))
     sys.exit(1)
+comprobar_formato(RAIZ, numeros)
 print('Todo correcto.')
