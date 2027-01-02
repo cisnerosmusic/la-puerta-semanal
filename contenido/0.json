@@ -1036,11 +1036,11 @@
       {
         "texto": "Entrar en el Atlas",
         "url": "https://lapuertadelatlas.com/"
+      },
+      {
+        "texto": "La convocatoria: qué revisión necesitamos",
+        "url": "https://lapuertadelatlas.com/acerca/#revisar"
       }
-    ],
-    "puente": {
-      "texto": "Colaborar con el Atlas",
-      "url": "/colaborar/"
-    }
+    ]
   }
 }

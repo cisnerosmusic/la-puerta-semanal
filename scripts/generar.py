@@ -208,18 +208,6 @@ def puerta_abierta(pa):
             f'<div><p class="pa-tit">Se busca</p><p>{esc(pa["buscamos"])}</p>{pie_pieza(pa)}</div></div></section>')
 
 
-def pagina_colaborar(c, n, ult):
-    cuerpo = ''
-    for sec in c['secciones']:
-        cuerpo += f'<h3>{esc(sec["titulo"])}</h3>'
-        cuerpo += ''.join((f'<p>{x}</p>' if sec.get('html') else f'<p>{esc(x)}</p>') for x in sec.get('parrafos', []))
-        if sec.get('lista'):
-            cuerpo += '<ul>' + ''.join(f'<li>{x}</li>' for x in sec['lista']) + '</ul>'
-    return (cabecera(n, ult) + nav(n, ult, None)
-            + f'<main class="hoja colaborar"><p class="volanta">{esc(c["estado"])} · v{esc(c["version"])}</p>'
-            f'<h2>{esc(c["titulo"])}</h2><p class="entradilla">{esc(c["entrada"])}</p>{cuerpo}</main>\n' + pie(n, ult))
-
-
 def interior(n, d, pg):
     pref = f'/{n}/'
     out = ['<main class="hoja interior">', cinta(pg['nombre'], pg.get('numero', ''), pg.get('fija', True))]
@@ -355,14 +343,6 @@ def generar(destino):
              + cabecera(n, ult) + nav(n, ult, None)
              + f'<main class="hoja archivo"><h2>Archivo</h2><ul>{filas}</ul></main>\n' + pie(n, ult))
     urls.append((f'{BASE}/archivo/', ult['fecha']))
-    ruta_col = os.path.join(RAIZ, 'contenido', 'sitio', 'colaborar.json')
-    if os.path.exists(ruta_col):
-        with open(ruta_col, encoding='utf-8') as fh:
-            col = json.load(fh)
-        escribir(os.path.join(destino, 'colaborar', 'index.html'),
-                 cabeza('Colaborar con el Atlas · La Puerta', col['entrada'], f'{BASE}/colaborar/', 'clasica')
-                 + pagina_colaborar(col, n, ult))
-        urls.append((f'{BASE}/colaborar/', ult['fecha']))
     urls.insert(0, (f'{BASE}/', ult['fecha']))
 
     sm = ''.join(f'<url><loc>{u}</loc><lastmod>{f}</lastmod></url>\n' for u, f in urls)
@@ -401,7 +381,7 @@ def main():
             if os.path.isdir(final):
                 shutil.rmtree(final)
             shutil.copytree(os.path.join(destino, carpeta), final)
-        for archivo in ('index.html', 'archivo/index.html', 'colaborar/index.html', 'sitemap.xml', 'robots.txt', 'feed.xml'):
+        for archivo in ('index.html', 'archivo/index.html', 'sitemap.xml', 'robots.txt', 'feed.xml'):
             final = os.path.join(RAIZ, archivo)
             os.makedirs(os.path.dirname(final), exist_ok=True)
             shutil.copy2(os.path.join(destino, archivo), final)

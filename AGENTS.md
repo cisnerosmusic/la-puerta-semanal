@@ -34,6 +34,8 @@ Cada número tiene entre 4 y 8 páginas, con partes fijas y partes variables.
 4. **Letras.** Un poema o un cuento breve. Si es de otro autor, debe ser de dominio público y se cita la edición.
 - **La última** (siempre la última página). Sátira política sin nombres propios de personas reales y con el mismo trato para todos los colores; chistes absurdos; «Leyes de verdad», cada una con su fuente legal enlazada; «La paradoja de la semana».
 
+- **La puerta abierta** (caja fija, en todos los números, aprobada por Ernesto). Explica qué es el Atlas, lo que es y lo que no es, y llama a colaborar. Enlaza al Atlas y a su convocatoria para especialistas («Qué revisión necesitamos», lapuertadelatlas.com/acerca/#revisar); el periódico no tiene página de colaboración propia. Va donde indique el campo `puerta_abierta.en` (en el número cero, al pie de Letras). Nunca sugiere un aval académico que no existe: dice «se busca», no «con la colaboración de».
+
 **Variables (pueden estar o no):** Ciencia y religión (con la serie «Si hubieras nacido en…»), Fama (teorías de la conspiración: qué es real y qué no), Acta diurna (breves del día a día) y El Atlas responde.
 
 **Nunca:** horóscopos, astrología, predicciones ni nada por el estilo.
