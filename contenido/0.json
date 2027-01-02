@@ -142,7 +142,7 @@
         },
         "fuentes": [
           {
-            "texto": "NASA, comunicado de las primeras imágenes del Roman (7 de diciembre de 2026)",
+            "texto": "NASA, primeras imágenes del Roman",
             "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
           }
         ],
@@ -198,7 +198,7 @@
             "url": "https://www.eurekalert.org/news-releases/1112900"
           },
           {
-            "texto": "UNESCO, Cueva de las Manos, Río Pinturas",
+            "texto": "UNESCO, Cueva de las Manos",
             "url": "https://whc.unesco.org/en/list/936"
           }
         ],
@@ -636,7 +636,7 @@
           "seccion": "Música · 1877-2027",
           "titulo": "Ciento cincuenta años del fonógrafo",
           "texto": [
-            "En 1877 Edison grabó el sonido en una hoja de estaño enrollada en un cilindro y lo hizo volver a sonar. Este 1 de enero, además, las grabaciones publicadas en 1926 pasaron al dominio público en Estados Unidos."
+            "En 1877 Edison grabó el sonido en una hoja de estaño enrollada en un cilindro y lo hizo volver a sonar."
           ],
           "imagen": {
             "src": "/img/0/fonografo-edison-1878.webp",
@@ -650,12 +650,8 @@
           },
           "fuentes": [
             {
-              "texto": "Smithsonian, el fonógrafo",
+              "texto": "Smithsonian, el fonógrafo de hoja de estaño",
               "url": "https://www.si.edu/object/nmah_855475"
-            },
-            {
-              "texto": "Duke Law, dominio público 2027",
-              "url": "https://cspd.law.duke.edu/publicdomainday/2027"
             }
           ],
           "atlas": [
