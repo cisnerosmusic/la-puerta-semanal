@@ -57,6 +57,11 @@ def enlace(tipo, e, prefijo=''):
             f'{icono(tipo)}<span>{e["texto"]}</span></a>')
 
 
+def no_se_sabe(p):
+    t = p.get('no_se_sabe')
+    return f'<p class="no-se-sabe"><b>Lo que aún no se sabe.</b> {esc(t)}</p>' if t else ''
+
+
 def pie_pieza(p, prefijo=''):
     partes = [enlace('ventana', f) for f in p.get('fuentes', [])]
     partes += [enlace('puerta', a) for a in p.get('atlas', [])]
@@ -122,7 +127,7 @@ def cabeza(titulo, descripcion, url, css):
 
 def cabecera(n, d, raiz='/'):
     return f'''<header>
-<div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span class="edicion-luna">{signo_luna(d.get("luna", "nueva"), 18)}Libre · edición de luna {esc(d.get("luna", "nueva"))}</span><span class="ver">v{esc(d["version"])}</span></div>
+<div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span class="edicion-luna">{signo_luna(d.get("luna", "nueva"), 18)}Libre · edición de luna {esc(d.get("luna", "nueva"))}</span></div>
 <a class="mancheta" href="{raiz}">
 <img class="jano" src="/img/jano-escultura-oro.webp" alt="Jano, el dios de dos caras que mira al pasado y al futuro: emblema de La Puerta" width="560" height="528">
 <span class="filete" aria-hidden="true"></span>
@@ -142,8 +147,8 @@ def nav(n, d, actual):
 
 def pie(n, d, pliego=False):
     return (f'<footer><p>La Puerta · La crónica del Atlas · '
-            f'<a href="{ATLAS}/">lapuertadelatlas.com</a> · Número {n} · {fecha_larga(d["fecha"])} · '
-            f'v{esc(d["version"])}</p>'
+            f'<a href="{ATLAS}/">lapuertadelatlas.com</a> · Número {n} · {fecha_larga(d["fecha"])}'
+            f'<span class="ver"> · v{esc(d["version"])}</span></p>'
             f'<p class="leyenda">{icono("puerta")} entrar en el Atlas · {icono("puente")} cruzar a otra página · '
             f'{icono("ventana")} asomarse a la fuente</p></footer>\n'
             + ('</div>\n' if pliego else '') + '</body>\n</html>\n')
@@ -158,7 +163,7 @@ def portada(n, d):
     out.append(cinta('Portada', 1, True))
     out.append('<section class="fila primera">')
     out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
-               f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>{pie_pieza(pr, pref)}</article>')
+               f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>{no_se_sabe(pr)}{pie_pieza(pr, pref)}</article>')
     out.append(f'<article class="lateral"><p class="volanta">{esc(la["seccion"])}</p><h3>{esc(la["titulo"])}</h3>'
                f'{parrafos(la)}{figura(la)}{pie_pieza(la, pref)}</article>')
     out.append('</section>')
@@ -182,7 +187,7 @@ def portada(n, d):
     pend = ' pendiente' if op.get('pendiente') else ''
     k = op.get('en_portada', len(op['texto']))
     sigue = enlace('puente', op['sigue'], pref) if op.get('sigue') and k < len(op['texto']) else ''
-    out.append(f'<article class="opinion{pend}"><p class="volanta">Opinión</p><h3>{esc(op["titulo"])}</h3>'
+    out.append(f'<article class="opinion{pend}"><p class="volanta">La columna</p><h3>{esc(op["titulo"])}</h3>'
                f'<p class="firma">{esc(op["firma"])}</p>{parrafos({"texto": op["texto"][:k]})}'
                f'<div class="enlaces">{sigue}</div></article></section>')
     h = p.get('humor')
@@ -224,7 +229,7 @@ def interior(n, d, pg):
                 lado += (f'<div class="explica"><p class="etiqueta">El Atlas lo explica</p><p>{esc(ex["texto"])}</p>'
                          + ''.join(enlace('puerta', a) for a in ex['atlas']) + '</div>')
             out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
-                       f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>'
+                       f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>{no_se_sabe(pr)}'
                        f'<div class="lado">{lado}</div>{pie_pieza({"fuentes": pr.get("fuentes", [])})}</article>')
         if cu:
             nums = ''.join(f'<div><b>{esc(i["n"])}</b><p>{esc(i["texto"])}</p></div>' for i in cu['items'])
@@ -255,7 +260,7 @@ def interior(n, d, pg):
         k = op.get('en_portada', len(op['texto']))
         resto = op['texto'][k:]
         if resto:
-            out.append(f'<section class="columna"><p class="volanta">Opinión · viene de la portada</p>'
+            out.append(f'<section class="columna"><p class="volanta">La columna · viene de la portada</p>'
                        f'<h2>{esc(op["titulo"])}</h2><p class="firma">{esc(op["firma"])}</p>'
                        f'<div class="tres">{parrafos({"texto": resto})}</div></section>')
     sa = pg.get('satira')

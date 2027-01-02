@@ -47,7 +47,7 @@
         "url": "https://www.metmuseum.org/art/collection/search/577298"
       },
       "texto": [
-        "Del casco no se conserva nada. El cargamento incluye una treintena de ánforas de cerámica, cuyo estilo sitúa provisionalmente el naufragio entre 2700 y 2400 a. C., en la época de las pirámides egipcias. Cerca aparecieron tres anclas de piedra, pero aún no se sabe si pertenecían al mismo barco.",
+        "El cargamento incluye una treintena de ánforas de cerámica, cuyo estilo sitúa provisionalmente el naufragio entre 2700 y 2400 a. C., en la época de las pirámides egipcias. Cerca aparecieron tres anclas de piedra.",
         "<b>Lo que dice el Atlas.</b> En «El mundo en el tiempo» puede verse qué pueblos compartían entonces el Mediterráneo oriental: un mar que ya era camino antes de ser frontera."
       ],
       "fuentes": [
@@ -69,7 +69,8 @@
           "texto": "El mundo en el tiempo",
           "url": "https://lapuertadelatlas.com/mapa/"
         }
-      ]
+      ],
+      "no_se_sabe": "Si las tres anclas de piedra eran del mismo barco."
     },
     "lateral": {
       "seccion": "Letras y cine · 1 de enero",

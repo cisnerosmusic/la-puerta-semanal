@@ -6,7 +6,7 @@ a{color:var(--rojo)}a:hover{color:#3d0f09}
 p{margin:0 0 .7em}
 header,nav,main,footer{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
 .franja{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--tinta);padding:20px 0 8px}
-.franja .ver{font-weight:700}
+
 .secciones{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;border-top:3px double var(--tinta);border-bottom:3px double var(--tinta);padding-top:9px;padding-bottom:9px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .secciones a{color:var(--tinta);text-decoration:none}.secciones a[aria-current]{color:var(--rojo)}
 .hoja{display:flex;flex-direction:column;gap:22px;padding-top:22px;padding-bottom:22px}
@@ -264,3 +264,8 @@ body.modo-lectura .pliego .hoja:not(.interior) .img.grande img,body.modo-lectura
 :is(body:not(.edicion),body.modo-lectura) .puerta-abierta .pa-col>div+div{border-left:0;padding-left:0}
 .saltar{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--tinta);color:#f3ecdc;padding:8px 14px;border-radius:6px}
 .saltar:focus{left:12px}
+/* Lo que aún no se sabe: honestidad visible en la pieza principal */
+.no-se-sabe{margin:6px 0 2px;padding:6px 11px;border-left:3px solid var(--oro);background:#efe3c8;font-size:14.5px;line-height:1.45;font-style:italic}
+.no-se-sabe b{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--rojo);margin-right:4px}
+/* Versión: solo en el pie, discreta */
+footer .ver{opacity:.55;font-size:11px}
