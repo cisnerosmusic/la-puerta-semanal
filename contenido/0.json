@@ -1,8 +1,8 @@
 {
   "numero": 0,
-  "fecha": "2027-01-03",
-  "semana": "domingo 3 de enero de 2027",
-  "version": "0.9",
+  "fecha": "2027-01-10",
+  "semana": "domingo 10 de enero de 2027",
+  "version": "0.10",
   "estado": "borrador",
   "secciones": {
     "fijas": [
@@ -20,13 +20,15 @@
     ]
   },
   "registro": [
-    "Huitzo: la tumba está en la cima del cerro de la Cantera, parte del sitio arqueológico Cerro de la Campana (recuento del INAH de diciembre de 2026). El anuncio original fue el 23 de enero de 2026.",
-    "Sulawesi: la fuente es el balance científico de BBC News Mundo (23 de diciembre de 2026) y la nota de Griffith University sobre el estudio de Nature. La cueva, Liang Metanduno, está en la isla de Muna, al sureste de Sulawesi.",
+    "Huitzo: la tumba está en la cima del cerro de la Cantera, en San Pablo Huitzo (boletín 30 del INAH, 23 de enero de 2026). El INAH llama al rostro bajo el pico del búho un «posible retrato» del antepasado: por eso decimos «quizá».",
+    "Sulawesi: la fuente es la nota de Griffith University sobre el estudio de Nature. La cueva, Liang Metanduno, está en la isla de Muna, al sureste de Sulawesi.",
     "Darío, «Año nuevo»: texto de Prosas profanas según la edición de Obras completas (Mundo Latino) en Project Gutenberg. En el verso 2 esa transcripción trae «Y el fulgor»; seguimos «y al fulgor», como otras ediciones.",
     "El naufragio de Kekova se data por el estilo de sus ánforas, no por madera: no se conservó nada del casco.",
     "Imágenes: las ilustraciones de grabado son de Ernesto Cisneros Cino; las demás fotos y grabados son de dominio público o de licencia libre, con su crédito.",
     "Kekova: el informe preliminar no atribuye de manera concluyente las tres anclas al naufragio. La datación por cerámica (2700–2400 a. C.) es provisional; se incorpora el informe y el testimonio de una integrante del equipo, además de la imagen contextual en MaSS.",
-    "Formato editorial único: todas las páginas del número se componen en un mismo pliego de 1200 × 2400 px, con validación obligatoria al generar."
+    "Formato editorial único: todas las páginas del número se componen en un mismo pliego de 1200 × 2400 px, con validación obligatoria al generar.",
+    "Fuentes primarias: en la revisión del número cero se cambiaron los intermediarios (Teletica, Prensa Latina, KSL, ABC7, Wikipedia, El Debate, Excélsior, Biografías y Vidas) por comunicados, artículos y catálogos de las propias instituciones. Se corrigió también «La cartelera que ya es de todos»: <i>Cimarron</i> entró al dominio público en 2026 y <i>Little Caesar</i> no figura en la lista de Duke. El alga de Cornualles se cuenta solo con lo que dice Natural England. Para las huellas de Apatzingán no encontramos el boletín del INAH en su web: se cita su comunicado a través de la prensa.",
+    "Calendario: La Puerta sale el domingo más cercano a cada luna nueva y a cada luna llena, en hora de Miami. La luna nueva de este número fue el jueves 7 de enero de 2027 a las 20:24 UTC."
   ],
   "portada": {
     "principal": {
@@ -72,14 +74,14 @@
       "seccion": "Letras y cine · 1 de enero",
       "titulo": "Drácula, Frankenstein y Chaplin salen de la cárcel del copyright",
       "texto": [
-        "Desde el viernes son de todos, en Estados Unidos, las obras publicadas en 1931: las películas <i>Drácula</i>, <i>Frankenstein</i> y <i>Luces de la ciudad</i>, <i>La buena tierra</i> de Pearl S. Buck, los primeros libros del Dr. Seuss, la canción «As Time Goes By» y un cuadro muy famoso, <i>La persistencia de la memoria</i> de Dalí. Ojo: queda libre la versión de 1931, no los personajes tal como se añadieron después, ni las marcas registradas."
+        "Desde el 1 de enero son de todos, en Estados Unidos, las obras publicadas en 1931: las películas <i>Drácula</i>, <i>Frankenstein</i> y <i>Luces de la ciudad</i>, <i>La buena tierra</i> de Pearl S. Buck, los primeros libros del Dr. Seuss, la canción «As Time Goes By» y un cuadro muy famoso, <i>La persistencia de la memoria</i> de Dalí. Ojo: queda libre la versión de 1931, no los personajes tal como se añadieron después, ni las marcas registradas."
       ],
       "imagen": {
         "src": "/img/0/ilustracion-1931.webp",
         "alto": 912,
         "tipo": "ilustracion",
         "alt": "Ilustración en grabado de tres figuras del cine de 1931: el monstruo de Frankenstein, el conde Drácula y el vagabundo de Chaplin",
-        "pie": "Ilustración: tres estrenos de 1931 que el 1 de enero pasan al dominio público en Estados Unidos.",
+        "pie": "Ilustración: tres estrenos de 1931 que el 1 de enero pasaron al dominio público en Estados Unidos.",
         "credito": "La Puerta",
         "ancho": 660
       },
@@ -87,10 +89,6 @@
         {
           "texto": "Duke Law, Public Domain Day 2027",
           "url": "https://cspd.law.duke.edu/publicdomainday/2027"
-        },
-        {
-          "texto": "AP, obras que entran al dominio público en 2027, vía KSL",
-          "url": "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027"
         }
       ],
       "atlas": [
@@ -122,7 +120,8 @@
           "verbo": "Asomarse",
           "texto": "Lleva a la fuente original, fuera del proyecto."
         }
-      ]
+      ],
+      "calendario": "Sale el domingo más cercano a cada luna nueva y a cada luna llena: cada quince días, al ritmo del primer calendario de casi todas las culturas del Atlas."
     },
     "breves": [
       {
@@ -162,12 +161,12 @@
         "seccion": "Arqueología · Oaxaca",
         "titulo": "Un búho guarda la tumba de un señor zapoteca",
         "texto": [
-          "En la Tumba 10 de Huitzo, un búho de estuco cubre con el pico el rostro pintado de un señor zapoteca. El INAH la cuenta entre los hallazgos del año."
+          "En la Tumba 10 de Huitzo, el pico de un búho de estuco cubre el rostro pintado de un señor zapoteca, quizá el antepasado de la tumba."
         ],
         "fuentes": [
           {
-            "texto": "INAH, recuento de hallazgos de 2026, vía Prensa Latina (22 de diciembre de 2026)",
-            "url": "https://www.prensa-latina.cu/2026/12/22/mexico-huellas-de-dinosaurios-y-ciudad-maya-entre-hallazgos-de-2026/"
+            "texto": "INAH, boletín 30 (23 de enero de 2026)",
+            "url": "https://inah.gob.mx/images/boletines/2026/30/Boletin_30.pdf"
           }
         ],
         "atlas": [
@@ -195,8 +194,8 @@
         ],
         "fuentes": [
           {
-            "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
-            "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+            "texto": "Griffith University, el estudio en Nature",
+            "url": "https://www.eurekalert.org/news-releases/1112900"
           },
           {
             "texto": "UNESCO, Cueva de las Manos, Río Pinturas",
@@ -409,14 +408,14 @@
         },
         "caja": {
           "etiqueta": "El hallazgo de regalo",
-          "titulo": "Un bastón de caramelo en el fondo del mar",
+          "titulo": "Un alga de milímetros que esperó cuarenta años",
           "texto": [
-            "Unos buzos que estudiaban los lechos de maërl de Cornualles, en el suroeste de Inglaterra, encontraron un alga rosa de ramas largas y rayadas. La bióloga Christine Maggs la había visto por primera vez hace unos 40 años. El ADN confirmó que es una especie nueva, que ya guarda el Museo de Historia Natural de Londres. Su nombre, elegido entre más de 120 propuestas: Cornish Candy Cane, bastón de caramelo de Cornualles."
+            "Los buzos de Natural England encontraron en los lechos de maërl de Cornualles un alga roja del género <i>Ceramium</i> de apenas unos milímetros. Christine Maggs la había visto a comienzos de los años ochenta sin poder identificarla. Cultivaron fragmentos vivos y leyeron su ADN: es una especie nueva para la ciencia."
           ],
           "fuentes": [
             {
-              "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
-              "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+              "texto": "Natural England, comunicado de los muestreos de maërl (1 de agosto de 2026)",
+              "url": "https://www.gov.uk/government/news/seaweed-surveys-discover-species-never-seen-before-and-new-to-science"
             }
           ]
         }
@@ -426,12 +425,16 @@
           "seccion": "Biodiversidad · el año",
           "titulo": "Un gato tigre en Bolivia y un mono que no se dejaba ver",
           "texto": [
-            "Dos mamíferos entraron en 2026 en los catálogos. Uno es un gato tigre boliviano, de un grupo de felinos tan parecidos entre sí que podrían ser hasta cinco especies distintas. El otro es un mono del Congo de labios anaranjados, al que la gente del lugar llama «Likweli» y que nunca se había dejado ver el tiempo suficiente para describirlo. Los confirmaron grabaciones de sonido, fotos y análisis genéticos."
+            "Dos mamíferos entraron en 2026 en los catálogos. El tilcayo es un gato tigre de los Yungas de Bolivia: sus genomas mostraron que los gatos tigre, tenidos por una sola especie, son cinco. El likweli es un mono del Congo de labios anaranjados que casi nunca se dejaba ver. Lo confirmaron fotos, grabaciones de su rugido y análisis genéticos."
           ],
           "fuentes": [
             {
-              "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
-              "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+              "texto": "Current Biology, el estudio del tilcayo (17 de septiembre de 2026)",
+              "url": "https://www.cell.com/current-biology/fulltext/S0960-9822(26)01110-3"
+            },
+            {
+              "texto": "PLOS One, la descripción del likweli (julio de 2026)",
+              "url": "https://doi.org/10.1371/journal.pone.0349857"
             }
           ],
           "atlas": [
@@ -449,8 +452,8 @@
           ],
           "fuentes": [
             {
-              "texto": "INAH, recuento de hallazgos de 2026, vía Prensa Latina (22 de diciembre de 2026)",
-              "url": "https://www.prensa-latina.cu/2026/12/22/mexico-huellas-de-dinosaurios-y-ciudad-maya-entre-hallazgos-de-2026/"
+              "texto": "INAH, comunicado del 27 de octubre de 2026, vía Zeta Tijuana",
+              "url": "https://zetatijuana.com/2026/10/inah-confirma-hallazgo-de-50-huellas-de-dinosaurio-fosilizadas-en-michoacan/"
             }
           ]
         },
@@ -480,12 +483,12 @@
           {
             "titulo": "El zeptoverso",
             "texto": [
-              "En el Gran Colisionador de Hadrones, entre Francia y Suiza, se vio que ciertas partículas interactúan a una escala cien mil millones de veces menor que un átomo. Podría ayudar a estudiar la materia oscura."
+              "El experimento LHCb del Gran Colisionador de Hadrones halló la primera prueba de una desintegración que ocurre una vez cada diez mil millones de partículas. Abre la puerta a una escala donde podrían esconderse las partículas de la materia oscura."
             ],
             "fuentes": [
               {
-                "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
-                "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+                "texto": "Universidad de Cambridge, el anuncio del LHCb (3 de noviembre de 2026)",
+                "url": "https://www.cam.ac.uk/stories/zeptoverse"
               }
             ]
           },
@@ -496,20 +499,20 @@
             ],
             "fuentes": [
               {
-                "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
-                "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+                "texto": "Universidad de Edimburgo, el mapa de Ockenden y su equipo en Science (15 de enero de 2026)",
+                "url": "https://www.ed.ac.uk/news/antarcticas-subglacial-world-revealed-in-unprecedented-detail"
               }
             ]
           },
           {
             "titulo": "De vuelta a la Luna",
             "texto": [
-              "Durante nueve días de abril, los cuatro astronautas de Artemis II, entre ellos Christina Koch, rodearon la Luna y llegaron más lejos de la Tierra que nadie antes. No viajaban personas a la Luna desde el Apolo 17, en 1972."
+              "Durante casi diez días de abril, los cuatro astronautas de Artemis II, entre ellos Christina Koch, rodearon la Luna y llegaron más lejos de la Tierra que nadie antes. No viajaban personas a la Luna desde el Apolo 17, en 1972."
             ],
             "fuentes": [
               {
-                "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
-                "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+                "texto": "NASA, el regreso de Artemis II (10 de abril de 2026)",
+                "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
               }
             ]
           }
@@ -554,12 +557,12 @@
         },
         "fuentes": [
           {
-            "texto": "El Debate, programa del Concierto de Año Nuevo 2027 (30 de diciembre de 2026)",
-            "url": "https://www.eldebate.com/cultura/20261230/programa-concierto-ano-nuevo-2027-todas-obras-josef-strauss-protagonista-cnsm_495857.html"
+            "texto": "Filarmónica de Viena, Tugan Sokhiev dirigirá el Concierto de Año Nuevo 2027",
+            "url": "https://www.wienerphilharmoniker.at/en/magazin/the-new-years-concert-2027-will-be-conducted-by-tugan-sokhiev/6227"
           },
           {
-            "texto": "Excélsior, Tugan Sokhiev dirige el concierto de 2027",
-            "url": "https://www.excelsior.com.mx/cultura/concierto-ciclo-nuevo-2027-tugan-sokhiev"
+            "texto": "ORF Wien, el programa completo del concierto",
+            "url": "https://wien.orf.at/stories/3385430/"
           }
         ]
       },
@@ -583,11 +586,15 @@
             "texto": "años del nacimiento de Josef Strauss"
           }
         ],
-        "sabias": "La mano de Muna es más de mil años más antigua que la pintura que tenía el récord, en España. Para el arqueólogo Adam Brumm, de Griffith University, pone en duda que la explosión creativa humana ocurriera en un rincón de Europa.",
+        "sabias": "La cueva de Muna se usó para pintar durante al menos 35.000 años. La mano más antigua tiene los dedos retocados para que parezcan puntiagudos, un estilo que solo se conoce en Sulawesi.",
         "fuentes": [
           {
-            "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
-            "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+            "texto": "Griffith University, el estudio en Nature",
+            "url": "https://www.eurekalert.org/news-releases/1112900"
+          },
+          {
+            "texto": "Duke Law, Public Domain Day 2027",
+            "url": "https://cspd.law.duke.edu/publicdomainday/2027"
           }
         ],
         "atlas": [
@@ -608,8 +615,8 @@
               "url": "https://www.universalis.fr/encyclopedie/cecile-chaminade-1857-1944/"
             },
             {
-              "texto": "Biografías y Vidas, Cécile Chaminade",
-              "url": "https://www.biografiasyvidas.com/biografia/c/chaminade.htm"
+              "texto": "Présence Compositrices, Cécile Chaminade",
+              "url": "https://www.presencecompositrices.com/en/?p=121224"
             }
           ]
         },
@@ -643,7 +650,11 @@
           },
           "fuentes": [
             {
-              "texto": "Duke Law, Public Domain Day 2027",
+              "texto": "Smithsonian, el fonógrafo",
+              "url": "https://www.si.edu/object/nmah_855475"
+            },
+            {
+              "texto": "Duke Law, dominio público 2027",
               "url": "https://cspd.law.duke.edu/publicdomainday/2027"
             }
           ],
@@ -658,12 +669,12 @@
           "seccion": "Pintura · dominio público",
           "titulo": "Los relojes blandos ya no tienen dueño en Estados Unidos",
           "texto": [
-            "<i>La persistencia de la memoria</i>, pintada por Dalí en 1931, entró al dominio público estadounidense con el año nuevo. En Europa seguirá protegida hasta 2060, porque allí cuentan setenta años desde la muerte del autor. Dalí murió en 1989."
+            "<i>La persistencia de la memoria</i>, pintada por Dalí en 1931, entró al dominio público estadounidense con el año nuevo. En Europa seguirá protegida hasta el 1 de enero de 2060, porque allí cuentan setenta años desde la muerte del autor. Dalí murió en 1989."
           ],
           "fuentes": [
             {
-              "texto": "AP, obras que entran al dominio público en 2027, vía KSL",
-              "url": "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027"
+              "texto": "Duke Law, Public Domain Day 2027",
+              "url": "https://cspd.law.duke.edu/publicdomainday/2027"
             }
           ],
           "atlas": [
@@ -677,16 +688,12 @@
           "seccion": "Cine · 1931",
           "titulo": "La cartelera que ya es de todos",
           "texto": [
-            "Además de <i>Drácula</i>, <i>Frankenstein</i> y <i>Luces de la ciudad</i>, quedaron libres en Estados Unidos <i>Cimarron</i>, ganadora del Óscar a la mejor película, los clásicos de gánsteres <i>Little Caesar</i> y <i>The Public Enemy</i>, <i>Monkey Business</i> de los hermanos Marx y <i>M, el vampiro de Düsseldorf</i>, de Fritz Lang. También la primera edición de un libro de cocina famoso, <i>The Joy of Cooking</i>."
+            "Además de <i>Drácula</i>, <i>Frankenstein</i> y <i>Luces de la ciudad</i>, quedaron libres en Estados Unidos el clásico de gánsteres <i>The Public Enemy</i>, <i>Monkey Business</i> de los hermanos Marx y <i>M, el vampiro de Düsseldorf</i>, de Fritz Lang. También la primera edición de un libro de cocina famoso, <i>The Joy of Cooking</i>."
           ],
           "fuentes": [
             {
-              "texto": "Wikipedia, 2027 in public domain",
-              "url": "https://en.wikipedia.org/wiki/2027_in_public_domain"
-            },
-            {
-              "texto": "AP, obras que entran al dominio público en 2027, vía ABC7",
-              "url": "https://abc7.com/story/dracula-frankenstein-movies-will-enter-public-domain-2027/20157986/"
+              "texto": "Duke Law, Public Domain Day 2027",
+              "url": "https://cspd.law.duke.edu/publicdomainday/2027"
             }
           ]
         }
@@ -709,12 +716,12 @@
           {
             "titulo": "Cien años de Metrópolis",
             "texto": [
-              "El 10 de enero de 1927 se estrenó en Berlín <i>Metrópolis</i>, de Fritz Lang, la gran madre del cine de ciencia ficción."
+              "Hoy hace cien años se estrenó en Berlín <i>Metrópolis</i>, de Fritz Lang, la gran madre del cine de ciencia ficción."
             ],
             "fuentes": [
               {
-                "texto": "Wikipedia, Metrópolis (película)",
-                "url": "https://es.wikipedia.org/wiki/Metr%C3%B3polis_(pel%C3%ADcula)"
+                "texto": "filmportal.de (Deutsches Filminstitut), Metropolis",
+                "url": "https://filmportal.de/en/node/27069"
               }
             ]
           },
@@ -725,8 +732,8 @@
             ],
             "fuentes": [
               {
-                "texto": "Wikipedia, El cantante de jazz",
-                "url": "https://es.wikipedia.org/wiki/El_cantante_de_jazz"
+                "texto": "AFI Catalog, The Jazz Singer (1927)",
+                "url": "https://catalog.afi.com/Catalog/moviedetails/1535"
               }
             ]
           }
@@ -1010,5 +1017,6 @@
         }
       }
     }
-  ]
+  ],
+  "luna": "nueva"
 }

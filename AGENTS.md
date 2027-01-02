@@ -2,9 +2,9 @@
 
 > **Borrador v0.2 para revisión de Ernesto Cisneros Cino.** Nada de este archivo es definitivo hasta que él lo apruebe.
 
-**La Puerta** es la crónica semanal del [Atlas Comparado de las Culturas](https://lapuertadelatlas.com). Sale cada domingo en https://cronica.lapuertadelatlas.com. La dirige Ernesto Cisneros Cino.
+**La Puerta** es la crónica del [Atlas Comparado de las Culturas](https://lapuertadelatlas.com). Sale en https://cronica.lapuertadelatlas.com el domingo más cercano a cada luna nueva y a cada luna llena (ver «Calendario»). La dirige Ernesto Cisneros Cino.
 
-Su propósito es llevar lectores al Atlas: cada número cuenta noticias culturales y científicas reales de la semana y, cuando el Atlas tiene algo que decir sobre ellas, abre la puerta al capítulo que corresponde.
+Su propósito es llevar lectores al Atlas: cada número cuenta noticias culturales y científicas reales de la quincena y, cuando el Atlas tiene algo que decir sobre ellas, abre la puerta al capítulo que corresponde.
 
 ## Quién decide
 
@@ -14,7 +14,7 @@ Su propósito es llevar lectores al Atlas: cada número cuenta noticias cultural
 
 ## Noticias y fuentes
 
-1. **Toda noticia es real y lleva su fuente enlazada.** Sin enlace verificable no se publica. Se prefiere la fuente primaria (el comunicado de la institución, el artículo científico); si no está a mano, una agencia o un medio reconocido que la cite, y se dice así («vía …»).
+1. **Toda noticia es real y lleva su fuente enlazada.** Sin enlace verificable no se publica. La fuente es primaria siempre que exista: el comunicado de la institución, el artículo científico, el texto legal oficial, el catálogo del archivo. Solo si la primaria no se encuentra se cita una agencia o un medio reconocido que la recoja, se dice así («vía …») y se anota en el registro. Wikipedia y los agregadores no son fuente.
 2. **Nunca se inventan referencias, citas, cifras ni fechas.** Si dos fuentes discrepan, se dice o se elige la más fiable y se anota en el registro del número.
 3. **Información y opinión van separadas.** La opinión va firmada y en su sección.
 4. **Un paralelo no es una influencia.** Lo mismo que en el Atlas: que dos cosas se parezcan no prueba que una venga de la otra.
@@ -46,7 +46,7 @@ Cada número tiene entre 4 y 8 páginas, con partes fijas y partes variables.
 
 ## Las tres señales
 
-Cada enlace lleva una de las tres señales, y solo con este significado:
+Cada enlace lleva una de las tres señales. Solo se usan con este significado:
 
 - **Puerta:** entrar en un capítulo del Atlas (lapuertadelatlas.com).
 - **Puente:** cruzar a otra página de La Puerta o a otra disciplina.
@@ -70,10 +70,22 @@ Cada enlace lleva una de las tres señales, y solo con este significado:
 - **Validación obligatoria, sin excepción:** `scripts/generar.py` construye primero en una carpeta temporal, comprueba con Chromium mediante `scripts/comprobar_formato.py` todos los pliegos y solo entonces sustituye las páginas HTML. El comprobador abre cada página a 1440, 768 y 390 px: exige tamaño exacto, misma estructura y márgenes, escala proporcional, tipografías e imágenes y ausencia de desbordamientos. `scripts/comprobar.py` repite la comprobación. Si falta Chromium o Playwright, la prueba falla; no se salta. El flujo de GitHub Actions repite generación y comprobaciones y exige que no haya HTML generado desactualizado.
 - Cualquier futuro generador de La Puerta debe pasar esta misma validación antes de entregar archivos. Cambiar el contrato de dimensiones requiere autorización expresa de Ernesto.
 
+## Calendario
+
+- **Regla (aprobada por Ernesto):** cada número sale el domingo más cercano a una luna nueva o a una luna llena. La fecha de la fase se toma en hora de Miami (America/New_York). Si la fase cae de jueves a sábado, el número sale el domingo siguiente; si cae de lunes a miércoles, el domingo anterior; si cae en domingo, ese mismo día.
+- Así salen unos 25 números al año. Casi siempre median 14 días; a veces 21.
+- Cada número lleva en `contenido/N.json` el campo `"luna": "nueva"` o `"luna": "llena"`, que la cabecera muestra como «edición de luna nueva» o «edición de luna llena». El registro del número anota la fecha y hora de la fase.
+- Las fases se toman de efemérides astronómicas (USNO, IGN o equivalente). Es astronomía y calendario: **nunca** se mencionan signos del zodiaco ni interpretaciones astrológicas. La referencia simbólica, si se usa, es la alquimia (nigredo para la luna nueva, albedo para la luna llena), como paralelo y no como influencia.
+- Calendario de 2027 (luna nueva / luna llena): 10 y 24 ene · 7 y 21 feb · 7 y 21 mar · 4 y 18 abr · 9 y 23 may · 6 y 20 jun · 4 y 18 jul · 1 y 15 ago · 29 ago y 12 sep · 26 sep y 17 oct · 31 oct y 14 nov · 28 nov y 12 dic · 26 dic (luna nueva).
+
+## Módulos ligeros
+
+Para que cada número sea sostenible, estos módulos se preparan con antelación y se nutren del propio Atlas: efemérides del año, «La paradoja de la semana», «Si hubieras nacido en…», el poema o cuento de Letras y «Leyes de verdad». Se puede tener una reserva de varios números.
+
 ## Cómo se hace un número
 
 1. El contenido vive en `contenido/N.json` (N es el número). Es la única fuente: las páginas HTML se generan y **nunca se editan a mano**.
-2. Antes del primer uso, instala las dependencias: `python -m pip install -r requirements.txt` y `python -m playwright install chromium`. `python3 scripts/generar.py` construye y valida el sitio: `/N/` para cada número, la portada `/` con el último número, `/archivo/`, `sitemap.xml` y `robots.txt`.
+2. Antes del primer uso, instala las dependencias: `python -m pip install -r requirements.txt` y `python -m playwright install chromium`. `python3 scripts/generar.py` construye y valida el sitio: `/N/` para cada número, la portada `/` con el último número, `/archivo/`, `sitemap.xml`, `robots.txt` y el canal Atom `feed.xml`.
 3. `python3 scripts/comprobar.py` debe terminar en «Todo correcto»: revisa la raya larga, el «, y», que cada noticia tenga fuente con enlace, que los enlaces al Atlas usen el dominio nuevo y que la versión esté visible.
 4. Se publica cuando las comprobaciones pasan; Ernesto revisa después.
 

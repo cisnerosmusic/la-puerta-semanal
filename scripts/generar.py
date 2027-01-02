@@ -99,6 +99,7 @@ def cabeza(titulo, descripcion, url, css):
 <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="La Puerta" href="/feed.xml">
 <meta name="theme-color" content="#0B0F0D">
 <link rel="stylesheet" href="/fuentes.css?v={GENERADOR}">
 <link rel="stylesheet" href="/estilo.css?v={GENERADOR}">
@@ -110,11 +111,11 @@ def cabeza(titulo, descripcion, url, css):
 
 def cabecera(n, d, raiz='/'):
     return f'''<header>
-<div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span>Libre · cada domingo</span><span class="ver">v{esc(d["version"])}</span></div>
+<div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span>Libre · edición de luna {esc(d.get("luna", "nueva"))}</span><span class="ver">v{esc(d["version"])}</span></div>
 <a class="mancheta" href="{raiz}">
 <img class="jano" src="/img/jano-escultura-oro.webp" alt="Jano, el dios de dos caras que mira al pasado y al futuro: emblema de La Puerta" width="560" height="528">
 <span class="filete" aria-hidden="true"></span>
-<span class="marca"><img class="rotulo" src="/img/la-puerta-rotulo.svg" alt="La Puerta" width="468" height="102"><span class="lema"><i aria-hidden="true"></i>La crónica semanal del Atlas<i aria-hidden="true"></i></span></span>
+<span class="marca"><img class="rotulo" src="/img/la-puerta-rotulo.svg" alt="La Puerta" width="468" height="102"><span class="lema"><i aria-hidden="true"></i>La crónica del Atlas<i aria-hidden="true"></i></span></span>
 </a>
 </header>
 '''
@@ -129,7 +130,7 @@ def nav(n, d, actual):
 
 
 def pie(n, d, pliego=False):
-    return (f'<footer><p>La Puerta · La crónica semanal del Atlas · '
+    return (f'<footer><p>La Puerta · La crónica del Atlas · '
             f'<a href="{ATLAS}/">lapuertadelatlas.com</a> · Número {n} · {fecha_larga(d["fecha"])} · '
             f'v{esc(d["version"])}</p>'
             f'<p class="leyenda">{icono("puerta")} entrar en el Atlas · {icono("puente")} cruzar a otra página · '
@@ -156,7 +157,8 @@ def portada(n, d):
             f'<div class="sen {x["tipo"]}"><svg viewBox="0 0 12 12" width="48" height="48" fill="currentColor" aria-hidden="true">{ICONO[x["tipo"]]}</svg>'
             f'<div><p class="sen-nombre">{esc(x["nombre"])}<span>{esc(x["verbo"])}</span></p><p>{esc(x["texto"])}</p></div></div>'
             for x in cv['senales'])
-        out.append(f'<section class="convencion"><div class="cv-cab"><p class="volanta">{esc(cv["titulo"])}</p><p>{esc(cv["texto"])}</p></div><div class="cv-sen">{sen}</div></section>')
+        out.append(f'<section class="convencion"><div class="cv-cab"><p class="volanta">{esc(cv["titulo"])}</p><p>{esc(cv["texto"])}</p></div><div class="cv-sen">{sen}</div>'
+                   + (f'<p class="cv-luna">{esc(cv["calendario"])}</p>' if cv.get('calendario') else '') + '</section>')
     out.append('<section class="fila breves">')
     for b in p['breves']:
         out.append(f'<article><p class="volanta">{esc(b["seccion"])}</p><h3>{esc(b["titulo"])}</h3>{figura(b)}{parrafos(b)}{pie_pieza(b, pref)}</article>')
@@ -286,7 +288,7 @@ def generar(destino):
         if os.path.isdir(carpeta):
             shutil.rmtree(carpeta)
         pr = d['portada']['principal']
-        desc = f'La Puerta, número {n}: {pr["titulo"]}. La crónica semanal del Atlas Comparado de las Culturas.'
+        desc = f'La Puerta, número {n}: {pr["titulo"]}. La crónica del Atlas Comparado de las Culturas.'
         url = f'{BASE}/{n}/'
         cuerpo = pliego(n, d, '', portada(n, d))
         escribir(os.path.join(carpeta, 'index.html'),
@@ -305,15 +307,15 @@ def generar(destino):
     pr = ult['portada']['principal']
     cuerpo = pliego(n, ult, '', portada(n, ult))
     escribir(os.path.join(destino, 'index.html'),
-             cabeza('La Puerta · La crónica semanal del Atlas',
-                    'Cada domingo, noticias culturales y científicas reales, con la puerta abierta al Atlas Comparado de las Culturas.',
+             cabeza('La Puerta · La crónica del Atlas',
+                    'Con cada luna nueva y cada luna llena, noticias culturales y científicas reales, con la puerta abierta al Atlas Comparado de las Culturas.',
                     f'{BASE}/{n}/', 'edicion') + cuerpo)
 
     filas = ''.join(
         f'<li><a href="/{d["numero"]}/">Número {d["numero"]}</a> · {fecha_larga(d["fecha"])} · {esc(d["portada"]["principal"]["titulo"])}</li>'
         for d in reversed(numeros))
     escribir(os.path.join(destino, 'archivo', 'index.html'),
-             cabeza('Archivo · La Puerta', 'Todos los números de La Puerta, la crónica semanal del Atlas.', f'{BASE}/archivo/', 'clasica')
+             cabeza('Archivo · La Puerta', 'Todos los números de La Puerta, la crónica del Atlas.', f'{BASE}/archivo/', 'clasica')
              + cabecera(n, ult) + nav(n, ult, None)
              + f'<main class="hoja archivo"><h2>Archivo</h2><ul>{filas}</ul></main>\n' + pie(n, ult))
     urls.append((f'{BASE}/archivo/', ult['fecha']))
@@ -322,8 +324,21 @@ def generar(destino):
     sm = ''.join(f'<url><loc>{u}</loc><lastmod>{f}</lastmod></url>\n' for u, f in urls)
     escribir(os.path.join(destino, 'sitemap.xml'),
              '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm + '</urlset>\n')
+    entradas = ''
+    for d in reversed(numeros):
+        u = f'{BASE}/{d["numero"]}/'
+        pr = d['portada']['principal']
+        titulo = f'Número {d["numero"]} · {pr["titulo"]}'
+        resumen = f'Edición de luna {d.get("luna", "nueva")} · {fecha_larga(d["fecha"])}. {pr.get("entradilla", "")}'
+        entradas += (f'<entry><title>{esc(titulo)}</title><link href="{u}"/><id>{u}</id>'
+                     f'<updated>{d["fecha"]}T12:00:00Z</updated><summary>{esc(resumen)}</summary></entry>\n')
+    escribir(os.path.join(destino, 'feed.xml'),
+             '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+             f'<title>La Puerta · La crónica del Atlas</title><link href="{BASE}/"/><link rel="self" href="{BASE}/feed.xml"/>'
+             f'<id>{BASE}/</id><updated>{ult["fecha"]}T12:00:00Z</updated><author><name>Ernesto Cisneros Cino</name></author>\n'
+             + entradas + '</feed>\n')
     escribir(os.path.join(destino, 'robots.txt'),
-             f'# La Puerta · La crónica semanal del Atlas\n# {BASE}\n\nUser-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+             f'# La Puerta · La crónica del Atlas\n# {BASE}\n\nUser-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
     return numeros, urls
 
 
@@ -342,7 +357,7 @@ def main():
             if os.path.isdir(final):
                 shutil.rmtree(final)
             shutil.copytree(os.path.join(destino, carpeta), final)
-        for archivo in ('index.html', 'archivo/index.html', 'sitemap.xml', 'robots.txt'):
+        for archivo in ('index.html', 'archivo/index.html', 'sitemap.xml', 'robots.txt', 'feed.xml'):
             final = os.path.join(RAIZ, archivo)
             os.makedirs(os.path.dirname(final), exist_ok=True)
             shutil.copy2(os.path.join(destino, archivo), final)

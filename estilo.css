@@ -242,3 +242,5 @@ body.modo-lectura .pliego .hoja:not(.interior) .img.grande img,body.modo-lectura
 .franja-pie h4{font-family:'Playfair Display',serif;font-size:21px;line-height:1.15;margin:0 0 8px}
 .franja-pie p{font-size:15px;line-height:1.5}
 .senal{flex:none;shape-rendering:crispEdges}
+.convencion .cv-luna{grid-column:1/-1;margin:-6px 0 0;padding-top:3px;border-top:1px solid var(--linea);font-size:14px;line-height:1.25;font-style:italic;text-align:center}
+.pliego .convencion .cv-luna{padding-top:3px}

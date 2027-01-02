@@ -1,4 +1,4 @@
-# La Puerta · La crónica semanal del Atlas
+# La Puerta · La crónica del Atlas
 # https://cronica.lapuertadelatlas.com
 
 User-agent: *
