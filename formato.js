@@ -4,9 +4,14 @@
   const boton = document.getElementById('modo-lectura');
   if (!hoja || !boton) return;
   const cuerpo = document.body;
-  const ancho = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ancho-pliego'));
+  // Si la hoja de estilos aún no está disponible, el ancho del pliego es el de la regla (1200 px).
+  const anchoPliego = () => {
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ancho-pliego'));
+    return Number.isFinite(v) && v > 0 ? v : 1200;
+  };
   const ajustar = () => {
-    cuerpo.style.setProperty('--escala-pliego', Math.min(1, Math.max(0.1, (document.documentElement.clientWidth - 16) / ancho)));
+    const escala = (document.documentElement.clientWidth - 16) / anchoPliego();
+    cuerpo.style.setProperty('--escala-pliego', String(Number.isFinite(escala) ? Math.min(1, Math.max(0.1, escala)) : 1));
   };
   const modo = (lectura, guardar = false) => {
     cuerpo.classList.toggle('modo-lectura', lectura);
