@@ -15,8 +15,10 @@
     if (guardar) try { sessionStorage.setItem('la-puerta-lectura', lectura ? '1' : '0'); } catch (_) {}
     ajustar();
   };
-  let lectura = false;
-  try { lectura = sessionStorage.getItem('la-puerta-lectura') === '1'; } catch (_) {}
+  // Sin preferencia guardada, el teléfono abre en modo de lectura; el botón devuelve el pliego original.
+  let guardada = null;
+  try { guardada = sessionStorage.getItem('la-puerta-lectura'); } catch (_) {}
+  const lectura = guardada === null ? matchMedia('(max-width: 700px)').matches : guardada === '1';
   modo(lectura);
   boton.hidden = false;
   boton.addEventListener('click', () => modo(!cuerpo.classList.contains('modo-lectura'), true));

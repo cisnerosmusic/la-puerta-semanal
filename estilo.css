@@ -262,3 +262,5 @@ body.modo-lectura .pliego .hoja:not(.interior) .img.grande img,body.modo-lectura
 .puerta-abierta .enl{color:var(--oro)}
 :is(body:not(.edicion),body.modo-lectura) .puerta-abierta .pa-col{grid-template-columns:1fr}
 :is(body:not(.edicion),body.modo-lectura) .puerta-abierta .pa-col>div+div{border-left:0;padding-left:0}
+.saltar{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--tinta);color:#f3ecdc;padding:8px 14px;border-radius:6px}
+.saltar:focus{left:12px}

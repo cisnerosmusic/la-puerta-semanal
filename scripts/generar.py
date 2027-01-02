@@ -116,6 +116,7 @@ def cabeza(titulo, descripcion, url, css):
 <script src="/formato.js?v={GENERADOR}" defer></script>
 </head>
 <body class="{css}">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 '''
 
 
@@ -135,7 +136,7 @@ def nav(n, d, actual):
     items = [('', 'Portada')] + [(p['slug'] + '/', p['nombre']) for p in d.get('paginas', [])]
     li = ''.join(
         f'<a href="/{n}/{u}"{" aria-current=page" if u == actual else ""}>{esc(t)}</a>' for u, t in items)
-    li += f'<a href="{ATLAS}/">El Atlas</a><a href="/archivo/">Archivo</a>'
+    li += f'<a href="{ATLAS}/">El Atlas</a><a href="/archivo/"{" aria-current=page" if actual == "archivo" else ""}>Archivo</a>'
     return f'<nav class="secciones" aria-label="Secciones">{li}</nav>\n'
 
 
@@ -153,7 +154,7 @@ def portada(n, d):
     pr, la = p['principal'], p['lateral']
     pref = f'/{n}/'
     out = []
-    out.append('<main class="hoja">')
+    out.append('<main class="hoja" id="contenido">')
     out.append(cinta('Portada', 1, True))
     out.append('<section class="fila primera">')
     out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
@@ -210,7 +211,7 @@ def puerta_abierta(pa):
 
 def interior(n, d, pg):
     pref = f'/{n}/'
-    out = ['<main class="hoja interior">', cinta(pg['nombre'], pg.get('numero', ''), pg.get('fija', True))]
+    out = ['<main class="hoja interior" id="contenido">', cinta(pg['nombre'], pg.get('numero', ''), pg.get('fija', True))]
     pr, cu = pg.get('principal'), pg.get('cumple')
     if pr or cu:
         out.append('<section class="fila primera">')
@@ -340,8 +341,8 @@ def generar(destino):
         for d in reversed(numeros))
     escribir(os.path.join(destino, 'archivo', 'index.html'),
              cabeza('Archivo · La Puerta', 'Todos los números de La Puerta, la crónica del Atlas.', f'{BASE}/archivo/', 'clasica')
-             + cabecera(n, ult) + nav(n, ult, None)
-             + f'<main class="hoja archivo"><h2>Archivo</h2><ul>{filas}</ul></main>\n' + pie(n, ult))
+             + cabecera(n, ult) + nav(n, ult, 'archivo')
+             + f'<main class="hoja archivo" id="contenido"><h2>Archivo</h2><ul>{filas}</ul></main>\n' + pie(n, ult))
     urls.append((f'{BASE}/archivo/', ult['fecha']))
     urls.insert(0, (f'{BASE}/', ult['fecha']))
 

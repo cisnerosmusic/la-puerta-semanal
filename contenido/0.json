@@ -27,7 +27,7 @@
     "Imágenes: las ilustraciones de grabado son de Ernesto Cisneros Cino; las demás fotos y grabados son de dominio público o de licencia libre, con su crédito.",
     "Kekova: el informe preliminar no atribuye de manera concluyente las tres anclas al naufragio. La datación por cerámica (2700–2400 a. C.) es provisional; se incorpora el informe y el testimonio de una integrante del equipo, además de la imagen contextual en MaSS.",
     "Formato editorial único: todas las páginas del número se componen en un mismo pliego de 1200 × 2400 px, con validación obligatoria al generar.",
-    "Fuentes primarias: en la revisión del número cero se cambiaron los intermediarios (Teletica, Prensa Latina, KSL, ABC7, Wikipedia, El Debate, Excélsior, Biografías y Vidas) por comunicados, artículos y catálogos de las propias instituciones. Se corrigió también «La cartelera que ya es de todos»: <i>Cimarron</i> entró al dominio público en 2026 y <i>Little Caesar</i> no figura en la lista de Duke. El alga de Cornualles se cuenta solo con lo que dice Natural England. Para las huellas de Apatzingán no encontramos el boletín del INAH en su web: se cita su comunicado a través de la prensa.",
+    "Fuentes primarias: en la revisión del número cero se cambiaron los intermediarios (Teletica, Prensa Latina, KSL, ABC7, Wikipedia, El Debate, Excélsior, Biografías y Vidas) por comunicados, artículos y catálogos de las propias instituciones. Se corrigió también «La cartelera que ya es de todos»: <i>Cimarron</i> entró al dominio público en 2026 y <i>Little Caesar</i> no figura en la lista de Duke. El alga de Cornualles se cuenta solo con lo que dice Natural England.",
     "Calendario: La Puerta sale el domingo más cercano a cada luna nueva y a cada luna llena, en hora de Miami. La luna nueva de este número fue el jueves 7 de enero de 2027 a las 20:24 UTC.",
     "Signos de la edición (juego C): la nigredo, un disco oscurecido dentro de su halo, marca la luna nueva; la albedo, la luna que aparece dentro del mismo círculo, marca la luna llena. Son una referencia alquímica, un paralelo y no una influencia."
   ],
@@ -453,8 +453,8 @@
           ],
           "fuentes": [
             {
-              "texto": "INAH, comunicado del 27 de octubre de 2026, vía Zeta Tijuana",
-              "url": "https://zetatijuana.com/2026/10/inah-confirma-hallazgo-de-50-huellas-de-dinosaurio-fosilizadas-en-michoacan/"
+              "texto": "INAH, boletín sobre las huellas de Apatzingán (26 de octubre de 2026)",
+              "url": "https://www.inah.gob.mx/boletines/inah-confirma-descubrimiento-de-50-huellas-de-dinosaurios-en-apatzingan-michoacan"
             }
           ]
         },

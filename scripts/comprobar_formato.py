@@ -35,6 +35,8 @@ def comprobar_formato(raiz, numeros):
             browser = p.chromium.launch(**opciones)
             for ancho_ventana in (1440, 768, 390):
                 page = browser.new_page(viewport={'width': ancho_ventana, 'height': 900})
+                # Se comprueba el pliego original: en teléfono el sitio abre en modo de lectura.
+                page.add_init_script("try { sessionStorage.setItem('la-puerta-lectura', '0'); } catch (e) {}")
                 # La composición usa las fuentes locales, no depende de un CDN.
                 for ruta in rutas:
                     respuesta = page.goto(base + ruta, wait_until='load', timeout=30000)
