@@ -212,7 +212,7 @@ def pagina_colaborar(c, n, ult):
     cuerpo = ''
     for sec in c['secciones']:
         cuerpo += f'<h3>{esc(sec["titulo"])}</h3>'
-        cuerpo += ''.join(f'<p>{esc(x)}</p>' for x in sec.get('parrafos', []))
+        cuerpo += ''.join((f'<p>{x}</p>' if sec.get('html') else f'<p>{esc(x)}</p>') for x in sec.get('parrafos', []))
         if sec.get('lista'):
             cuerpo += '<ul>' + ''.join(f'<li>{x}</li>' for x in sec['lista']) + '</ul>'
     return (cabecera(n, ult) + nav(n, ult, None)

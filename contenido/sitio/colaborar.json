@@ -44,8 +44,10 @@
     {
       "titulo": "Contacto",
       "parrafos": [
-        "[Canal por decidir: correo del dominio, formulario o GitHub.]"
-      ]
+        "Escribe a <a href=\"mailto:ernest@ernestocisneros.art\">ernest@ernestocisneros.art</a> con la página, el problema o la propuesta, y su fuente. Si usas GitHub, también puedes abrir un <i>issue</i> con la plantilla «Revisión especializada» en el <a href=\"https://github.com/cisnerosmusic/Concordancia-de-las-tradiciones/issues/new/choose\">repositorio del Atlas</a>. Basta el correo: lo que cuenta es la observación y su fuente.",
+        "La convocatoria completa, con las áreas que más necesitan revisión, está en el Atlas: <a href=\"https://lapuertadelatlas.com/acerca/#revisar\">Qué revisión necesitamos</a>."
+      ],
+      "html": true
     }
   ]
 }
