@@ -163,7 +163,7 @@ def portada(n, d):
     out.append(cinta('Portada', 1, True))
     out.append('<section class="fila primera">')
     out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
-               f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>{no_se_sabe(pr)}{pie_pieza(pr, pref)}</article>')
+               f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}{no_se_sabe(pr)}</div>{pie_pieza(pr, pref)}</article>')
     out.append(f'<article class="lateral"><p class="volanta">{esc(la["seccion"])}</p><h3>{esc(la["titulo"])}</h3>'
                f'{parrafos(la)}{figura(la)}{pie_pieza(la, pref)}</article>')
     out.append('</section>')
@@ -229,7 +229,7 @@ def interior(n, d, pg):
                 lado += (f'<div class="explica"><p class="etiqueta">El Atlas lo explica</p><p>{esc(ex["texto"])}</p>'
                          + ''.join(enlace('puerta', a) for a in ex['atlas']) + '</div>')
             out.append(f'<article class="principal"><p class="volanta">{esc(pr["seccion"])}</p><h2>{esc(pr["titulo"])}</h2>'
-                       f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}</div>{no_se_sabe(pr)}'
+                       f'<p class="entradilla">{esc(pr["entradilla"])}</p>{figura(pr, "grande")}<div class="dos">{parrafos(pr)}{no_se_sabe(pr)}</div>'
                        f'<div class="lado">{lado}</div>{pie_pieza({"fuentes": pr.get("fuentes", [])})}</article>')
         if cu:
             nums = ''.join(f'<div><b>{esc(i["n"])}</b><p>{esc(i["texto"])}</p></div>' for i in cu['items'])

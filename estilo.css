@@ -265,7 +265,8 @@ body.modo-lectura .pliego .hoja:not(.interior) .img.grande img,body.modo-lectura
 .saltar{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--tinta);color:#f3ecdc;padding:8px 14px;border-radius:6px}
 .saltar:focus{left:12px}
 /* Lo que aún no se sabe: honestidad visible en la pieza principal */
-.no-se-sabe{margin:6px 0 2px;padding:6px 11px;border-left:3px solid var(--oro);background:#efe3c8;font-size:14.5px;line-height:1.45;font-style:italic}
+.no-se-sabe{margin:4px 0 2px;padding:5px 11px;border-left:3px solid var(--oro);background:#efe3c8;font-size:14.5px;line-height:1.4;font-style:italic}
 .no-se-sabe b{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--rojo);margin-right:4px}
 /* Versión: solo en el pie, discreta */
 footer .ver{opacity:.55;font-size:11px}
+.pliego .primera .principal .img.grande img{max-height:272px}
