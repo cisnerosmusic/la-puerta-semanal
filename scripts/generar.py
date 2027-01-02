@@ -161,8 +161,11 @@ def portada(n, d):
     out.append(f'<section class="fila efop"><div class="efemerides"><p class="volanta">{esc(ef["titulo"])}</p>'
                f'<div class="tres">{items}</div></div>')
     pend = ' pendiente' if op.get('pendiente') else ''
-    out.append(f'<article class="opinion{pend}"><p class="volanta">Opinión</p><h3>{esc(op["titulo"])}</h3>{parrafos(op)}'
-               f'<p class="firma">{esc(op["firma"])}</p></article></section>')
+    k = op.get('en_portada', len(op['texto']))
+    sigue = enlace('puente', op['sigue'], pref) if op.get('sigue') and k < len(op['texto']) else ''
+    out.append(f'<article class="opinion{pend}"><p class="volanta">Opinión</p><h3>{esc(op["titulo"])}</h3>'
+               f'<p class="firma">{esc(op["firma"])}</p>{parrafos({"texto": op["texto"][:k]})}'
+               f'<div class="enlaces">{sigue}</div></article></section>')
     h = p.get('humor')
     if h: out.append(f'<section class="humor"><div><p class="volanta">{esc(h["seccion"])}</p><h3>{esc(h["titulo"])}</h3></div>'
                f'<div>{parrafos(h)}{pie_pieza(h, pref)}</div></section>')
@@ -212,6 +215,14 @@ def interior(n, d, pg):
                    f'<h2>{esc(po["titulo"])}</h2><p class="autor">{esc(po["autor"])}</p>'
                    f'<p class="obra">{esc(po["obra"])}</p>{figura(po)}<p class="nota">{esc(po["nota"])}</p>{pie_pieza(po, pref)}</div>'
                    f'<div class="versos"><p class="dedicatoria">{esc(po["dedicatoria"])}</p>{est}</div></section>')
+    if pg.get('columna'):
+        op = d['portada']['opinion']
+        k = op.get('en_portada', len(op['texto']))
+        resto = op['texto'][k:]
+        if resto:
+            out.append(f'<section class="columna"><p class="volanta">Opinión · viene de la portada</p>'
+                       f'<h2>{esc(op["titulo"])}</h2><p class="firma">{esc(op["firma"])}</p>'
+                       f'<div class="tres">{parrafos({"texto": resto})}</div></section>')
     sa = pg.get('satira')
     if sa:
         piezas = ''.join(f'<article><h3>{esc(x["titulo"])}</h3><p>{esc(x["texto"])}</p></article>' for x in sa['piezas'])

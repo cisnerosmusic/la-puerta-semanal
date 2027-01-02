@@ -262,12 +262,32 @@
       ]
     },
     "opinion": {
-      "titulo": "[Título de tu columna]",
+      "titulo": "La conquista que también se cocinó al revés",
       "texto": [
-        "[Tu columna, unas 600 palabras. Idea para el número cero: por qué un atlas de las culturas necesita un periódico.]"
+        "La historia de la humanidad podría contarse siguiendo el rastro de sus recetas. Los imperios levantan fronteras, las religiones establecen prohibiciones y los idiomas separan comunidades, pero la cocina posee una extraordinaria capacidad para atravesar esas barreras. Pocas experiencias ilustran mejor este fenómeno que el encuentro entre la tradición culinaria española y las culturas originarias de América.",
+        "Cuando los españoles cruzaron el Atlántico, no llevaron consigo una cocina culturalmente homogénea. La gastronomía peninsular era ya el resultado de siglos de intercambios entre pueblos mediterráneos, romanos, árabes, judíos y cristianos. España llegó a América con una cocina que era, en sí misma, un documento histórico del mestizaje.",
+        "Del otro lado del océano encontró civilizaciones con tradiciones culinarias milenarias, sistemas agrícolas complejos y conocimientos extraordinarios sobre sus recursos naturales. El maíz, la papa, la yuca, el cacao, el tomate, el aguacate y los ajíes constituían parte de un patrimonio alimentario prácticamente desconocido en Europa.",
+        "El encuentro modificó para siempre las mesas de ambos continentes.",
+        "Los europeos introdujeron el trigo, el arroz, la caña de azúcar, la ganadería vacuna y porcina, así como numerosas técnicas de conservación y preparación de alimentos. Los pueblos americanos aportaron ingredientes, procedimientos y conocimientos sin los cuales sería imposible entender la gastronomía contemporánea de buena parte del mundo.",
+        "Resulta paradójico que algunos de los platos considerados emblemáticamente españoles dependan de productos americanos. ¿Qué sería de la tortilla española sin la papa? ¿Del gazpacho moderno sin el tomate? ¿De tantos embutidos sin el pimentón?",
+        "La potencia colonizadora terminó siendo transformada culturalmente por los territorios que colonizó.",
+        "En América, entretanto, surgieron identidades gastronómicas completamente nuevas. El tamal incorporó carnes introducidas por los europeos; las empanadas adquirieron características regionales; los guisos peninsulares encontraron ingredientes desconocidos para sus creadores. Una misma tradición podía producir resultados notablemente diferentes en México, Cuba, Colombia, Perú o Argentina.",
+        "A esta transformación se sumó un tercer componente fundamental: las culturas africanas, trasladadas violentamente al continente mediante la esclavitud. Sus conocimientos, técnicas y preferencias alimentarias enriquecieron decisivamente la cocina americana, particularmente en el Caribe y en las regiones costeras.",
+        "El resultado no fue una simple extensión de la gastronomía española, sino el nacimiento de nuevas culturas culinarias.",
+        "Conviene, sin embargo, no confundir la riqueza de aquel intercambio con una idealización del proceso colonial. Reconocer el valor del mestizaje cultural no significa justificar la violencia que acompañó su formación. La historia puede producir resultados extraordinarios a partir de circunstancias profundamente injustas.",
+        "Lo interesante de la cocina es que conserva testimonios que otros espacios de la cultura pierden. Una receta puede sobrevivir al derrumbe de un imperio, a la desaparición de una lengua e incluso al olvido de quienes la crearon. Puede viajar durante siglos de generación en generación sin necesidad de monumentos, instituciones ni documentos escritos.",
+        "Quizás por eso deberíamos prestar mayor atención a la gastronomía cuando intentamos comprender nuestras raíces. Cada plato tradicional contiene información sobre migraciones, intercambios comerciales, relaciones de poder, adaptaciones ambientales y encuentros humanos.",
+        "La próxima vez que alguien defienda la supuesta pureza de una identidad nacional, sería interesante invitarlo a examinar detenidamente los ingredientes de su almuerzo. Probablemente descubrirá que buena parte de aquello que considera exclusivamente suyo nació a miles de kilómetros de su tierra.",
+        "Las fronteras políticas dividen el mundo. Las recetas, en cambio, dibujan una cartografía mucho más antigua, compleja y, posiblemente, más honesta de nuestra existencia colectiva.",
+        "España conquistó territorios americanos, pero América conquistó las cocinas de España y, desde ellas, buena parte del mundo.",
+        "Aquella conquista silenciosa continúa todos los días, cada vez que alguien se sienta a la mesa."
       ],
       "firma": "Ernesto Cisneros Cino",
-      "pendiente": true
+      "en_portada": 2,
+      "sigue": {
+        "texto": "Sigue en la página 5",
+        "url": "ciencia-y-religion/"
+      }
     }
   },
   "paginas": [
@@ -711,7 +731,7 @@
           ]
         }
       ],
-      "sigue": "Sigue en la página 6: La última"
+      "columna": true
     },
     {
       "slug": "la-ultima",

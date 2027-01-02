@@ -220,3 +220,16 @@ body.modo-lectura .pliego .hoja:not(.interior) .img.grande img,body.modo-lectura
  .modo-vista{display:none}
  body.edicion .pliego{zoom:1!important;width:var(--ancho-pliego);height:var(--alto-pliego);margin:0;box-shadow:none}
 }
+/* Columna de opinión: comienza en portada y sigue en Letras */
+.opinion .firma{margin:-4px 0 10px}
+.columna{border-top:3px double var(--tinta);padding-top:18px}
+.columna h2{font-style:italic;font-size:38px;line-height:1.1;margin-bottom:4px}
+.columna .firma{font-weight:700;font-size:14px;margin-bottom:14px}
+.columna .tres{display:block;columns:4;column-gap:24px;font-size:15.5px;line-height:1.55;text-align:justify;hyphens:auto}
+.columna .tres p{break-inside:auto}
+:is(body:not(.edicion),body.modo-lectura) .columna .tres{columns:1}
+.pliego .segundas.n1{grid-template-columns:1fr}
+.pliego .segundas.n1 article{grid-template-columns:180px minmax(0,1fr);gap:0 28px}
+.pliego .columna{padding-top:12px}
+.pliego .columna h2{font-size:32px}
+.pliego .columna .firma{margin-bottom:8px}
