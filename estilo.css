@@ -247,3 +247,21 @@ body.modo-lectura .pliego .hoja:not(.interior) .img.grande img,body.modo-lectura
 .franja .edicion-luna{display:inline-flex;align-items:center;gap:7px}
 .signo-luna{flex:none;vertical-align:-3px}
 .convencion .cv-luna .signo-luna{color:var(--rojo);display:inline-block;vertical-align:middle;margin:-5px 2px -3px}
+/* La puerta abierta: caja fija sobre el Atlas (propuesta) */
+.puerta-abierta{background:#0b0f0d;color:#efe4cc;border-radius:12px;padding:16px 20px 14px;margin-top:18px}
+.puerta-abierta .pa-col{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.1fr;gap:18px}
+.puerta-abierta .pa-col>div+div{border-left:1px solid #4a443b;padding-left:16px}
+.puerta-abierta .volanta{color:var(--oro);margin:0;display:flex;gap:7px;align-items:center}
+.puerta-abierta h3{font-family:'Playfair Display',serif;font-size:26px;margin:4px 0 6px;color:#f3ecdc}
+.puerta-abierta .pa-entrada{font-size:14.5px;line-height:1.42;margin:0;font-style:italic}
+.puerta-abierta .pa-tit{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);margin:2px 0 6px}
+.puerta-abierta ul{margin:0;padding-left:16px;font-size:14.5px;line-height:1.4}
+.puerta-abierta ul li+li{margin-top:3px}
+.puerta-abierta .pa-col p:not(.pa-tit):not(.pa-entrada):not(.volanta){font-size:14.5px;line-height:1.4;margin:0 0 6px}
+.puerta-abierta .enlaces{margin-top:4px}
+.puerta-abierta .enl{color:var(--oro)}
+:is(body:not(.edicion),body.modo-lectura) .puerta-abierta .pa-col{grid-template-columns:1fr}
+:is(body:not(.edicion),body.modo-lectura) .puerta-abierta .pa-col>div+div{border-left:0;padding-left:0}
+.colaborar{max-width:760px;margin:0 auto}
+.colaborar h3{font-family:'Playfair Display',serif;font-size:24px;margin:26px 0 8px}
+.colaborar li{margin-bottom:8px;line-height:1.5}

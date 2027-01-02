@@ -1,0 +1,51 @@
+{
+  "titulo": "Colaborar con el Atlas",
+  "estado": "Borrador para revisión de Ernesto Cisneros Cino",
+  "version": "0.1",
+  "entrada": "El Atlas Comparado de las Culturas compara las tradiciones humanas con las fuentes a la vista. Busca ahora y buscará siempre académicos e investigadores que quieran aportar a esa comparación siguiendo sus reglas de transparencia y equilibrio.",
+  "secciones": [
+    {
+      "titulo": "Qué buscamos",
+      "parrafos": [
+        "Especialistas en historia de las religiones, filología, arqueología, antropología, historia de la ciencia, del arte y de la música, o en cualquier campo que el Atlas toque.",
+        "Se puede colaborar de varias maneras: proponer un capítulo o una adición, señalar un error con su fuente, revisar un capítulo de la propia especialidad o responder una pregunta de los lectores en «El Atlas responde»."
+      ]
+    },
+    {
+      "titulo": "Las reglas",
+      "lista": [
+        "<b>Fuentes primarias.</b> Toda afirmación lleva su fuente enlazada: el texto original, la edición crítica, el artículo científico, el informe de excavación. Las obras de divulgación y las enciclopedias abiertas no sustituyen a la fuente.",
+        "<b>Transparencia.</b> Quien colabora firma con su nombre y su afiliación. Si tiene un vínculo con el tema (una institución, una confesión, un proyecto propio), lo declara.",
+        "<b>Equilibrio.</b> Todas las tradiciones reciben el mismo trato. No se escribe para convertir, defender o ridiculizar ninguna creencia.",
+        "<b>Un paralelo no es una influencia.</b> Que dos cosas se parezcan no prueba que una venga de la otra. Si se afirma una influencia, se muestra la evidencia.",
+        "<b>Cotejado por el proyecto.</b> El Atlas coteja las fuentes, pero no se presenta como obra revisada por pares. Nunca se usa la palabra «verificado».",
+        "<b>Licencias.</b> Solo se publica material propio, de dominio público o con licencia libre, siempre con su crédito.",
+        "<b>Quién decide.</b> Las decisiones de método, estructura y línea editorial son del director. Una propuesta puede aceptarse, pedirse con cambios o no publicarse."
+      ]
+    },
+    {
+      "titulo": "Cómo funciona",
+      "lista": [
+        "Se envía la propuesta con sus fuentes y una nota breve sobre quién la escribe.",
+        "El proyecto coteja las fuentes y responde con la decisión o con preguntas.",
+        "Lo aceptado entra en el Atlas como adición firmada, con su fecha en el registro de cambios.",
+        "La Puerta anuncia las adiciones en la «Bitácora del Atlas»."
+      ]
+    },
+    {
+      "titulo": "Lo que no se publica",
+      "lista": [
+        "Textos promocionales o de proselitismo.",
+        "Afirmaciones sin fuente comprobable.",
+        "Ataques a personas, comunidades o creencias.",
+        "Material ajeno sin permiso de su autor."
+      ]
+    },
+    {
+      "titulo": "Contacto",
+      "parrafos": [
+        "[Canal por decidir: correo del dominio, formulario o GitHub.]"
+      ]
+    }
+  ]
+}

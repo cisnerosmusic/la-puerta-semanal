@@ -1015,5 +1015,32 @@
       }
     }
   ],
-  "luna": "nueva"
+  "luna": "nueva",
+  "puerta_abierta": {
+    "en": "letras",
+    "seccion": "La puerta abierta · sale en todos los números",
+    "titulo": "¿Qué es el Atlas?",
+    "entrada": "El proyecto del que nace este periódico: un mapa de lo que la humanidad ha creído, pensado y construido, con las tradiciones una junto a otra y cada afirmación enlazada a su fuente. Lo dirige Ernesto Cisneros Cino.",
+    "es": [
+      "Un mapa comparado de religiones, mitos, ciencias y artes.",
+      "Una obra con fuentes enlazadas y cotejadas.",
+      "Una edición de referencia que crece con adiciones revisadas."
+    ],
+    "no_es": [
+      "Una autoridad religiosa.",
+      "Una obra revisada por pares.",
+      "Una prueba de orígenes comunes: un paralelo no es una influencia."
+    ],
+    "buscamos": "Académicos dispuestos a colaborar con fuentes primarias, transparencia sobre quién escribe y el mismo trato para todas las tradiciones.",
+    "atlas": [
+      {
+        "texto": "Entrar en el Atlas",
+        "url": "https://lapuertadelatlas.com/"
+      }
+    ],
+    "puente": {
+      "texto": "Colaborar con el Atlas",
+      "url": "/colaborar/"
+    }
+  }
 }
