@@ -25,12 +25,22 @@ ICONO = {  # Juego 2, cuadrícula de 12 × 12: puerta en arco, puente de Ernesto
     'puerta': '<path fill-rule="evenodd" d="M2 11V4A4 4 0 0 1 10 4V11ZM3 10H9V4A3 3 0 0 0 3 4Z"/><path d="M7 6H8V8H7ZM1 11H11V12H1Z"/>',
     'puente': '<path d="M0 5H1L3 3H9L11 5H12V6H11V9H9V8C9 6.3 7.7 5 6 5S3 6.3 3 8V9H1V6H0Z"/><path d="M0 10.5Q2 9.5 4 10.5T8 10.5T12 10.5" stroke="currentColor" stroke-width="1" fill="none"/>',
     'ventana': '<path fill-rule="evenodd" d="M1 0H11V10H1ZM2 1V4H5V1ZM7 1V4H10V1ZM2 6V9H5V6ZM7 6V9H10V6Z"/><path d="M0 11H12V12H0Z"/>',
+    # Signos de la edición (juego C, aprobado por Ernesto): nigredo = luna nueva, albedo = luna llena
+    'nigredo': '<path fill-rule="evenodd" d="M6 1A5 5 0 1 1 6 11A5 5 0 1 1 6 1ZM6 1.7A4.3 4.3 0 1 0 6 10.3A4.3 4.3 0 1 0 6 1.7Z"/><path d="M6 2.4A3.6 3.6 0 1 1 6 9.6A3.6 3.6 0 1 1 6 2.4Z"/>',
+    'albedo': '<path fill-rule="evenodd" d="M6 1A5 5 0 1 1 6 11A5 5 0 1 1 6 1ZM6 1.7A4.3 4.3 0 1 0 6 10.3A4.3 4.3 0 1 0 6 1.7Z"/><path d="M7.6 3.05A3.3 3.3 0 1 0 7.6 8.95A2.8 2.8 0 1 1 7.6 3.05Z"/>',
 }
 NOMBRE_SENAL = {'puerta': 'Entrar en el Atlas', 'puente': 'Cruzar a otra página', 'ventana': 'Fuente original'}
 
 
 def esc(t):
     return html.escape(t, quote=True)
+
+
+def signo_luna(luna, tam):
+    tipo = 'albedo' if luna == 'llena' else 'nigredo'
+    nombre = 'albedo, luna llena' if tipo == 'albedo' else 'nigredo, luna nueva'
+    return (f'<svg class="signo-luna" width="{tam}" height="{tam}" viewBox="0 0 12 12" fill="currentColor" role="img" aria-label="{nombre}">'
+            + ICONO[tipo] + '</svg>')
 
 
 def icono(tipo):
@@ -111,7 +121,7 @@ def cabeza(titulo, descripcion, url, css):
 
 def cabecera(n, d, raiz='/'):
     return f'''<header>
-<div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span>Libre · edición de luna {esc(d.get("luna", "nueva"))}</span><span class="ver">v{esc(d["version"])}</span></div>
+<div class="franja"><span>Número {n} · {esc(d["semana"])}</span><span class="edicion-luna">{signo_luna(d.get("luna", "nueva"), 18)}Libre · edición de luna {esc(d.get("luna", "nueva"))}</span><span class="ver">v{esc(d["version"])}</span></div>
 <a class="mancheta" href="{raiz}">
 <img class="jano" src="/img/jano-escultura-oro.webp" alt="Jano, el dios de dos caras que mira al pasado y al futuro: emblema de La Puerta" width="560" height="528">
 <span class="filete" aria-hidden="true"></span>
@@ -158,7 +168,7 @@ def portada(n, d):
             f'<div><p class="sen-nombre">{esc(x["nombre"])}<span>{esc(x["verbo"])}</span></p><p>{esc(x["texto"])}</p></div></div>'
             for x in cv['senales'])
         out.append(f'<section class="convencion"><div class="cv-cab"><p class="volanta">{esc(cv["titulo"])}</p><p>{esc(cv["texto"])}</p></div><div class="cv-sen">{sen}</div>'
-                   + (f'<p class="cv-luna">{esc(cv["calendario"])}</p>' if cv.get('calendario') else '') + '</section>')
+                   + (f'<p class="cv-luna">{esc(cv["calendario"]).replace("[nigredo]", signo_luna("nueva", 17)).replace("[albedo]", signo_luna("llena", 17))}</p>' if cv.get('calendario') else '') + '</section>')
     out.append('<section class="fila breves">')
     for b in p['breves']:
         out.append(f'<article><p class="volanta">{esc(b["seccion"])}</p><h3>{esc(b["titulo"])}</h3>{figura(b)}{parrafos(b)}{pie_pieza(b, pref)}</article>')
