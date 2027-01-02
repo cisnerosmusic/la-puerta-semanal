@@ -198,7 +198,7 @@ def portada(n, d):
 
 
 def cinta(nombre, numero, fija):
-    etiqueta = 'Sección fija' if fija else 'Esta semana'
+    etiqueta = 'Sección fija' if fija else 'En esta edición'
     return (f'<p class="cinta"><span class="pastilla">{esc(nombre)}</span>'
             f'<span class="pagina">Página {numero} · {etiqueta}</span></p>')
 

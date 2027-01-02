@@ -32,7 +32,7 @@ Cada número tiene entre 4 y 8 páginas, con partes fijas y partes variables.
 2. **Ciencia y vida.** Una pieza principal, la caja «Cumplen años» con su «¿Sabías que…?» y dos o tres piezas segundas.
 3. **Artes y música.** Misma estructura.
 4. **Letras.** Un poema o un cuento breve. Si es de otro autor, debe ser de dominio público y se cita la edición.
-- **La última** (siempre la última página). Sátira política sin nombres propios de personas reales y con el mismo trato para todos los colores; chistes absurdos; «Leyes de verdad», cada una con su fuente legal enlazada; «La paradoja de la semana».
+- **La última** (siempre la última página). Sátira política sin nombres propios de personas reales y con el mismo trato para todos los colores; chistes absurdos; «Leyes de verdad», cada una con su fuente legal enlazada; «La paradoja de la edición».
 
 - **La puerta abierta** (caja fija, en todos los números, aprobada por Ernesto). Explica qué es el Atlas, lo que es y lo que no es, y llama a colaborar. Enlaza al Atlas y a su convocatoria para especialistas («Qué revisión necesitamos», lapuertadelatlas.com/acerca/#revisar); el periódico no tiene página de colaboración propia. Va donde indique el campo `puerta_abierta.en` (en el número cero, al pie de Letras). Nunca sugiere un aval académico que no existe: dice «se busca», no «con la colaboración de».
 
@@ -91,7 +91,7 @@ Cada enlace lleva una de las tres señales. Solo se usan con este significado:
 
 ## Módulos ligeros
 
-Para que cada número sea sostenible, estos módulos se preparan con antelación y se nutren del propio Atlas: efemérides del año, «La paradoja de la semana», «Si hubieras nacido en…», el poema o cuento de Letras y «Leyes de verdad». Se puede tener una reserva de varios números.
+Para que cada número sea sostenible, estos módulos se preparan con antelación y se nutren del propio Atlas: efemérides del año, «La paradoja de la edición», «Si hubieras nacido en…», el poema o cuento de Letras y «Leyes de verdad». Se puede tener una reserva de varios números.
 
 ## Cómo se hace un número
 
