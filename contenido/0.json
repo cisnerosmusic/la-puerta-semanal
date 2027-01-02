@@ -175,7 +175,17 @@
             "texto": "El mundo en el tiempo",
             "url": "https://lapuertadelatlas.com/mapa/"
           }
-        ]
+        ],
+        "imagen": {
+          "src": "/img/0/monte-alban.webp",
+          "ancho": 1400,
+          "alto": 591,
+          "tipo": "foto",
+          "alt": "La Gran Plaza de Monte Albán, con la ciudad de Oaxaca al fondo del valle",
+          "pie": "Monte Albán, la gran ciudad zapoteca del valle de Oaxaca.",
+          "credito": "Bobak Ha'Eri, Wikimedia Commons, CC BY 2.5 (en tinta sepia)",
+          "url": "https://commons.wikimedia.org/wiki/File:Monte_Alb%C3%A1n-12-05oaxaca034.jpg"
+        }
       },
       {
         "seccion": "Artes · el año",
@@ -187,11 +197,25 @@
           {
             "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
             "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+          },
+          {
+            "texto": "UNESCO, Cueva de las Manos, Río Pinturas",
+            "url": "https://whc.unesco.org/en/list/936"
           }
         ],
         "puente": {
           "texto": "Sigue en Artes y música",
           "url": "artes-y-musica/"
+        },
+        "imagen": {
+          "src": "/img/0/cueva-de-las-manos.webp",
+          "ancho": 700,
+          "alto": 525,
+          "tipo": "foto",
+          "alt": "Decenas de siluetas de manos sopladas con pigmento sobre la roca de una cueva",
+          "pie": "La misma técnica al otro lado del mundo: manos de la Cueva de las Manos, en la Patagonia argentina, de hace entre 13.000 y 9.500 años.",
+          "credito": "Mariano, Wikimedia Commons (dominio público)",
+          "url": "https://commons.wikimedia.org/wiki/File:SantaCruz-CuevaManos-P2210651b.jpg"
         }
       },
       {
@@ -205,7 +229,17 @@
             "texto": "ONU Turismo, Año Internacional del Turismo Sostenible y Resiliente 2027",
             "url": "https://www.untourism.int/sustainable-development/international-year-of-sustainable-and-resilient-tourism-2027"
           }
-        ]
+        ],
+        "imagen": {
+          "src": "/img/0/casa-rienzi.webp",
+          "ancho": 700,
+          "alto": 555,
+          "tipo": "foto",
+          "alt": "Fotografía antigua de una casa medieval de ladrillo en Roma con ropa tendida delante",
+          "pie": "Viajar antes del turismo de masas: la casa medieval llamada «de Rienzi», en Roma, hacia 1855.",
+          "credito": "The Metropolitan Museum of Art (CC0, dominio público)",
+          "url": "https://www.metmuseum.org/art/collection/search/268998"
+        }
       }
     ],
     "efemerides": {
@@ -362,7 +396,30 @@
             "texto": "El Movimiento Cinturón Verde",
             "url": "https://lapuertadelatlas.com/ciencia/#maat"
           }
-        ]
+        ],
+        "imagen": {
+          "src": "/img/0/roman-orion.webp",
+          "ancho": 700,
+          "alto": 394,
+          "tipo": "foto",
+          "alt": "La nebulosa de Orión: una nube brillante de gas entre miles de estrellas",
+          "pie": "La nebulosa de Orión, otra de las primeras imágenes del telescopio Roman.",
+          "credito": "NASA, STScI, Caltech/IPAC (dominio público)",
+          "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/"
+        },
+        "caja": {
+          "etiqueta": "El hallazgo de regalo",
+          "titulo": "Un bastón de caramelo en el fondo del mar",
+          "texto": [
+            "Unos buzos que estudiaban los lechos de maërl de Cornualles, en el suroeste de Inglaterra, encontraron un alga rosa de ramas largas y rayadas. La bióloga Christine Maggs la había visto por primera vez hace unos 40 años. El ADN confirmó que es una especie nueva, que ya guarda el Museo de Historia Natural de Londres. Su nombre, elegido entre más de 120 propuestas: Cornish Candy Cane, bastón de caramelo de Cornualles."
+          ],
+          "fuentes": [
+            {
+              "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
+              "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+            }
+          ]
+        }
       },
       "segundas": [
         {
@@ -415,9 +472,49 @@
           ]
         }
       ],
-      "sigue": "Sigue en la página 3: Artes y música",
       "numero": 2,
-      "fija": true
+      "fija": true,
+      "franja": {
+        "titulo": "Más ciencia del año",
+        "items": [
+          {
+            "titulo": "El zeptoverso",
+            "texto": [
+              "En el Gran Colisionador de Hadrones, entre Francia y Suiza, se vio que ciertas partículas interactúan a una escala cien mil millones de veces menor que un átomo. Podría ayudar a estudiar la materia oscura."
+            ],
+            "fuentes": [
+              {
+                "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
+                "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+              }
+            ]
+          },
+          {
+            "titulo": "El mapa que había bajo el hielo",
+            "texto": [
+              "Un equipo dirigido por la glacióloga Helen Ockenden cartografió el terreno bajo el hielo antártico con un detalle sin precedentes: miles de colinas y crestas que nadie conocía."
+            ],
+            "fuentes": [
+              {
+                "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
+                "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+              }
+            ]
+          },
+          {
+            "titulo": "De vuelta a la Luna",
+            "texto": [
+              "Durante nueve días de abril, los cuatro astronautas de Artemis II, entre ellos Christina Koch, rodearon la Luna y llegaron más lejos de la Tierra que nadie antes. No viajaban personas a la Luna desde el Apolo 17, en 1972."
+            ],
+            "fuentes": [
+              {
+                "texto": "BBC News Mundo, los hallazgos científicos de 2026, vía Teletica (23 de diciembre de 2026)",
+                "url": "https://www.teletica.com/bbc-news-mundo/los-6-grandes-hallazgos-cientificos-que-marcaron-2026-y-una-revelacion-exclusiva_423643"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "slug": "artes-y-musica",
@@ -498,7 +595,34 @@
             "texto": "Historia del arte",
             "url": "https://lapuertadelatlas.com/arte/"
           }
-        ]
+        ],
+        "caja": {
+          "etiqueta": "La compositora del concierto",
+          "titulo": "¿Quién fue Cécile Chaminade?",
+          "texto": [
+            "Pianista y compositora francesa, nació en París en 1857 y murió en Montecarlo en 1944. Dejó unas 400 obras. En 1913 fue la primera compositora que recibió la Legión de Honor. Su ballet <i>Callirhoë</i>, que sonó este año en Viena, se estrenó en Marsella en 1888."
+          ],
+          "fuentes": [
+            {
+              "texto": "Encyclopædia Universalis, Cécile Chaminade",
+              "url": "https://www.universalis.fr/encyclopedie/cecile-chaminade-1857-1944/"
+            },
+            {
+              "texto": "Biografías y Vidas, Cécile Chaminade",
+              "url": "https://www.biografiasyvidas.com/biografia/c/chaminade.htm"
+            }
+          ]
+        },
+        "imagen": {
+          "src": "/img/0/ilsted-piano.webp",
+          "ancho": 600,
+          "alto": 480,
+          "tipo": "foto",
+          "alt": "Aguafuerte de una mujer sentada al piano, de espaldas, en una habitación con cuadros",
+          "pie": "Una mujer al piano, aguafuerte del danés Peter Ilsted.",
+          "credito": "The Metropolitan Museum of Art (CC0, dominio público)",
+          "url": "https://www.metmuseum.org/art/collection/search/818356"
+        }
       },
       "segundas": [
         {
@@ -548,9 +672,66 @@
               "url": "https://lapuertadelatlas.com/arte/"
             }
           ]
+        },
+        {
+          "seccion": "Cine · 1931",
+          "titulo": "La cartelera que ya es de todos",
+          "texto": [
+            "Además de <i>Drácula</i>, <i>Frankenstein</i> y <i>Luces de la ciudad</i>, quedaron libres en Estados Unidos <i>Cimarron</i>, ganadora del Óscar a la mejor película, los clásicos de gánsteres <i>Little Caesar</i> y <i>The Public Enemy</i>, <i>Monkey Business</i> de los hermanos Marx y <i>M, el vampiro de Düsseldorf</i>, de Fritz Lang. También la primera edición de un libro de cocina famoso, <i>The Joy of Cooking</i>."
+          ],
+          "fuentes": [
+            {
+              "texto": "Wikipedia, 2027 in public domain",
+              "url": "https://en.wikipedia.org/wiki/2027_in_public_domain"
+            },
+            {
+              "texto": "AP, obras que entran al dominio público en 2027, vía ABC7",
+              "url": "https://abc7.com/story/dracula-frankenstein-movies-will-enter-public-domain-2027/20157986/"
+            }
+          ]
         }
       ],
-      "sigue": "Sigue en la página 4: Letras"
+      "franja": {
+        "titulo": "Otros aniversarios de 2027 en las artes",
+        "items": [
+          {
+            "titulo": "Doscientos años sin Beethoven",
+            "texto": [
+              "Ludwig van Beethoven murió en Viena el 26 de marzo de 1827, la ciudad y el año en que nació Josef Strauss."
+            ],
+            "atlas": [
+              {
+                "texto": "Historia de la música › Beethoven",
+                "url": "https://lapuertadelatlas.com/musica/#beet"
+              }
+            ]
+          },
+          {
+            "titulo": "Cien años de Metrópolis",
+            "texto": [
+              "El 10 de enero de 1927 se estrenó en Berlín <i>Metrópolis</i>, de Fritz Lang, la gran madre del cine de ciencia ficción."
+            ],
+            "fuentes": [
+              {
+                "texto": "Wikipedia, Metrópolis (película)",
+                "url": "https://es.wikipedia.org/wiki/Metr%C3%B3polis_(pel%C3%ADcula)"
+              }
+            ]
+          },
+          {
+            "titulo": "El cine aprende a hablar",
+            "texto": [
+              "El 6 de octubre de 1927 se estrenó <i>El cantante de jazz</i>, el primer largometraje con diálogos y canciones sincronizados."
+            ],
+            "fuentes": [
+              {
+                "texto": "Wikipedia, El cantante de jazz",
+                "url": "https://es.wikipedia.org/wiki/El_cantante_de_jazz"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "slug": "letras",

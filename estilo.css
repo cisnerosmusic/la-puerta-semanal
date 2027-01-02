@@ -233,3 +233,12 @@ body.modo-lectura .pliego .hoja:not(.interior) .img.grande img,body.modo-lectura
 .pliego .columna{padding-top:12px}
 .pliego .columna h2{font-size:32px}
 .pliego .columna .firma{margin-bottom:8px}
+/* Cajas del lateral y franja final */
+.caja{border:1px solid var(--linea);border-radius:10px;padding:14px 16px;margin-top:16px;background:#fff8ea}
+.caja h4{font-family:'Playfair Display',serif;font-size:20px;line-height:1.15;margin:2px 0 8px}
+.caja p{font-size:14.5px;line-height:1.5}
+.cumple .img{margin-top:16px}
+.franja-pie{border-top:3px double var(--tinta);padding-top:14px}
+.franja-pie h4{font-family:'Playfair Display',serif;font-size:21px;line-height:1.15;margin:0 0 8px}
+.franja-pie p{font-size:15px;line-height:1.5}
+.senal{flex:none;shape-rendering:crispEdges}

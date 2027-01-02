@@ -21,10 +21,10 @@ MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
          'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
 # Las tres señales: puerta (entrar en el Atlas), puente (cruzar a otra página), ventana (asomarse a la fuente)
-ICONO = {
-    'puerta': '<path d="M3 21h18"/><path d="M6 21V10a6 6 0 0 1 12 0v11"/><path d="M9 21v-9a3 3 0 0 1 6 0v9"/><circle cx="13.6" cy="16" r="0.6"/>',
-    'puente': '<path d="M2 17h20"/><path d="M2 21h20"/><path d="M4 17a4 4 0 0 1 8 0"/><path d="M12 17a4 4 0 0 1 8 0"/><path d="M4 17v4M12 17v4M20 17v4"/><path d="M2 12h20"/>',
-    'ventana': '<path d="M3 20h18"/><rect x="5" y="4" width="14" height="14" rx="0.5"/><path d="M12 4v14"/><path d="M5 11h14"/>',
+ICONO = {  # Juego 2, cuadrícula de 12 × 12: puerta en arco, puente de Ernesto, ventana con alféizar
+    'puerta': '<path fill-rule="evenodd" d="M2 11V4A4 4 0 0 1 10 4V11ZM3 10H9V4A3 3 0 0 0 3 4Z"/><path d="M7 6H8V8H7ZM1 11H11V12H1Z"/>',
+    'puente': '<path d="M0 5H1L3 3H9L11 5H12V6H11V9H9V8C9 6.3 7.7 5 6 5S3 6.3 3 8V9H1V6H0Z"/><path d="M0 10.5Q2 9.5 4 10.5T8 10.5T12 10.5" stroke="currentColor" stroke-width="1" fill="none"/>',
+    'ventana': '<path fill-rule="evenodd" d="M1 0H11V10H1ZM2 1V4H5V1ZM7 1V4H10V1ZM2 6V9H5V6ZM7 6V9H10V6Z"/><path d="M0 11H12V12H0Z"/>',
 }
 NOMBRE_SENAL = {'puerta': 'Entrar en el Atlas', 'puente': 'Cruzar a otra página', 'ventana': 'Fuente original'}
 
@@ -34,8 +34,7 @@ def esc(t):
 
 
 def icono(tipo):
-    return ('<svg class="senal" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-            'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    return ('<svg class="senal" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">'
             + ICONO[tipo] + '</svg>')
 
 
@@ -64,6 +63,13 @@ def figura(p, clase=''):
     cred = f'<a href="{esc(im["url"])}" rel="noopener">{esc(im["credito"])}</a>' if im.get('url') else esc(im['credito'])
     return (f'<figure class="img {clase}"><img src="{esc(im["src"])}" alt="{esc(im["alt"])}" width="{im["ancho"]}" height="{im["alto"]}" loading="lazy" decoding="async">'
             f'<figcaption>{pie} <span class="cred">{cred}</span></figcaption></figure>')
+
+
+def caja(c):
+    if not c:
+        return ''
+    return (f'<div class="caja"><p class="etiqueta">{esc(c["etiqueta"])}</p><h4>{esc(c["titulo"])}</h4>{parrafos(c)}'
+            f'{pie_pieza(c)}</div>')
 
 
 def parrafos(p):
@@ -147,7 +153,7 @@ def portada(n, d):
     cv = p.get('convencion')
     if cv:
         sen = ''.join(
-            f'<div class="sen {x["tipo"]}"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONO[x["tipo"]]}</svg>'
+            f'<div class="sen {x["tipo"]}"><svg viewBox="0 0 12 12" width="48" height="48" fill="currentColor" aria-hidden="true">{ICONO[x["tipo"]]}</svg>'
             f'<div><p class="sen-nombre">{esc(x["nombre"])}<span>{esc(x["verbo"])}</span></p><p>{esc(x["texto"])}</p></div></div>'
             for x in cv['senales'])
         out.append(f'<section class="convencion"><div class="cv-cab"><p class="volanta">{esc(cv["titulo"])}</p><p>{esc(cv["texto"])}</p></div><div class="cv-sen">{sen}</div></section>')
@@ -200,7 +206,8 @@ def interior(n, d, pg):
             nums = ''.join(f'<div><b>{esc(i["n"])}</b><p>{esc(i["texto"])}</p></div>' for i in cu['items'])
             out.append(f'<aside class="lateral cumple"><p class="etiqueta">{esc(cu["titulo"])}</p><div class="nums">{nums}</div>'
                        f'<div class="sabias"><p class="etiqueta">¿Sabías que…?</p><p>{esc(cu["sabias"])}</p>'
-                       f'{pie_pieza({"fuentes": cu.get("fuentes", []), "atlas": cu.get("atlas", [])})}</div></aside>')
+                       f'{pie_pieza({"fuentes": cu.get("fuentes", []), "atlas": cu.get("atlas", [])})}</div>'
+                       f'{caja(cu.get("caja"))}{figura(cu)}</aside>')
         out.append('</section>')
     if pg.get('segundas'):
         out.append(f'<section class="fila segundas n{len(pg["segundas"])}">')
@@ -215,6 +222,10 @@ def interior(n, d, pg):
                    f'<h2>{esc(po["titulo"])}</h2><p class="autor">{esc(po["autor"])}</p>'
                    f'<p class="obra">{esc(po["obra"])}</p>{figura(po)}<p class="nota">{esc(po["nota"])}</p>{pie_pieza(po, pref)}</div>'
                    f'<div class="versos"><p class="dedicatoria">{esc(po["dedicatoria"])}</p>{est}</div></section>')
+    fr = pg.get('franja')
+    if fr:
+        items = ''.join(f'<article><h4>{esc(x["titulo"])}</h4>{parrafos(x)}{pie_pieza(x, pref)}</article>' for x in fr['items'])
+        out.append(f'<section class="franja-pie"><p class="volanta">{esc(fr["titulo"])}</p><div class="tres-col">{items}</div></section>')
     if pg.get('columna'):
         op = d['portada']['opinion']
         k = op.get('en_portada', len(op['texto']))
